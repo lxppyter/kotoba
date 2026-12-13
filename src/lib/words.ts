@@ -40,4 +40,4 @@ export const hash = (s: string) => {
   return h >>> 0;
 };
 // Türkçe anlamı olmayan kelimeler (henüz zenginleştirilmemiş genel kelimeler) karta girmez
-export const NEW_ORDER = WORDS.filter((w) => w.tr).map((w) => w.id).sort((a, b) => hash(a) - hash(b));
+export const STUDYABLE = WORDS.filter((w) => w.tr);

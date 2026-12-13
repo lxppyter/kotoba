@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Extra, Speak, Tags } from "../components";
 import { statusOf, STATUS_TR, type Status } from "../lib/srs";
 import { dayKey, dueIds, newLeft, nextNew, streak, todayLog, useAppState } from "../lib/store";
-import { hash, WORDS } from "../lib/words";
+import { hash, STUDYABLE, WORDS } from "../lib/words";
 
 const ORDER: Status[] = ["mature", "young", "learning", "new"];
 
@@ -13,9 +13,8 @@ export default function Today() {
   const total = due + nl;
   const counts: Record<Status, number> = { new: 0, learning: 0, young: 0, mature: 0 };
   for (const w of WORDS) counts[statusOf(s.cards[w.id])]++;
-  const seen = WORDS.filter((w) => s.cards[w.id]);
-  const pool = seen.length ? seen : WORDS.filter((w) => w.tr);
-  const wod = pool.length ? pool[hash(dayKey()) % pool.length] : null;
+  // Günün kelimesi yalnız tarihe bağlı: gün boyunca değişmez
+  const wod = STUDYABLE.length ? STUDYABLE[hash("wod" + dayKey()) % STUDYABLE.length] : null;
   const date = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
 
   return (
