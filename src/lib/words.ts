@@ -5,7 +5,7 @@ export type Word = {
   d: string;
   src: string[];
   pos?: string; // söz türleri, ör. "n,v"
-  lvl?: string; // CEFR seviyesi (Oxford)
+  lvl?: string; // CEFR seviyesi
   syn?: string[];
   ant?: string[];
   hom?: string[];
@@ -15,7 +15,7 @@ export type Word = {
   ex?: string;
 };
 
-// src/data altındaki her JSON bir kelime listesidir (yds.json, oxford.json ...). Aynı kelime birleşir.
+// src/data altındaki her JSON bir kelime listesidir (yds.json, genel.json ...). Aynı kelime birleşir.
 const lists = import.meta.glob<Word[]>("../data/*.json", { eager: true, import: "default" });
 const map = new Map<string, Word>();
 for (const list of Object.values(lists)) {
@@ -39,5 +39,5 @@ export const hash = (s: string) => {
   for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   return h >>> 0;
 };
-// Türkçe anlamı olmayan kelimeler (henüz zenginleştirilmemiş Oxford kelimeleri) karta girmez
+// Türkçe anlamı olmayan kelimeler (henüz zenginleştirilmemiş genel kelimeler) karta girmez
 export const NEW_ORDER = WORDS.filter((w) => w.tr).map((w) => w.id).sort((a, b) => hash(a) - hash(b));

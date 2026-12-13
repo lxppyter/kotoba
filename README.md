@@ -20,7 +20,7 @@ npm run preview    # http://localhost:4173/kotoba/
 `src/data` altındaki her JSON bir kelime listesidir; aynı kelime birden çok listede varsa birleşir.
 
 - `src/data/yds.json`: YDS listesi. `npm run import:yds` ile `source/yds-words.xlsx` dosyasından üretilir (sütunlar: A sıra, B kelime, C Türkçe anlam, D alan).
-- `src/data/oxford.json`: Oxford 3000/5000 seviye bilgisi. `npm run import:oxford` ile üretilir. Oxford University Press'in listesi olduğu için repoya girmez ve yayındaki sitede yer almaz; yalnız yerelde kullanılır.
+- `src/data/genel.json`: YDS listesinde olmayan genel İngilizce kelimeler (söz türüyle). `npm run import:genel` ile `source/genel.txt` dosyasından üretilir.
 
 ## Yayın
 

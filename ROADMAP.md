@@ -5,8 +5,8 @@ Hedef: YDS'de 95+, yurt dışında iş görüşmesi ve günlük hayatta rahat ko
 ## Kelimeler
 
 - [x] YDS listesi (4552 kelime), FSRS ile aralıklı tekrar
-- [x] Oxford 3000/5000 seviye etiketleri (yalnız yerelde; telif nedeniyle yayına girmez)
-- [ ] Oxford'a özgü kelimelerin Türkçe anlamları
+- [x] Genel kelime listesi (3506 kelime)
+- [ ] Genel kelimelerin Türkçe anlamları
 - [ ] Eş anlamlılar, zıt anlamlılar, eş sesliler
 - [ ] Kullanım farkları (ör. affect / effect, rise / raise)
 - [ ] Idiom ve phrasal verb'ler

@@ -1,6 +1,5 @@
 node_modules/
 dist/
-# Kişisel kaynak dosyaları ve telifli Oxford verisi repoya girmez
+# Kişisel kaynak dosyaları repoya girmez
 source/
-src/data/oxford.json
 *.tsbuildinfo
