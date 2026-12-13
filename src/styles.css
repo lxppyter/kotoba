@@ -231,3 +231,8 @@ main:has(.home) { padding: 26px 0 20px; }
   .home-main h1 { font-size: clamp(40px, 5.2vw, 72px); }
   .home-wod { padding: 26px 24px; }
 }
+
+/* Sayı kutusundaki tarayıcı oklarını gizle */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
