@@ -11,7 +11,7 @@ React + Vite + TypeScript, aralıklı tekrar için [ts-fsrs](https://github.com/
 ```
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # dist/ (GitHub Pages için /kotoba/ alt yolu)
+npm run build      # docs/ (GitHub Pages için /kotoba/ alt yolu)
 npm run preview    # http://localhost:4173/kotoba/
 ```
 
@@ -24,7 +24,7 @@ npm run preview    # http://localhost:4173/kotoba/
 
 ## Yayın
 
-`main` dalına her push'ta `.github/workflows/deploy.yml` siteyi derleyip GitHub Pages'e yükler. Repo ayarlarında Pages kaynağı "GitHub Actions" olmalı. `404.html`, alt adreslerin yenilemede de açılmasını sağlar.
+GitHub Pages "Deploy from a branch" ile `main` dalındaki `docs/` klasörünü yayınlar. Push'tan önce `npm run build` çalıştır; derlenmiş site `docs/` klasörüne yazılır. `404.html`, alt adreslerin yenilemede de açılmasını sağlar.
 
 ## İlerleme
 

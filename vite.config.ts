@@ -6,5 +6,6 @@ export default defineConfig(({ command, isPreview }) => ({
   base: command === "build" || isPreview ? "/kotoba/" : "/",
   plugins: [react()],
   server: { port: 5173 },
-  build: { chunkSizeWarningLimit: 1500 }, // kelime listesi pakete gömülü
+  // GitHub Pages "Deploy from a branch": main dalındaki docs/ klasörü yayınlanır
+  build: { outDir: "docs", emptyOutDir: true, chunkSizeWarningLimit: 1500 }, // kelime listesi pakete gömülü
 }));
