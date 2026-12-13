@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Kişisel kaynak dosyaları ve telifli Oxford verisi repoya girmez
+source/
+src/data/oxford.json
+*.tsbuildinfo

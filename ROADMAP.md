@@ -1,0 +1,59 @@
+# Yol haritası
+
+Hedef: YDS'de 95+, yurt dışında iş görüşmesi ve günlük hayatta rahat konuşacak bir İngilizce.
+
+## Kelimeler
+
+- [x] YDS listesi (4552 kelime), FSRS ile aralıklı tekrar
+- [x] Oxford 3000/5000 seviye etiketleri (yalnız yerelde; telif nedeniyle yayına girmez)
+- [ ] Oxford'a özgü kelimelerin Türkçe anlamları
+- [ ] Eş anlamlılar, zıt anlamlılar, eş sesliler
+- [ ] Kullanım farkları (ör. affect / effect, rise / raise)
+- [ ] Idiom ve phrasal verb'ler
+- [ ] Her kelimeye bir örnek cümle
+
+## Speaking
+
+Her konu aynı iskeletle yazılır:
+
+1. **Soru tipi:** sınavda ya da görüşmede nasıl sorulur, örnek sorular.
+2. **Cevap neyi içermeli:** olmazsa olmaz parçalar.
+3. **Sıra:** parçalar hangi sırayla söylenir.
+4. **Kalıplar:** başlamak, örnek vermek, zaman kazanmak, bitirmek için ifadeler.
+5. **Örnek cevap:** iskeleti izleyen kısa bir cevap.
+6. **Kaçınılacaklar:** ezber cevap, tek kelimelik cevap, konu dışına çıkmak.
+
+### İş görüşmesi
+
+- [ ] "Tell me about yourself": şimdi, geçmiş, gelecek sırası
+- [ ] Davranış soruları ("Tell me about a time..."): STAR yöntemi (Situation, Task, Action, Result)
+- [ ] Güçlü ve zayıf yönler
+- [ ] "Why this company / why this role?"
+- [ ] Teknik projeyi teknik olmayan birine anlatmak
+- [ ] Maaş, vize ve taşınma soruları
+- [ ] Görüşmenin sonunda sorulacak sorular
+
+### Small talk
+
+- [ ] Açılış: hava, yolculuk, hafta sonu
+- [ ] Konuşmayı sürdürmek: cevap + ayrıntı + karşı soru
+- [ ] Ofiste ve toplantı öncesi sohbet
+- [ ] Kibarca konuşmayı bitirmek
+
+### Sınavlar
+
+- [ ] IELTS Speaking Part 1: kısa cevap + neden + örnek
+- [ ] IELTS Speaking Part 2: cue card, 1 dakika hazırlık, 2 dakika konuşma iskeleti
+- [ ] IELTS Speaking Part 3: fikir + gerekçe + karşı görüş + sonuç
+- [ ] TOEFL iBT Speaking görevleri (güncel formatı resmi kaynaktan doğrulayarak)
+
+## Gramer
+
+- [ ] YDS'de sık çıkan yapılar: relative clauses, conditionals, inversion, bağlaçlar, passive
+- [ ] Her yapı için kısa boşluk doldurma alıştırmaları
+
+## Uygulama
+
+- [ ] İçerik sayfaları (Markdown/MDX) geri gelsin
+- [ ] Speaking pratik ekranı: süre tutucu, soru kartı, ses kaydı ve dinleme
+- [ ] Mobil uygulama (Capacitor)

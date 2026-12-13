@@ -1,0 +1,52 @@
+import type { ReactNode } from "react";
+import { speak } from "./lib/speak";
+import type { Word } from "./lib/words";
+
+// Sticker'da kanji ve okunuşu
+const READ: Record<string, string> = { "今日": "kyō", "練習": "renshū", "単語": "tango", "設定": "settei", "完了": "kanryō" };
+
+export function PageHead({ jp, title, sub }: { jp: string; title: string; sub?: ReactNode }) {
+  return (
+    <header className="ph">
+      <span className="sticker"><span className="jp">{jp}</span>{READ[jp] ?? ""}</span>
+      <h1>{title}</h1>
+      {sub && <p className="sub">{sub}</p>}
+    </header>
+  );
+}
+
+export function Speak({ text, label = "Dinle" }: { text: string; label?: string }) {
+  return (
+    <button className="speak" onClick={(e) => { e.stopPropagation(); speak(text); }} aria-label={`${text} dinle`}>
+      {label}
+    </button>
+  );
+}
+
+export function Tags({ w, children }: { w: Word; children?: ReactNode }) {
+  return (
+    <div className="tags">
+      {w.lvl && <span className="lvl">{w.lvl}</span>}
+      {w.pos && <span>{w.pos}</span>}
+      {w.src.map((s) => <span key={s}>{s}</span>)}
+      {children}
+    </div>
+  );
+}
+
+// Zenginleştirme alanları (eş anlamlı, idiom ...) doluysa gösterilir
+export function Extra({ w }: { w: Word }) {
+  const rows: [string, string[] | undefined][] = [
+    ["Eş anlamlılar", w.syn], ["Zıt anlamlılar", w.ant], ["Eş sesliler", w.hom],
+    ["Phrasal verb'ler", w.pv], ["Idiomlar", w.idiom],
+  ];
+  const has = rows.some(([, v]) => v?.length) || w.note || w.ex;
+  if (!has) return null;
+  return (
+    <div className="extra">
+      {rows.map(([l, v]) => v?.length ? <p key={l}><span className="label">{l}</span> {v.join(", ")}</p> : null)}
+      {w.note && <p><span className="label">Kullanım farkı</span> {w.note}</p>}
+      {w.ex && <p className="muted">“{w.ex}”</p>}
+    </div>
+  );
+}
