@@ -1,6 +1,6 @@
 # kotoba
 
-Kişisel İngilizce çalışma uygulaması: FSRS ile aralıklı tekrar yapılan kelime kartları ve günlük çalışma ekranı.
+Kişisel İngilizce kelime çalışma uygulaması: FSRS ile aralıklı tekrar yapılan kelime kartları ve günlük çalışma ekranı.
 
 Yayında: https://lxppyter.github.io/kotoba/
 
@@ -21,10 +21,6 @@ npm run preview    # http://localhost:4173/kotoba/
 
 - `src/data/yds.json`: YDS listesi. `npm run import:yds` ile `source/yds-words.xlsx` dosyasından üretilir (sütunlar: A sıra, B kelime, C Türkçe anlam, D alan).
 - `src/data/genel.json`: YDS listesinde olmayan genel İngilizce kelimeler (söz türüyle). `npm run import:genel` ile `source/genel.txt` dosyasından üretilir.
-
-## Yayın
-
-GitHub Pages "Deploy from a branch" ile `main` dalındaki `docs/` klasörünü yayınlar. Push'tan önce `npm run build` çalıştır; derlenmiş site `docs/` klasörüne yazılır. `404.html`, alt adreslerin yenilemede de açılmasını sağlar.
 
 ## İlerleme
 
