@@ -75,6 +75,11 @@ export default function App() {
           <Route path="*" element={<Today />} />
         </Routes>
       </main>
+
+      <footer className="foot">
+        <span>Kotoba</span>
+        <a href="https://lxppyter.github.io/">lxppyter</a>
+      </footer>
     </div>
   );
 }

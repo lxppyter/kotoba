@@ -82,6 +82,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .menu-foot { max-width: 1080px; width: 100%; margin: 0 auto; color: var(--muted); font-family: var(--jp); letter-spacing: .3em; }
 
 main { padding: 28px 0 96px; }
+.foot { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 28px; border-top: var(--b) solid var(--edge); color: var(--muted); font-size: 13px; }
+.foot a { text-underline-offset: 4px; }
+.foot a:hover { color: var(--accent); }
 
 /* ---------- Sticker etiket ---------- */
 .sticker {
