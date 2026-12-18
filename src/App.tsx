@@ -37,7 +37,10 @@ export default function App() {
   return (
     <div className="shell">
       <header className="top">
-        <Brand />
+        <div className="top-left">
+          <Brand />
+          <a className="by" href="https://lxppyter.github.io/">by lxppyter</a>
+        </div>
         <div className="top-right">
           {current && current[0] !== "/" && <span className="crumb-now">{current[1]}</span>}
           <button className="round plain" onClick={toggleTheme} aria-label="Temayı değiştir" title="Tema">
@@ -76,10 +79,6 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="foot">
-        <span>Kotoba</span>
-        <a href="https://lxppyter.github.io/">lxppyter</a>
-      </footer>
     </div>
   );
 }

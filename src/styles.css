@@ -58,6 +58,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand b { font: 400 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .hanko { display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--accent); color: var(--on-accent); font: 600 16px/1 var(--jp); border: var(--b) solid var(--edge); border-radius: 6px; transform: rotate(-6deg); }
+.top-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.by { font: 500 13px/1 var(--body); color: var(--muted); text-decoration: none; letter-spacing: .02em; white-space: nowrap; }
+.by:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .top-right { display: flex; align-items: center; gap: 14px; }
 .crumb-now { font: 400 18px/1 var(--display); text-transform: uppercase; color: var(--muted); }
 .round {
@@ -82,9 +85,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .menu-foot { max-width: 1080px; width: 100%; margin: 0 auto; color: var(--muted); font-family: var(--jp); letter-spacing: .3em; }
 
 main { padding: 28px 0 96px; }
-.foot { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 28px; border-top: var(--b) solid var(--edge); color: var(--muted); font-size: 13px; }
-.foot a { text-underline-offset: 4px; }
-.foot a:hover { color: var(--accent); }
 
 /* ---------- Sticker etiket ---------- */
 .sticker {
