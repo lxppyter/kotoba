@@ -51,7 +51,7 @@ export default function Today() {
       </section>
 
       <section className="jobs">
-        <p className="kanji"><span className="jp">今日</span>{fmt(s.day, { weekday: "long", day: "numeric", month: "long" })}</p>
+        <p className="kanji"><span className="jp">今日</span>{fmt(s.day, { weekday: "long", day: "numeric", month: "long" })}<span className="when">{now < 0 ? "Bugünün işleri bitti. " : ""}Liste {at}'da yenilenir.</span></p>
         <ol>
           {jobs.map(([job, info, to, done], i) => (
             <li key={job}>
@@ -61,7 +61,6 @@ export default function Today() {
             </li>
           ))}
         </ol>
-        <p className="muted small">{now < 0 ? "Bugünün işleri bitti. " : ""}Liste {at}'da yenilenir.</p>
       </section>
 
       <section className="wod">
@@ -86,12 +85,12 @@ export default function Today() {
           <div className="legend">
             {ORDER.map((k) => <span key={k}><i className={`k-${k}`} />{STATUS_TR[k]} <b>{counts[k].toLocaleString("tr-TR")}</b></span>)}
             <span>seri <b>{streak(s)} gün</b></span>
+            {needsBackup(s) && (
+              <span className="backup">
+                {s.backupAt ? "Son yedeğin 7 günden eski." : "Henüz yedek almadın."} <button onClick={downloadBackup}>Yedeği indir</button>
+              </span>
+            )}
           </div>
-          {needsBackup(s) && (
-            <p className="backup">
-              {s.backupAt ? "Son yedeğin 7 günden eski." : "Henüz yedek almadın."} <button onClick={downloadBackup}>Yedeği indir</button>
-            </p>
-          )}
         </div>
       </section>
     </div>

@@ -21,8 +21,7 @@ export default function Drills() {
             <section key={k} className="box deck">
               <h2>{DECKS[k][0]}</h2>
               <p className="muted">{DECKS[k][1]}</p>
-              <div className="bar"><i style={{ width: `${(seen / all.length) * 100}%` }} /></div>
-              <p className="label">{seen} / {all.length} görüldü</p>
+              <div className="seen label"><div className="bar"><i style={{ width: `${(seen / all.length) * 100}%` }} /></div>{seen} / {all.length} görüldü</div>
               <div className="row">
                 {left > 0 ? <Link className="btn" to={`/drill/${k}`}>Çalış · {left}</Link> : <span className="muted">Bugünlük bitti</span>}
                 <Link className="btn ghost" to={`/drill/${k}/list`}>Liste</Link>

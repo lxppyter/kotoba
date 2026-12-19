@@ -118,7 +118,9 @@ h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: ba
 .k-known { background: var(--accent); }
 .k-learning { background: var(--yellow); }
 .k-new { background: var(--line); }
-.backup { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.backup { color: var(--muted); }
+.jobs .kanji { display: flex; align-items: baseline; gap: 14px; }
+.jobs .when { margin-left: auto; }
 .backup button { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Kelime kartı ---------- */
@@ -216,12 +218,12 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
 
 /* ---------- Kalıplar ---------- */
 .decks { border-bottom: 1px solid var(--edge); margin-top: 32px; }
-.deck { display: grid; grid-template-columns: var(--side) minmax(0, 5fr) minmax(0, 4fr); gap: 4px var(--gap); padding: 22px 0; align-items: start; }
+.deck { display: grid; grid-template-columns: var(--side) minmax(0, 1fr) auto; gap: 4px var(--gap); padding: 22px 0; align-items: start; }
 .deck h2 { grid-row: span 2; font-size: 24px; line-height: 1.25; }
 .deck > .muted { grid-column: 2; }
-.deck .bar { grid-column: 2; align-self: center; margin-top: 12px; }
-.deck .label { grid-column: 2; }
-.deck .row { grid-column: 3; grid-row: 1 / span 3; margin: 0; justify-content: flex-end; }
+.deck .seen { grid-column: 2; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.deck .bar { flex: 1; }
+.deck .row { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; justify-content: flex-end; }
 .drill-s { margin: 4px 0 22px; font-size: 24px; line-height: 1.6; max-width: 40em; }
 .drill-w { margin: 0 0 18px; font: 400 clamp(34px, 6.4vw, 84px)/1.1 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .drill-w.tr { font-size: clamp(26px, 3.6vw, 46px); line-height: 1.25; letter-spacing: 0; }
@@ -280,22 +282,29 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
 }
 @media (max-width: 860px) {
-  .home { grid-template-columns: 1fr; gap: 40px; }
-  .count-down .big { font-size: clamp(130px, 40vw, 240px); }
-  .wod { grid-template-columns: 1fr 1fr; }
-  .wod .kanji { grid-column: 1 / -1; }
   .q.has-text, .drill-list, .lesson { grid-template-columns: minmax(0, 1fr); }
   .q.has-text { gap: 24px; }
   .lesson > * { grid-column: 1; max-width: none; }
   .drill-list { gap: 14px; }
-  .deck { grid-template-columns: 1fr 1fr; }
-  .deck h2, .deck .row { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
-  .deck > .muted, .deck .bar, .deck .label { grid-column: 1 / -1; }
-  .deck .row { margin-top: 12px; }
   .exam-test { flex-direction: column; align-items: flex-start; }
   .q-grid { grid-template-columns: repeat(10, 1fr); }
 }
 @media (max-width: 620px) {
+  .home { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  main:has(> .home) { padding: 18px 0 24px; }
+  /* Geri sayım tek satır: rakam solda, yazı sağda */
+  .count-down { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; }
+  .count-down .big { grid-row: span 2; font-size: 92px; margin: 4px 0 0 -.04em; }
+  .count-down h1 { font-size: 22px; margin: 0; align-self: end; }
+  .count-down .muted { font-size: 13px; line-height: 1.4; }
+  .jobs ol { margin: 10px 0 0; }
+  .jobs .when { display: none; }
+  .jobs .now { padding-block: 13px; }
+  .wod, .totals { gap: 8px; padding-top: 12px; }
+  .wod .w { font-size: 30px; margin-bottom: 6px; }
+  .wod .tr { font-size: 17px; }
+  .seg { margin-top: 2px; height: 10px; }
+  .legend { gap: 2px 14px; font-size: 12px; margin-top: 8px; }
   .shell { --gap: 16px; padding: 0 18px; }
   main { padding-top: 28px; }
   .ph, .totals, .wod { grid-template-columns: 1fr; }
@@ -306,9 +315,9 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
   .top { padding-bottom: 0; }
   .top nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--edge); }
   .top nav a { padding: 9px 0 6px; }
-  .jobs a { grid-template-columns: 26px 1fr auto; padding-inline: 10px; }
-  .jobs a > span:nth-of-type(2) { grid-column: 2; grid-row: 2; text-align: left; margin-top: -8px; }
-  .jobs a > span:last-child { grid-column: 3; grid-row: 1; }
+  .jobs a { grid-template-columns: 22px auto minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+  .jobs b { font-size: 16px; white-space: nowrap; }
+  .jobs a > span:nth-of-type(2) { font-size: 12px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat, .stat:first-child { padding: 12px 12px 14px; }
   .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -316,6 +325,21 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
   .exam-runs a { grid-template-columns: auto 1fr; gap: 4px 16px; }
   .exam-parts > div { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .exam-parts .bar { grid-row: 2; grid-column: 1 / -1; }
+  /* Kalıplar: başlık ve düğmeler bir satırda */
+  main:has(> .decks) { padding: 16px 0 20px; }
+  main:has(> .decks) .ph { margin-bottom: 0; gap: 4px; }
+  main:has(> .decks) .ph .sub { margin-top: 4px; font-size: 13px; line-height: 1.45; }
+  main:has(> .decks) .exam-note { margin-block: 12px; }
+  .decks { margin-top: 0; }
+  main:has(> .decks) .ph { position: relative; }
+  main:has(> .decks) .ph .kanji { position: absolute; right: 0; top: 2px; }
+  main:has(> .decks) .exam-note .btn { padding-block: 10px; }
+  .deck { grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 6px 0; align-items: center; }
+  .deck h2 { grid-row: auto; font-size: 18px; }
+  .deck .row { grid-column: 2; grid-row: 1; gap: 6px; }
+  .deck .btn { padding: 8px 10px; font-size: 13px; }
+  .deck > .muted, .deck .seen { grid-column: 1 / -1; }
+  .deck > .muted { font-size: 13px; line-height: 1.4; }
   .card { padding-right: 0; min-height: 320px; }
   .card .ghost-jp { display: none; }
   .grades button { grid-template-columns: 1fr; gap: 2px; padding: 16px 12px; }
@@ -340,3 +364,58 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
 .past button .muted { font-size: 14px; font-weight: 500; }
 .past small { text-align: right; justify-self: end; }
 .past .now { padding: 2px 10px; background: var(--blue); color: var(--bg); font-weight: 700; }
+/* Bugün sayfası kaydırmadan ekrana sığar: ölçüler ekranın yüksekliğine göre küçülür */
+@media (min-width: 621px) {
+  main:has(> .home) { padding: clamp(12px, 3.4vh, 40px) 0 clamp(8px, 2vh, 32px); }
+  .home { gap: clamp(10px, 3.8vh, 56px) var(--gap); }
+  .count-down .big { font-size: clamp(96px, min(21vw, 33vh), 290px); margin-top: clamp(0px, 1.4vh, 14px); }
+  .count-down h1 { font-size: clamp(22px, min(3vw, 4.4vh), 40px); margin: clamp(14px, 3.2vh, 30px) 0 clamp(2px, .9vh, 8px); }
+  .home .kanji .jp { font-size: clamp(26px, 4.4vh, 40px); margin-bottom: clamp(0px, .6vh, 6px); }
+  .jobs ol { margin: clamp(6px, 1.8vh, 18px) 0 clamp(4px, 1.2vh, 12px); }
+  .jobs a { padding-block: clamp(5px, 1.5vh, 15px); }
+  .jobs .now { padding-block: clamp(8px, 2.4vh, 24px); }
+  .wod, .totals { padding-top: clamp(8px, 2vh, 20px); }
+  .wod .w { font-size: clamp(26px, min(4.4vw, 6.4vh), 58px); margin-bottom: clamp(4px, 1.2vh, 12px); }
+  .seg { margin-top: clamp(2px, 1.2vh, 12px); }
+  .home .extra { margin-top: clamp(4px, 1.4vh, 14px); }
+  .legend { margin-top: clamp(4px, 1.2vh, 12px); }
+  .jobs a { line-height: 1.35; }
+}
+@media (min-width: 621px) and (max-height: 700px) {
+  .top:has(+ main > .home) { padding: 10px 0 8px; }
+  main:has(> .home) { padding: 10px 0 4px; }
+  .home .kanji .jp { font-size: 24px; }
+}
+/* Kalıplar, Gramer listesi ve kelime kartı da ekranın yüksekliğine göre küçülür */
+@media (min-width: 621px) {
+  main:has(> .decks, > .ph + .lessons, > .card) { padding: clamp(10px, 3.4vh, 40px) 0 clamp(6px, 2vh, 32px); }
+  main:has(> .decks, > .ph + .lessons) .ph { margin-bottom: clamp(8px, 2.4vh, 40px); }
+  main:has(> .decks, > .ph + .lessons) .ph h1 { font-size: clamp(28px, min(5.2vw, 6.6vh), 68px); }
+  main:has(> .decks, > .ph + .lessons) .ph .kanji .jp { font-size: clamp(30px, min(6vw, 6.6vh), 80px); }
+  main:has(> .decks, > .ph + .lessons) .ph .sub { margin-top: clamp(2px, 1vh, 14px); }
+  main:has(> .decks) .exam-note { margin-block: clamp(6px, 1.8vh, 24px); }
+  .decks { margin-top: clamp(8px, 2vh, 32px); }
+  .deck { padding: clamp(5px, 1.9vh, 22px) 0; }
+  .ph + .lessons a { padding-block: clamp(3px, 1.35vh, 16px); align-items: center; }
+  .ph + .lessons a { line-height: 1.35; }
+  .card { min-height: clamp(200px, 44vh, 400px); padding-block: clamp(8px, 2vh, 18px) clamp(10px, 3vh, 32px); gap: clamp(6px, 1.8vh, 16px); }
+  .card .w { font-size: clamp(40px, min(8.4vw, 13vh), 112px); margin-top: clamp(4px, 2.6vh, 24px); }
+  .card .ans { margin-top: clamp(2px, 1.3vh, 12px); padding-top: clamp(8px, 2.2vh, 20px); }
+  main:has(> .card) .grades, main:has(> .card) .reveal { margin-top: clamp(10px, 2.6vh, 24px); }
+  main:has(> .card) .grades button, main:has(> .card) .reveal { padding-block: clamp(12px, 2.4vh, 22px); }
+  main:has(> .card) .progress { margin-bottom: clamp(8px, 3vh, 28px); }
+  main:has(> .card) .keys { margin-top: clamp(6px, 1.7vh, 16px); }
+}
+@media (min-width: 621px) and (max-height: 700px) {
+  .top:has(+ main > .decks), .top:has(+ main > .ph + .lessons), .top:has(+ main > .card) { padding: 10px 0 8px; }
+  .deck h2 { font-size: 20px; }
+  .deck .btn { padding-block: 9px; }
+  /* Kısa ekranda karışık çalışma düğmesi başlığın sağında */
+  main:has(> .decks) .ph .sub { max-width: 560px; }
+  main:has(> .decks) p.exam-note { width: fit-content; margin: -54px 0 14px auto; }
+  main:has(> .drill, .drill-s, .drill-w) { padding-block: 12px 8px; }
+  main:has(.drill-s, .drill-w) .progress { margin-bottom: 12px; }
+  main:has(.drill-s, .drill-w) .q-box { margin-bottom: 12px; }
+  .drill-s { font-size: 20px; margin-bottom: 12px; }
+  .drill-w, .drill-w.tr { font-size: clamp(26px, 8vh, 56px); margin-bottom: 12px; }
+}
