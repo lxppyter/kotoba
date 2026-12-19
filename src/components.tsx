@@ -3,7 +3,7 @@ import { speak } from "./lib/speak";
 import type { Word } from "./lib/words";
 
 // Sticker'da kanji ve okunuşu
-const READ: Record<string, string> = { "今日": "kyō", "練習": "renshū", "単語": "tango", "設定": "settei", "完了": "kanryō", "試験": "shiken", "結果": "kekka", "復習": "fukushū", "型": "kata" };
+const READ: Record<string, string> = { "今日": "kyō", "練習": "renshū", "単語": "tango", "設定": "settei", "完了": "kanryō", "試験": "shiken", "結果": "kekka", "復習": "fukushū", "型": "kata", "文法": "bunpō" };
 
 export function PageHead({ jp, title, sub }: { jp: string; title: string; sub?: ReactNode }) {
   return (

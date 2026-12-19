@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PageHead } from "../components";
 import { isRight, PARTS, score, TARGET, testOf, type Part } from "../lib/exam";
+import { lessonFor } from "../lib/lesson";
 import { useAppState } from "../lib/store";
 import { fmtPoints } from "./Exam";
 import { QuestionView } from "./ExamQuestion";
@@ -42,7 +43,10 @@ export default function ExamResult() {
         })}
       </section>
       {topics.length > 0 && (
-        <p className="exam-topics"><span className="label">Çalışılacak konular</span>{topics.map(([t, n]) => <span key={t} className="topic">{t} <b>{n}</b></span>)}</p>
+        <p className="exam-topics"><span className="label">Çalışılacak konular</span>{topics.map(([t, n]) => {
+          const l = lessonFor(t);
+          return l ? <Link key={t} className="topic" to={`/lesson/${l.id}`}>{t} <b>{n}</b> →</Link> : <span key={t} className="topic">{t} <b>{n}</b></span>;
+        })}</p>
       )}
       {wrong.length > 0 && <p className="exam-note">Yanlış ve boş soruların deftere girdi; yarından itibaren yeniden sorulacak.</p>}
       <div className="row exam-filter">

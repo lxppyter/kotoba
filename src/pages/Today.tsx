@@ -3,6 +3,7 @@ import { Extra, Speak, Tags } from "../components";
 import { downloadBackup, needsBackup } from "../lib/backup";
 import { DECK_IDS, drillsLeft } from "../lib/drill";
 import { daysLeft, dueMisses } from "../lib/exam";
+import { LESSONS } from "../lib/lesson";
 import { nextDayAt, shuffled, wordOfDay } from "../lib/daily";
 import { STATUS_TR, statusOf, streak, todayLeft, useAppState, type Status } from "../lib/store";
 import { BY_ID, STUDYABLE, WORDS } from "../lib/words";
@@ -16,10 +17,12 @@ export default function Today() {
   const done = s.done.length;
   const due = dueMisses(s.exam, s.day).length;
   const drills = drillsLeft(s.drill, DECK_IDS, s.day, s.seed).length;
+  const lesson = LESSONS.find((l) => !s.lessons[l.id]);
   // Sınav için sıradaki iş
   const [to, todo] = !s.exam.runs.length ? ["/exam", "Seviye testini çöz"]
     : due ? ["/exam/misses", `${due} yanlış bekliyor`]
-    : drills ? ["/drill/hepsi", `${drills} kalıp bekliyor`] : ["/exam", "Sınav ekranı"];
+    : drills ? ["/drill/hepsi", `${drills} kalıp bekliyor`] 
+    : lesson ? [`/lesson/${lesson.id}`, `Sıradaki ders: ${lesson.title}`] : ["/exam", "Sınav ekranı"];
   const counts: Record<Status, number> = { known: 0, learning: 0, new: 0 };
   for (const w of WORDS) counts[statusOf(s, w.id)]++;
   const wod = BY_ID.get(wordOfDay(WOD_ORDER, s.day))!;

@@ -1,5 +1,6 @@
 import { SEVIYE } from "../data/exams/seviye.ts";
 import { dayKey, nextDayAt, shuffled } from "./daily.ts";
+import { LESSONS } from "./lesson.ts";
 import { review, type StoredCard } from "./srs.ts";
 
 export type Question = {
@@ -31,7 +32,7 @@ export type Part = keyof typeof PARTS;
 export type Test = { id: string; title: string; minutes: number; qs: Question[] };
 export const TESTS: Test[] = [{ id: "seviye", title: "Seviye testi", minutes: 180, qs: SEVIYE }];
 export const testOf = (id: string) => TESTS.find((t) => t.id === id);
-export const Q_BY_ID = new Map(TESTS.flatMap((t) => t.qs).map((q) => [q.id, q]));
+export const Q_BY_ID = new Map([...TESTS, ...LESSONS].flatMap((t) => t.qs).map((q) => [q.id, q]));
 
 export const TARGET = 95;
 export const EXAM_DAY = "2027-03-28"; // 2027-YDS/1

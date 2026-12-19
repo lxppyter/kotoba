@@ -14,7 +14,7 @@ Sınav: 28 Mart 2027 (YDS/1). Hedef 95, yani 80 soruda 76 doğru.
 - [x] Preposition kalıpları: noun, verb ve adjective + preposition, preposition + noun
 - [ ] 480 phrasal verb, sınavda çıkma sayılarına göre
 - [x] Irregular verbs
-- [ ] Gramer dersleri: tenses, passive, modals, conditionals, gerund & infinitive, reduction, noun clause,
+- [x] Gramer dersleri (18 ders, her birinde mini test): tenses, passive, modals, conditionals, gerund & infinitive, reduction, noun clause,
       relative clause, dummy it, quantifiers, pronouns, adjective & adverb, comparative & superlative
 - [ ] 10 soru tipi: yaklaşım, ipuçları ve alıştırma
 - [ ] Süreli denemeler
