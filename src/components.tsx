@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { daysLeft, EXAM_DAY, kanji, TARGET } from "./lib/daily";
 import { speak } from "./lib/speak";
 import type { Word } from "./lib/words";
 
@@ -14,6 +15,18 @@ export function PageHead({ jp, title, sub }: { jp: string; title: string; sub?: 
         {sub && <p className="sub">{sub}</p>}
       </div>
     </header>
+  );
+}
+
+// Kalan gün ve hedef kanjiyle durur; dokununca açık yazılır
+export function Goal({ day }: { day: string }) {
+  const [open, setOpen] = useState(false);
+  const days = daysLeft(day);
+  const date = EXAM_DAY.slice(8) + EXAM_DAY.slice(5, 7); // 28 Mart -> 2803
+  return (
+    <button className="goal" aria-expanded={open} aria-label={open ? undefined : "Kalan günü ve hedefi göster"} onClick={() => setOpen(!open)}>
+      {open ? `${days} · ${date} · ${TARGET}` : <span className="jp">{kanji(days)} → {kanji(TARGET)}</span>}
+    </button>
   );
 }
 

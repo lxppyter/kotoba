@@ -1,4 +1,4 @@
-// YDS'nin 10 soru tipi, sınavdaki sırayla. Yazım biçimi temel.ts ile aynı; ek olarak:
+// 10 soru tipi, sınavdaki sırayla. Yazım biçimi temel.ts ile aynı; ek olarak:
 // ~ paragraf ya da diyalog satırı (sonraki sorular bu metni kullanır)   ? soru @ konu
 // Anlatım bütünlüğünde + satırı konu dışı cümlenin numarasıdır
 export const TIP = `

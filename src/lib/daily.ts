@@ -25,4 +25,13 @@ export function shuffled(ids: string[], seed: string) {
 // Yalnızca tarihe bağlı: herkeste aynı kelime, liste bitene kadar tekrar etmez
 export const wordOfDay = (order: string[], day: string) => order[dayNumber(day) % order.length];
 
-export const EXAM_DAY = "2027-03-28"; // 2027-YDS/1
+export const EXAM_DAY = "2027-03-28";
+export const TARGET = 95;
+export const daysLeft = (day = dayKey()) => Math.max(0, (Date.parse(EXAM_DAY) - Date.parse(day)) / 86400000);
+
+// Sayının kanji yazılışı: 98 -> 九十八
+const DIGIT = [..."〇一二三四五六七八九"];
+export const kanji = (n: number) => {
+  const unit = (d: number, u: string) => (d ? (d > 1 ? DIGIT[d] : "") + u : "");
+  return n > 999 || n < 1 ? (n === 0 ? DIGIT[0] : String(n)) : unit(Math.floor(n / 100), "百") + unit(Math.floor(n / 10) % 10, "十") + (n % 10 ? DIGIT[n % 10] : "");
+};

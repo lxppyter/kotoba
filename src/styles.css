@@ -93,6 +93,10 @@ h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: ba
 /* ---------- Bugün ---------- */
 .home { display: grid; grid-template-columns: 5fr 7fr; gap: 56px var(--gap); }
 .count-down .big { font: 400 clamp(150px, 21vw, 290px)/.78 var(--display); letter-spacing: -.06em; margin: 14px 0 0 -.04em; }
+.goal { cursor: default; font-size: 15px; color: var(--muted); text-align: left; padding: 4px 0; }
+.goal .jp { font-size: 20px; letter-spacing: .08em; color: var(--accent); }
+.goal:hover { color: var(--ink); }
+.count-down .big.jp { font-family: var(--jp); letter-spacing: 0; line-height: 1; margin-left: -.02em; }
 .count-down h1 { font-size: clamp(26px, 3vw, 40px); line-height: 1.2; margin: 30px 0 8px; }
 .jobs ol { list-style: none; margin: 18px 0 12px; padding: 0; }
 .jobs a { display: grid; grid-template-columns: 34px minmax(130px, auto) 1fr auto; gap: 12px; align-items: baseline; padding: 15px 14px; border-top: 1px solid var(--edge); text-decoration: none; }
@@ -165,6 +169,7 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 /* ---------- Sınav ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--edge); }
 .stat { padding: 16px 20px 20px; text-decoration: none; }
+.stat b.jp { font-family: var(--jp); letter-spacing: 0; }
 .stat + .stat { border-left: 1px solid var(--edge); }
 .stat:first-child { padding-left: 0; }
 .stat b { display: block; font: 400 clamp(34px, 4.6vw, 60px)/1.1 var(--display); letter-spacing: -.03em; margin-top: 14px; }

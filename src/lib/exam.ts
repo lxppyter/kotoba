@@ -1,6 +1,7 @@
-import CIKMIS from "../data/exams/cikmis.json" with { type: "json" };
+import { WHY } from "../data/exams/aciklama.ts";
+import DENEMELER from "../data/exams/denemeler.json" with { type: "json" };
 import { SEVIYE } from "../data/exams/seviye.ts";
-import { dayKey, EXAM_DAY, nextDayAt, shuffled } from "./daily.ts";
+import { dayKey, nextDayAt, shuffled } from "./daily.ts";
 import { lessonFor, LESSONS, TYPES } from "./lesson.ts";
 import { review, type StoredCard } from "./srs.ts";
 
@@ -12,10 +13,10 @@ export type Question = {
   q: string;
   a: string[];
   c?: number;     // verilirse seçenekler karıştırılmaz ve doğru cevap budur; yoksa a[0]
-  why: string;    // çıkmış sorularda boştur
+  why: string;    // açıklaması henüz yazılmamış denemelerde boştur
 };
 
-// YDS'deki sırayla bölümler ve soru sayıları
+// Sınavdaki sırayla bölümler ve soru sayıları
 export const PARTS = {
   kelime: ["Kelime bilgisi", 6],
   gramer: ["Dil bilgisi", 10],
@@ -31,19 +32,17 @@ export const PARTS = {
 export type Part = keyof typeof PARTS;
 
 export type Test = { id: string; title: string; minutes: number; qs: Question[] };
-// Çıkmış sorular; ortak metinler bir kez yazılır, x metnin yeridir
-type Packed = { id: string; title: string; minutes: number; texts: string[]; qs: { n: string | number; p: string; t: string; q: string; a: string[]; c: number; x?: number }[] };
-export const PAST: Test[] = (CIKMIS as Packed[]).map((t) => ({
+// Denemeler; ortak metinler bir kez yazılır, x metnin yeridir
+type Packed = { id: string; title: string; minutes: number; texts: string[]; qs: { n: number; p: string; t: string; q: string; a: string[]; c: number; x?: number }[] };
+export const PAST: Test[] = (DENEMELER as Packed[]).map((t) => ({
   id: t.id, title: t.title, minutes: t.minutes,
-  qs: t.qs.map((q) => ({ id: `${t.id}-${q.n}`, p: q.p as Part, t: q.t, q: q.q, a: q.a, c: q.c, why: "", ...(q.x !== undefined && { text: t.texts[q.x] }) })),
-}));
+  qs: t.qs.map((q) => ({ id: `${t.id}-${q.n}`, p: q.p as Part, t: q.t, q: q.q, a: q.a, c: q.c, why: WHY.get(`${t.id}-${q.n}`) ?? "", ...(q.x !== undefined && { text: t.texts[q.x] }) })),
+})).reverse();
 export const TESTS: Test[] = [{ id: "seviye", title: "Seviye testi", minutes: 180, qs: SEVIYE }, ...PAST];
 export const testOf = (id: string) => TESTS.find((t) => t.id === id);
 export const Q_BY_ID = new Map([...TESTS, ...LESSONS, ...TYPES].flatMap((t) => t.qs).map((q) => [q.id, q]));
 
-export const TARGET = 95;
-export { EXAM_DAY };
-export const daysLeft = (day = dayKey()) => Math.max(0, (Date.parse(EXAM_DAY) - Date.parse(day)) / 86400000);
+export { daysLeft, TARGET } from "./daily.ts";
 
 export type Answers = Record<string, number>; // soru -> seçilen şıkkın a[] içindeki yeri
 export type Run = { test: string; start: number; at: number; ans: Answers };

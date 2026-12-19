@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PageHead } from "../components";
 import { isRight, lessonOfQ, PARTS, score, TARGET, testOf, type Part } from "../lib/exam";
+import { kanji } from "../lib/daily";
 import { Link } from "../lib/nav";
 import { useAppState } from "../lib/store";
 import { fmtPoints } from "./Exam";
@@ -35,7 +36,7 @@ export default function ExamResult() {
   return (
     <>
       <PageHead jp="結果" title={`${fmtPoints(sc.points)} puan`}
-        sub={`${title} · ${sc.right} doğru, ${wrong.length} yanlış ya da boş. ${need > 0 ? `${TARGET} için ${need} doğru daha.` : `${TARGET} hedefini geçtin.`}`} />
+        sub={`${title} · ${sc.right} doğru, ${wrong.length} yanlış ya da boş. ${need > 0 ? `${kanji(TARGET)} için ${need} doğru daha.` : `${kanji(TARGET)} geride kaldı.`}`} />
       <section className="box exam-parts">
         {(Object.keys(PARTS) as Part[]).map((p) => {
           const r = score(qs.filter((q) => q.p === p), run.ans);

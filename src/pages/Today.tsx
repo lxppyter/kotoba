@@ -1,8 +1,8 @@
-import { Extra, Speak, Tags } from "../components";
+import { Extra, Goal, Speak, Tags } from "../components";
 import { downloadBackup, needsBackup } from "../lib/backup";
 import { dayKey, nextDayAt, shuffled, wordOfDay } from "../lib/daily";
 import { DECK_IDS, drillsLeft } from "../lib/drill";
-import { daysLeft, dueMisses, EXAM_DAY, TARGET } from "../lib/exam";
+import { dueMisses } from "../lib/exam";
 import { LESSONS, TYPES, type Lesson } from "../lib/lesson";
 import { Link } from "../lib/nav";
 import { STATUS_TR, statusOf, streak, useAppState, type Status } from "../lib/store";
@@ -45,9 +45,9 @@ export default function Today() {
   return (
     <div className="home">
       <section className="count-down">
-        <p className="big">{daysLeft(s.day)}</p>
-        <h1>gün kaldı</h1>
-        <p className="muted">YDS/1 · {fmt(EXAM_DAY, { day: "numeric", month: "long", year: "numeric" })}<br />hedef {TARGET} puan</p>
+        <p className="big jp" aria-hidden="true">道</p>
+        <h1>yol</h1>
+        <Goal day={s.day} />
       </section>
 
       <section className="jobs">

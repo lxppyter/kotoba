@@ -1,4 +1,5 @@
 // Soru bankasını denetler: npm run check
+import { WHY } from "../src/data/exams/aciklama.ts";
 import { PARTS, PAST, TESTS, correctOf, optionOrder, score, finish, dueMisses, emptyExam } from "../src/lib/exam.ts";
 
 const errors = [];
@@ -22,7 +23,7 @@ for (const t of TESTS) {
     spots[optionOrder(q).indexOf(correctOf(q))]++;
   }
   for (const [p, [name, n]] of Object.entries(PARTS))
-    ok(t.id === "c2022-2025" || t.qs.filter((q) => q.p === p).length === (t.id === "c2014i" && p === "gramer" ? n - 1 : n), // 2014 İlkbahar'ın 8. sorusunun cevabı anahtarda yok
+    ok(t.id === "d1" || t.qs.filter((q) => q.p === p).length === (t.id === "d18" && p === "gramer" ? n - 1 : n), // bu denemenin 8. sorusunun cevabı anahtarda yok
       `${t.id}: ${name} ${n} soru olmalı`);
 
   // Puan ve yanlış defteri
@@ -35,6 +36,9 @@ for (const t of TESTS) {
   ok(dueMisses(e, "2027-01-05").length === 0 && dueMisses(e, "2027-01-06").length === 1, `${t.id}: yanlış ertesi gün gelmeli`);
 }
 
+for (const [id, why] of WHY) ok(seen.has(id) && why.length > 60, `${id}: açıklamanın sorusu yok ya da çok kısa`);
+
+console.log(`${WHY.size} deneme sorusunun açıklaması var.`);
 console.log(`${seen.size} soru. Doğru cevabın A-E dağılımı: ${spots.join(" / ")}`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("Sorun yok.");

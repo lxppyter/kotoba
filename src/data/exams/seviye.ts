@@ -1,6 +1,6 @@
 import type { Question } from "../../lib/exam.ts";
 
-// Seviye testi: YDS dağılımında 80 özgün soru.
+// Seviye testi: sınavdaki dağılımla 80 özgün soru.
 // Doğru cevap her zaman ilk seçenektir; ekranda seçenekler karıştırılır.
 // "c" verilen sorularda seçenek sırası sabittir ve doğru cevap c'dir.
 

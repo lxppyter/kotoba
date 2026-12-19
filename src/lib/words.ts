@@ -15,7 +15,7 @@ export type Word = {
   ex?: string;
 };
 
-// src/data altındaki her JSON bir kelime listesidir (yds.json, genel.json ...). Aynı kelime birleşir.
+// src/data altındaki her JSON bir kelime listesidir (akademik.json, genel.json ...). Aynı kelime birleşir.
 const lists = import.meta.glob<Word[]>("../data/*.json", { eager: true, import: "default" });
 const map = new Map<string, Word>();
 for (const list of Object.values(lists)) {

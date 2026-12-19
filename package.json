@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "check": "node tools/check-exams.mjs && node tools/check-drills.mjs && node tools/check-lessons.mjs",
     "preview": "vite preview",
-    "import:yds": "node tools/import-xlsx.mjs source/yds-words.xlsx src/data/yds.json YDS",
+    "import:akademik": "node tools/import-xlsx.mjs source/akademik.xlsx src/data/akademik.json Akademik",
     "import:genel": "node tools/import-genel.mjs"
   },
   "dependencies": {

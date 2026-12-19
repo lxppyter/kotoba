@@ -2,14 +2,24 @@
 
 [TR](README.md) | **EN**
 
-Kotoba is an English vocabulary app for Turkish speakers. It teaches words from the Turkish YDS language exam and general English with flashcards. Every day each person gets their own word list: first the words FSRS schedules for review, then random new ones. The list renews every 24 hours, and everyone sees the same word of the day.
+Kotoba is the site I built to study for English exams. It teaches the thinking that leads to an answer, not the answer itself.
+
+- **Today:** The day's tasks and the word of the day on one screen.
+- **Grammar:** 18 lessons, each with the rule, the trap and the steps to follow in the exam.
+- **Words:** 8,058 words, scheduled for review by FSRS.
+- **Patterns:** Decks for conjunctions, phrasal verbs, adverbs, prepositions and irregular verbs.
+- **Exam:** Lessons for 10 question types, timed practice tests and a notebook of mistakes.
 
 *Kotoba (言葉) means "word" in Japanese.*
 
 **Site:** https://lxppyter.github.io/kotoba/
 
-![Daily screen](screenshots/bugun.png)
+![Today](screenshots/bugun.png)
+
+![A grammar lesson](screenshots/ders.png)
 
 ![A flashcard](screenshots/calisma.png)
 
 ![Word list](screenshots/kelimeler.png)
+
+![Exam](screenshots/sinav.png)

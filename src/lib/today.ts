@@ -4,15 +4,15 @@ import { STUDYABLE } from "./words";
 
 const IDS = STUDYABLE.map((w) => w.id);
 const KNOWN_ID = new Set(IDS);
-const YDS = new Set(STUDYABLE.filter((w) => w.src.includes("YDS")).map((w) => w.id));
-export const ydsLeft = (s: AppState) => [...YDS].filter((id) => !s.cards[id]).length;
+const ACADEMIC = new Set(STUDYABLE.filter((w) => w.src.includes("Akademik")).map((w) => w.id));
+export const academicLeft = (s: AppState) => [...ACADEMIC].filter((id) => !s.cards[id]).length;
 let cache = { key: "", order: [] as string[] };
-// Yeni kelimelerin bugünkü karışık sırası: kişiye ve güne özel, YDS listesi önce
+// Yeni kelimelerin bugünkü karışık sırası: kişiye ve güne özel, akademik kelimeler önce
 const orderOf = (s: AppState) => {
   const key = s.seed + s.day;
   if (cache.key !== key) {
     const all = shuffled(IDS, key);
-    cache = { key, order: [...all.filter((id) => YDS.has(id)), ...all.filter((id) => !YDS.has(id))] };
+    cache = { key, order: [...all.filter((id) => ACADEMIC.has(id)), ...all.filter((id) => !ACADEMIC.has(id))] };
   }
   return cache.order;
 };

@@ -1,9 +1,9 @@
-// Kullanım: npm run import:yds  (ya da node tools/import-xlsx.mjs <xlsx> <çıktı.json> <etiket>)
+// Kullanım: npm run import:akademik  (ya da node tools/import-xlsx.mjs <xlsx> <çıktı.json> <etiket>)
 // Sütunlar: A sıra, B kelime, C Türkçe anlam, D alan
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { inflateRawSync } from "node:zlib";
 
-const [src, out, tag = "YDS"] = process.argv.slice(2);
+const [src, out, tag = "Akademik"] = process.argv.slice(2);
 const buf = readFileSync(src);
 
 function unzip(buf) {

@@ -1,10 +1,10 @@
 // Kullanım: npm run import:genel
 // Girdi: source/genel.txt, her satır "kelime|söz türleri|...". Yalnız ilk iki alan kullanılır.
-// Çıktı: src/data/genel.json -> YDS listesinde olmayan kelimeler
+// Çıktı: src/data/genel.json -> akademik listede olmayan kelimeler
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const yds = existsSync("src/data/yds.json")
-  ? new Set(JSON.parse(readFileSync("src/data/yds.json", "utf8")).map((w) => w.id))
+const academic = existsSync("src/data/akademik.json")
+  ? new Set(JSON.parse(readFileSync("src/data/akademik.json", "utf8")).map((w) => w.id))
   : new Set();
 
 // Yazılmış anlam ve seviyeler korunur
@@ -16,7 +16,7 @@ const seen = new Set();
 for (const line of readFileSync("source/genel.txt", "utf8").split(/\r?\n/)) {
   const [w, pos] = line.split("|").map((s) => (s ?? "").trim());
   const id = w?.toLowerCase();
-  if (!id || seen.has(id) || yds.has(id)) continue;
+  if (!id || seen.has(id) || academic.has(id)) continue;
   seen.add(id);
   out.push({ tr: "", d: "", ...old.get(id), id, w, src: ["Genel"], pos });
 }
