@@ -38,7 +38,7 @@ export default function Misses() {
   const total = Object.keys(s.exam.miss).length;
   if (!q) return (
     <div className="empty">
-      <PageHead jp="復習" title="Yanlış defteri" sub={total ? `Bugünlük bitti. Defterde ${total} yanlış var; gramerde aynı konudan yeni sorular gelecek.` : "Defter boş. Testte yanlış yaptığın ve boş bıraktığın sorular buraya gelir."} />
+      <PageHead jp="復習" title="Yanlış defteri" sub={total ? `Bugünlük bitti. Defterde ${total} yanlış var; kelime dışında aynı konudan yeni sorular gelecek.` : "Defter boş. Testte yanlış yaptığın ve boş bıraktığın sorular buraya gelir."} />
       <Link className="btn" to="/exam">Sınav ekranına dön <span>→</span></Link>
     </div>
   );
@@ -47,9 +47,9 @@ export default function Misses() {
     <>
       <div className="progress label"><span>Yanlış defteri</span><div className="bar" /><span>{due.length} soru kaldı</span></div>
       <div className="box q-box">
-        <span className="sticker">{lesson ? `Aynı konudan yeni soru · ${lesson.title}` : PARTS[q.p][0]}</span>
+        <span className="sticker">{lesson ? lesson.id === q.p ? `${PARTS[q.p][0]} · yeni soru` : `Aynı konudan yeni soru · ${lesson.title}` : PARTS[q.p][0]}</span>
         <QuestionView key={q.id} q={q} picked={done?.picked} onPick={pick} show={!!done} />
-        {done && lesson && done.picked !== correctOf(q) && <p className="row"><Link className="btn ghost" to={`/lesson/${lesson.id}`}>Dersi yeniden oku <span>→</span></Link></p>}
+        {done && lesson && done.picked !== correctOf(q) && <p className="row"><Link className="btn ghost" to={lesson.to}>Dersi yeniden oku <span>→</span></Link></p>}
       </div>
       {done
         ? <button className="btn reveal" onClick={() => setDone(undefined)}>Sonraki <span>yeniden: {dueText(s.exam.miss[done.id].due)}</span></button>

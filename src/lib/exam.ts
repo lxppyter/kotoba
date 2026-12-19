@@ -1,6 +1,7 @@
+import CIKMIS from "../data/exams/cikmis.json" with { type: "json" };
 import { SEVIYE } from "../data/exams/seviye.ts";
 import { dayKey, EXAM_DAY, nextDayAt, shuffled } from "./daily.ts";
-import { lessonFor, LESSONS } from "./lesson.ts";
+import { lessonFor, LESSONS, TYPES } from "./lesson.ts";
 import { review, type StoredCard } from "./srs.ts";
 
 export type Question = {
@@ -11,7 +12,7 @@ export type Question = {
   q: string;
   a: string[];
   c?: number;     // verilirse seçenekler karıştırılmaz ve doğru cevap budur; yoksa a[0]
-  why: string;
+  why: string;    // çıkmış sorularda boştur
 };
 
 // YDS'deki sırayla bölümler ve soru sayıları
@@ -30,9 +31,15 @@ export const PARTS = {
 export type Part = keyof typeof PARTS;
 
 export type Test = { id: string; title: string; minutes: number; qs: Question[] };
-export const TESTS: Test[] = [{ id: "seviye", title: "Seviye testi", minutes: 180, qs: SEVIYE }];
+// Çıkmış sorular; ortak metinler bir kez yazılır, x metnin yeridir
+type Packed = { id: string; title: string; minutes: number; texts: string[]; qs: { n: string | number; p: string; t: string; q: string; a: string[]; c: number; x?: number }[] };
+export const PAST: Test[] = (CIKMIS as Packed[]).map((t) => ({
+  id: t.id, title: t.title, minutes: t.minutes,
+  qs: t.qs.map((q) => ({ id: `${t.id}-${q.n}`, p: q.p as Part, t: q.t, q: q.q, a: q.a, c: q.c, why: "", ...(q.x !== undefined && { text: t.texts[q.x] }) })),
+}));
+export const TESTS: Test[] = [{ id: "seviye", title: "Seviye testi", minutes: 180, qs: SEVIYE }, ...PAST];
 export const testOf = (id: string) => TESTS.find((t) => t.id === id);
-export const Q_BY_ID = new Map([...TESTS, ...LESSONS].flatMap((t) => t.qs).map((q) => [q.id, q]));
+export const Q_BY_ID = new Map([...TESTS, ...LESSONS, ...TYPES].flatMap((t) => t.qs).map((q) => [q.id, q]));
 
 export const TARGET = 95;
 export { EXAM_DAY };
@@ -71,15 +78,17 @@ export function finish(e: ExamState, now = Date.now()): ExamState {
   return { runs: [...e.runs, { test, start, at: Math.min(now, endsAt(e.run)), ans }], miss };
 }
 
-// Gramerde yanlış, o sorunun değil konunun eksiğidir: defter aynı dersten, en uzun süredir görülmeyen soruyu sorar.
-// Kelime, çeviri ve paragraf sorularının dersi yoktur; onlarda sorunun kendisi gelir.
+// Yanlış, o sorunun değil konunun ya da soru tipinin eksiğidir: defter aynı dersten, en uzun süredir görülmeyen soruyu sorar.
+// Kelimede eksik olan kelimenin kendisidir; orada aynı soru gelir.
 const BY_TOPIC: Part[] = ["gramer", "cloze", "tamamlama", "yakin"];
-export const lessonOfQ = (q: Question) => (BY_TOPIC.includes(q.p) ? lessonFor(q.t) : undefined);
+export const lessonOfQ = (q: Question) => (BY_TOPIC.includes(q.p) ? lessonFor(q.t) : undefined)
+  ?? (["kelime", "gramer", "cloze"].includes(q.p) ? undefined : TYPES.find((l) => l.id === q.p));
 export function askFor(e: ExamState, id: string): Question {
   const q = Q_BY_ID.get(id)!, l = lessonOfQ(q);
   if (!l) return q;
   const at = (x: Question) => e.seen?.[x.id] ?? 0;
-  return [...l.extra, ...l.qs].filter((x) => x.id !== id).reduce((a, b) => (at(b) < at(a) ? b : a));
+  const pool = [...l.extra, ...l.qs].filter((x) => x.id !== id), same = pool.filter((x) => x.t === q.t);
+  return (same.length >= 3 ? same : pool).reduce((a, b) => (at(b) < at(a) ? b : a));
 }
 
 export const dueMisses = (e: ExamState, day = dayKey()) =>

@@ -1,20 +1,23 @@
+import { Link } from "../lib/nav";
 import { correctOf, optionOrder, type Question } from "../lib/exam";
 
 const ABC = "ABCDE";
 
 // Boşluklar satır sonunda bölünmez; cloze metninde üzerinde çalışılan boşluk işaretlenir
-function Blanks({ text, now }: { text: string; now?: string }) {
+export function Blanks({ text, now }: { text: string; now?: string }) {
   return text.split(/((?:\(\d+\) )?----)/).map((x, i) =>
     i % 2 === 0 ? x : !now || x.startsWith(now) ? <mark key={i}>{x}</mark> : <span key={i} className="blank">{x}</span>);
 }
 
-export function QuestionView({ q, picked, onPick, show }: {
-  q: Question; picked?: number; onPick?: (i: number) => void; show?: boolean;
+// bare: ortak metin sorunun dışında gösterildiyse burada yinelenmez
+export function QuestionView({ q, picked, onPick, show, bare }: {
+  q: Question; picked?: number; onPick?: (i: number) => void; show?: boolean; bare?: boolean;
 }) {
+  const text = bare ? undefined : q.text;
   const right = correctOf(q);
   return (
-    <div className={q.text ? "q has-text" : "q"}>
-      {q.text && <div className="q-text" lang="en"><Blanks text={q.text} now={q.p === "cloze" ? q.q : undefined} /></div>}
+    <div className={text ? "q has-text" : "q"}>
+      {text && <div className="q-text" lang="en"><Blanks text={text} now={q.p === "cloze" ? q.q : undefined} /></div>}
       <div>
         <p className="q-q" lang={/^[(A-Z-]/.test(q.q) ? "en" : "tr"}>{q.p === "cloze" ? `${q.q} numaralı boşluğa hangisi gelmeli?` : <Blanks text={q.q} />}</p>
         <div className="q-a">
@@ -28,9 +31,9 @@ export function QuestionView({ q, picked, onPick, show }: {
           })}
         </div>
         {show && (
-          <div className="q-why">
+          <div className={`q-why ${picked === right ? "good" : "wrong"}`}>
             <span className="label">{q.t}{picked === undefined ? " · boş" : picked === right ? " · doğru" : " · yanlış"}</span>
-            <p>{q.why}</p>
+            <p>{q.why || <Link to={`/exam/${q.p}`}>Bu soru tipinin düşünme adımları →</Link>}</p>
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 // Soru bankasını denetler: npm run check
-import { PARTS, TESTS, correctOf, optionOrder, score, finish, dueMisses, emptyExam } from "../src/lib/exam.ts";
+import { PARTS, PAST, TESTS, correctOf, optionOrder, score, finish, dueMisses, emptyExam } from "../src/lib/exam.ts";
 
 const errors = [];
 const ok = (cond, msg) => cond || errors.push(msg);
@@ -7,19 +7,23 @@ const seen = new Set();
 const spots = [0, 0, 0, 0, 0];
 
 for (const t of TESTS) {
+  const past = PAST.includes(t);
   for (const q of t.qs) {
     ok(!seen.has(q.id), `${q.id}: aynı kimlik iki kez`);
     seen.add(q.id);
     ok(q.a.length === 5 && new Set(q.a).size === 5, `${q.id}: beş farklı seçenek yok`);
-    ok(q.why.length > 20 && q.t, `${q.id}: açıklama ya da konu eksik`);
+    ok((past || q.why.length > 20) && q.t && q.p in PARTS && correctOf(q) >= 0 && correctOf(q) < 5, `${q.id}: açıklama ya da konu eksik`);
     ok(optionOrder(q).slice().sort().join() === "0,1,2,3,4", `${q.id}: seçenek sırası bozuk`);
+    if (q.p === "paragraf") ok(q.text?.length > 400, `${q.id}: paragraf yok`);
+    if (q.p === "butunluk") ok(["(I)", "(II)", "(III)", "(IV)", "(V)"].every((n) => q.q.split(n).length === 2), `${q.id}: cümle numaraları`);
     if (/kelime|gramer|tamamlama/.test(q.p)) ok(q.q.includes("----"), `${q.id}: boşluk yok`);
     if (/diyalog|partamam/.test(q.p)) ok(q.text?.split("----").length === 2, `${q.id}: metinde tek boşluk olmalı`);
     if (q.p === "cloze") ok(q.text?.includes(`${q.q} ----`), `${q.id}: boşluk metinde yok`);
     spots[optionOrder(q).indexOf(correctOf(q))]++;
   }
   for (const [p, [name, n]] of Object.entries(PARTS))
-    ok(t.qs.filter((q) => q.p === p).length === n, `${t.id}: ${name} ${n} soru olmalı`);
+    ok(t.id === "c2022-2025" || t.qs.filter((q) => q.p === p).length === (t.id === "c2014i" && p === "gramer" ? n - 1 : n), // 2014 İlkbahar'ın 8. sorusunun cevabı anahtarda yok
+      `${t.id}: ${name} ${n} soru olmalı`);
 
   // Puan ve yanlış defteri
   const right = Object.fromEntries(t.qs.map((q) => [q.id, correctOf(q)]));

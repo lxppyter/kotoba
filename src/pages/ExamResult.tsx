@@ -10,22 +10,24 @@ export default function ExamResult() {
   const { runs } = useAppState().exam;
   const run = runs[Number(new URLSearchParams(location.search).get("i") ?? runs.length - 1)];
   const [all, setAll] = useState(false);
-  if (!run) return (
+  const test = run && testOf(run.test);
+  if (!test) return (
     <div className="empty">
       <PageHead jp="試験" title="Sonuç yok" />
       <Link className="btn" to="/exam">Sınav ekranına dön <span>→</span></Link>
     </div>
   );
 
-  const { qs, title } = testOf(run.test)!;
+  const { qs, title } = test;
   const sc = score(qs, run.ans);
   const need = Math.ceil((TARGET * qs.length) / 100) - sc.right;
   const wrong = qs.filter((q) => !isRight(q, run.ans));
   // Konu -> [yanlış sayısı, çalışılacak sayfa]
   const count = new Map<string, [number, string?]>();
   for (const q of wrong) {
-    const t = q.p === "kelime" ? `Kelime: ${q.t.toLocaleLowerCase("tr")}` : q.t, l = lessonOfQ(q);
-    const to = l ? `/lesson/${l.id}` : q.t === "Preposition" ? "/drill/preposition" : q.t === "Phrasal verb" ? "/drill/phrasal" : undefined;
+    const l = lessonOfQ(q), part = q.p === "kelime" ? "Kelime" : l?.id === q.p && PARTS[q.p][0];
+    const t = part === q.t ? q.t : part ? `${part}: ${q.t.includes("→") ? q.t : q.t.toLocaleLowerCase("tr")}` : q.t;
+    const to = l ? l.to : q.p === "kelime" && q.t !== "Phrasal verb" ? "/exam/kelime" : q.t === "Preposition" ? "/drill/preposition" : q.t === "Phrasal verb" ? "/drill/phrasal" : undefined;
     count.set(t, [(count.get(t)?.[0] ?? 0) + 1, to]);
   }
   const topics = [...count].sort((a, b) => b[1][0] - a[1][0]);
@@ -37,10 +39,10 @@ export default function ExamResult() {
       <section className="box exam-parts">
         {(Object.keys(PARTS) as Part[]).map((p) => {
           const r = score(qs.filter((q) => q.p === p), run.ans);
-          return (
+          return r.total > 0 && (
             <div key={p}>
-              <span>{PARTS[p][0]}</span>
-              <div className="bar"><i style={{ width: `${r.points}%` }} /></div>
+              <Link to={`/exam/${p}`}>{PARTS[p][0]}</Link>
+              <div className={`bar ${r.points < 50 ? "low" : r.points < 80 ? "mid" : ""}`}><i style={{ width: `${r.points}%` }} /></div>
               <b>{r.right} / {r.total}</b>
             </div>
           );
@@ -50,7 +52,7 @@ export default function ExamResult() {
         <p className="exam-topics"><span className="label">Çalışılacak konular</span>{topics.map(([t, [n, to]]) =>
           to ? <Link key={t} className="topic" to={to}>{t} <b>{n}</b> →</Link> : <span key={t} className="topic">{t} <b>{n}</b></span>)}</p>
       )}
-      {wrong.length > 0 && <p className="exam-note">Yanlış ve boş soruların deftere girdi. Yarından itibaren gramerde aynı konudan yeni sorular, ötekilerde sorunun kendisi gelecek.</p>}
+      {wrong.length > 0 && <p className="exam-note">Yanlış ve boş soruların deftere girdi. Yarından itibaren aynı konulardan yeni sorular gelecek; kelimede sorunun kendisi gelir.</p>}
       <div className="row exam-filter">
         <button className={all ? "btn ghost" : "btn"} onClick={() => setAll(false)}>Yanlışlar ({wrong.length})</button>
         <button className={all ? "btn" : "btn ghost"} onClick={() => setAll(true)}>Hepsi ({qs.length})</button>

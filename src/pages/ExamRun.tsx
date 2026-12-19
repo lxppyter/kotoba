@@ -13,7 +13,7 @@ const clock = (ms: number) => {
 export default function ExamRun() {
   const s = useAppState();
   const run = s.exam.run;
-  const qs = run ? testOf(run.test)!.qs : [];
+  const qs = (run && testOf(run.test)?.qs) || [];
   // Yarım kalan testte ilk boş sorudan devam edilir
   const [at, setAt] = useState(() => Math.max(0, qs.findIndex((q) => run!.ans[q.id] === undefined)));
   const [now, setNow] = useState(Date.now);

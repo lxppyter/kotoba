@@ -1,8 +1,10 @@
 import { PageHead } from "../components";
-import { daysLeft, dueMisses, EXAM_DAY, score, TARGET, testOf, TESTS } from "../lib/exam";
+import { daysLeft, dueMisses, EXAM_DAY, PAST, score, TARGET, testOf, TESTS } from "../lib/exam";
+import { TYPES } from "../lib/lesson";
 import { go, Link } from "../lib/nav";
 import { setState, useAppState } from "../lib/store";
 import { ydsLeft } from "../lib/today";
+import { LessonList } from "./LessonList";
 
 const fmtDay = (t: number | string) => new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 export const fmtPoints = (n: number) => n.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
@@ -13,7 +15,7 @@ export default function Exam() {
   const days = daysLeft(s.day);
   const due = dueMisses(s.exam, s.day).length;
   const left = ydsLeft(s);
-  const last = runs.at(-1);
+  const last = runs.findLast((r) => testOf(r.test));
   const lastScore = last && score(testOf(last.test)!.qs, last.ans);
 
   const start = (test: string) => {
@@ -21,6 +23,8 @@ export default function Exam() {
     setState({ ...s, exam: { ...s.exam, run: { test, start: Date.now(), ans: {} } } });
     go("/exam/run");
   };
+
+  const best = (id: string) => Math.max(...runs.filter((r) => r.test === id).map((r) => score(testOf(id)!.qs, r.ans).points));
 
   return (
     <>
@@ -38,7 +42,7 @@ export default function Exam() {
         </p>
       )}
 
-      {TESTS.map((t) => (
+      {TESTS.filter((t) => !PAST.includes(t)).map((t) => (
         <section key={t.id} className="box exam-test">
           <div>
             <h2>{t.title}</h2>
@@ -55,12 +59,38 @@ export default function Exam() {
 
       {due > 0 && <p className="exam-note"><Link className="btn" to="/exam/misses">{due} yanlışını çöz <span>→</span></Link></p>}
 
+      <section className="exam-types">
+        <h2>Çıkmış sınavlar</h2>
+        <p className="muted">{PAST.length} test, {PAST.reduce((n, t) => n + t.qs.length, 0).toLocaleString("tr-TR")} soru. Gerçek sınavdaki gibi süreli çöz.</p>
+        <ul className="lessons past">
+          {PAST.map((t) => {
+            const now = run?.test === t.id, top = best(t.id);
+            return (
+              <li key={t.id}>
+                <button className="box" onClick={() => (now ? go("/exam/run") : confirm(`${t.title}: ${t.minutes} dakikalık süre başlasın mı?`) && start(t.id))}>
+                  <span>{t.title}</span><span className="muted">{t.qs.length} soru · {t.minutes} dk</span>
+                  <small className={now ? "now" : top >= 0 ? "done" : ""}>{now ? "devam et" : top >= 0 ? `${fmtPoints(top)} puan` : "başla →"}</small>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="exam-types">
+        <h2>Soru tipleri</h2>
+        <p className="muted">Her tip başka bir düşünme biçimi ister. Önce yöntemi oku, sonra örneklerde dene.</p>
+        <LessonList list={TYPES} />
+      </section>
+
       {runs.length > 0 && (
         <section className="box exam-runs">
           <span className="label">Sonuçlar · defterde {Object.keys(miss).length} soru</span>
           <ul>
             {runs.map((r, i) => {
-              const t = testOf(r.test)!, sc = score(t.qs, r.ans);
+              const t = testOf(r.test);
+              if (!t) return null;
+              const sc = score(t.qs, r.ans);
               return (
                 <li key={r.start}>
                   <Link to={`/exam/result?i=${i}`}><b>{fmtPoints(sc.points)}</b><span>{t.title}</span><span className="muted">{sc.right} / {sc.total} doğru</span><span className="muted">{fmtDay(r.at)}</span></Link>

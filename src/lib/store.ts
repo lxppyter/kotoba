@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from "react";
 import { dayKey, prevDay } from "./daily";
 import { emptyDrill, type DrillState } from "./drill";
-import { emptyExam, endsAt, finish, type ExamState } from "./exam";
+import { emptyExam, endsAt, finish, testOf, type ExamState } from "./exam";
 import type { LessonState } from "./lesson";
 import { review, type StoredCard } from "./srs";
 
-export type Settings = { perDay: number; theme: "light" | "dark" };
+export type Settings = { perDay: number };
 export type AppState = {
   seed: string;                      // cihaza özel: herkesin kelime sırası farklı
   day: string;                       // ekrandaki listenin günü
@@ -25,13 +25,13 @@ const OLD_KEY = "kotoba.v2";
 export const defaults = (): AppState => ({
   seed: Math.random().toString(36).slice(2, 10),
   day: dayKey(), done: [], cards: {}, log: {}, exam: emptyExam(), drill: emptyDrill(), lessons: {},
-  settings: { perDay: 20, theme: "light" },
+  settings: { perDay: 20 },
 });
 
 type OldState = {
   cards: Record<string, StoredCard>;
   log?: Record<string, { reviews: number }>;
-  settings?: { newPerDay?: number; theme?: Settings["theme"] };
+  settings?: { newPerDay?: number };
   seed?: string;
 };
 
@@ -42,7 +42,7 @@ function fromOld(o: OldState): AppState {
     seed: o.seed || d.seed,
     cards: Object.fromEntries(Object.entries(o.cards).filter(([, c]) => c.reps > 0)),
     log: Object.fromEntries(Object.entries(o.log ?? {}).map(([k, v]) => [k, v.reviews])),
-    settings: { perDay: o.settings?.newPerDay ?? d.settings.perDay, theme: o.settings?.theme ?? d.settings.theme },
+    settings: { perDay: o.settings?.newPerDay ?? d.settings.perDay },
   };
 }
 
@@ -70,10 +70,8 @@ export const rolled = (s: AppState, today = dayKey()): AppState =>
 let state = rolled(parse(localStorage.getItem(KEY)) ?? parse(localStorage.getItem(OLD_KEY)) ?? defaults());
 const subs = new Set<() => void>();
 
-const save = () => {
-  localStorage.setItem(KEY, JSON.stringify(state));
-  document.documentElement.dataset.theme = state.settings.theme;
-};
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+localStorage.removeItem("kotoba.sorular"); // sorular artık sitenin içinde
 save(); // tohum ilk açılışta kalıcı olsun, liste yenilemede değişmesin
 
 export function setState(next: AppState) {
@@ -88,7 +86,6 @@ export const useAppState = () =>
 // Geri tuşuyla dönülen sayfa ve öteki sekmeler eski ilerlemeyi geri yazmasın
 const reread = () => {
   state = rolled(parse(localStorage.getItem(KEY)) ?? state);
-  document.documentElement.dataset.theme = state.settings.theme;
   subs.forEach((f) => f());
 };
 addEventListener("pageshow", (e) => e.persisted && reread());
@@ -102,7 +99,7 @@ export function rollDay() {
 // Süresi dolan testi bitirir; bitirdiyse true döner
 export function settleExam() {
   const { run } = state.exam;
-  if (!run || Date.now() < endsAt(run)) return false;
+  if (!run || !testOf(run.test) || Date.now() < endsAt(run)) return false;
   setState({ ...state, exam: finish(state.exam) });
   return true;
 }

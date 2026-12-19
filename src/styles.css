@@ -1,7 +1,6 @@
 /* Swiss ızgara: 12 sütun, ince çizgiler, kutusuz ve gölgesiz. Başlıklar Dela Gothic One, metin M PLUS 2.
-   Açık tema: Linen Light · Tropical Current · Blue Meridian
-   Koyu tema: Buttercream · Coral Pink · Blue Granite
-   İki üçlü birbirine karışmaz; tonlar color-mix ile türetilir. */
+   Her rengin tek anlamı var, tonlar color-mix ile türetilir:
+   yeşil = doğru ve sıradaki adım · sarı = buraya bak · kırmızı = yanlış ve tuzak · mavi = bilgi ve senin seçimin */
 @font-face { font-family: "Dela Kanji"; src: url("./fonts/dela-kanji.woff2") format("woff2"); font-display: swap; } /* yalnızca sitedeki kanjiler */
 @font-face { font-family: "M PLUS Kanji"; src: url("./fonts/mplus-kanji.woff2") format("woff2"); font-display: swap; } /* menüdeki küçük kanjiler */
 @view-transition { navigation: auto; }
@@ -10,6 +9,8 @@
   --c1: #F4F0E4; /* Linen Light */
   --c2: #44A194; /* Tropical Current */
   --c3: #537D96; /* Blue Meridian */
+  --yellow: #F2C14E;
+  --red: #C8503F;
 
   --bg: var(--c1);
   --ink: color-mix(in oklab, var(--c3), black 62%);
@@ -18,27 +19,15 @@
   --edge: var(--ink);               /* ızgara çizgisi */
   --accent: var(--c2);              /* ana düğme */
   --on-accent: var(--ink);
-  --mark: color-mix(in oklab, var(--c2), var(--c1) 55%);
+  --mark: color-mix(in oklab, var(--yellow), var(--c1) 25%);
+  --red-soft: color-mix(in oklab, var(--red), var(--c1) 82%);
+  --blue: color-mix(in oklab, var(--c3), black 22%);
+  --blue-soft: color-mix(in oklab, var(--c3), var(--c1) 80%);
   --soft: color-mix(in oklab, var(--c2), var(--c1) 80%);
 
   --display: "Dela Gothic One", "Arial Black", sans-serif;
   --body: "M PLUS 2", "Segoe UI", sans-serif;
   --jp: "Dela Kanji", "Dela Gothic One", "Yu Gothic", sans-serif;
-}
-[data-theme="dark"] {
-  --c1: #FFF1DB; /* Buttercream */
-  --c2: #EF5A6F; /* Coral Pink */
-  --c3: #536493; /* Blue Granite */
-
-  --bg: color-mix(in oklab, var(--c3), black 58%);
-  --ink: var(--c1);
-  --muted: color-mix(in oklab, var(--c1), var(--c3) 45%);
-  --line: color-mix(in oklab, var(--c3), black 15%);
-  --edge: var(--c1);
-  --accent: var(--c2);
-  --on-accent: color-mix(in oklab, var(--c3), black 70%);
-  --mark: color-mix(in oklab, var(--c2), var(--c1) 35%);
-  --soft: color-mix(in oklab, var(--c2), black 60%);
 }
 
 * { box-sizing: border-box; }
@@ -73,8 +62,6 @@ b, strong { font-weight: 700; }
 .top nav .jp { font-family: "M PLUS Kanji", "Yu Gothic", sans-serif; font-size: 13px; color: var(--muted); margin-right: 6px; }
 .top nav a:hover { border-color: var(--line); }
 .top nav [aria-current] { font-weight: 700; border-color: var(--accent); }
-.theme { width: 32px; height: 32px; margin-block: -8px; font-size: 16px; }
-.theme:hover { background: var(--soft); }
 
 main { padding: 40px 0 96px; }
 
@@ -128,8 +115,8 @@ h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: ba
 .seg i { display: block; min-width: 4px; }
 .legend { display: flex; gap: 8px 24px; margin-top: 12px; font-size: 14px; flex-wrap: wrap; }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; }
-.k-known { background: var(--ink); }
-.k-learning { background: var(--accent); }
+.k-known { background: var(--accent); }
+.k-learning { background: var(--yellow); }
 .k-new { background: var(--line); }
 .backup { margin-top: 16px; font-size: 14px; color: var(--muted); }
 .backup button { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
@@ -148,6 +135,7 @@ h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: ba
 .grades b { font-size: 18px; }
 .grades kbd, .q-a kbd { font: 700 14px var(--body); }
 .grades .yes { background: var(--accent); color: var(--on-accent); }
+.grades .no { background: var(--red-soft); }
 .grades button:hover { background: var(--ink); color: var(--bg); }
 .reveal { display: flex; width: 100%; margin-top: 24px; padding: 22px 20px; font-size: 18px; }
 .reveal span { font-size: 14px; font-weight: 500; }
@@ -156,7 +144,7 @@ h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: ba
 /* ---------- Kelime listesi ---------- */
 .search { width: 100%; padding: 14px 0; border: 0; border-bottom: 3px solid var(--edge); background: none; color: var(--ink); font: 400 clamp(22px, 3vw, 34px)/1.3 var(--display); outline: none; }
 .search::placeholder { color: var(--line); }
-.search:focus { border-color: var(--accent); }
+.search:focus { border-color: var(--blue); }
 .count { margin: 16px 0 12px; }
 .list { list-style: none; margin: 0; padding: 0; }
 .list li { display: grid; grid-template-columns: var(--side) minmax(0, 7fr) 2fr; gap: var(--gap); padding: 12px 0; align-items: baseline; border-bottom: 1px solid var(--line); }
@@ -195,27 +183,30 @@ a.stat:hover { background: var(--soft); }
 .q-box > .sticker { margin-bottom: 14px; }
 .q.has-text { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .q-text { white-space: pre-line; line-height: 1.8; }
-.q mark, .blank { white-space: nowrap; }
-.q mark { background: var(--mark); color: var(--ink); padding: 0 4px; }
-[data-theme="dark"] .q mark { color: var(--on-accent); }
+.q mark, .q-text mark, .blank { white-space: nowrap; }
+.q mark, .q-text mark { background: var(--mark); color: var(--ink); padding: 0 4px; }
 .q-q { margin: 0 0 18px; font-size: 18px; font-weight: 700; line-height: 1.65; max-width: 860px; }
 .q-a { border-top: 1px solid var(--line); }
 .q-a button { display: flex; width: 100%; gap: 16px; align-items: baseline; text-align: left; padding: 12px; border-bottom: 1px solid var(--line); }
-.q-a button:not(:disabled):hover { background: var(--soft); }
+.q-a button:not(:disabled):not(.on):hover { background: var(--blue-soft); }
 .q-a button:disabled { cursor: default; color: var(--muted); }
-.q-a button.on, .q-a button.ok { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.q-a button.bad { text-decoration: line-through; color: var(--ink); background: var(--soft); }
-.q-why { margin-top: 18px; padding-left: 16px; border-left: 3px solid var(--accent); }
+.q-a button.ok { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.q-a button.on { background: var(--blue); color: var(--bg); font-weight: 700; }
+.q-a button.bad { text-decoration: line-through; text-decoration-color: var(--red); color: var(--ink); background: var(--red-soft); box-shadow: inset 6px 0 var(--red); }
+.q-why { margin-top: 18px; padding-left: 16px; border-left: 6px solid var(--accent); }
+.q-why.wrong { border-color: var(--red); }
 .q-why p { margin-top: 6px; max-width: 860px; }
 .q-nav { margin: 0 0 28px; }
 .q-nav .warn { margin-left: auto; }
 .q-grid { display: grid; grid-template-columns: repeat(20, 1fr); border: solid var(--line); border-width: 1px 0 0 1px; }
 .q-grid button { height: 36px; border: solid var(--line); border-width: 0 1px 1px 0; font-size: 13px; }
-.q-grid button:hover { background: var(--soft); }
-.q-grid .full { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.q-grid button:hover { background: var(--blue-soft); }
+.q-grid .full { background: var(--blue); color: var(--bg); font-weight: 700; }
 .q-grid .now { background: var(--ink); color: var(--bg); }
 
 .exam-parts > div { display: grid; grid-template-columns: var(--side) minmax(0, 1fr) 70px; gap: var(--gap); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.bar.low i { background: var(--red); }
+.bar.mid i { background: var(--yellow); }
 .exam-parts b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .exam-topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin: 28px 0; }
 .exam-topics .label { width: 100%; }
@@ -241,9 +232,9 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
 .forms { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: flex-start; }
 .forms label { flex: 1 1 180px; }
 .forms input { display: block; width: 100%; padding: 8px 0; font: 700 24px/1.4 var(--body); color: var(--ink); background: none; border: 0; border-bottom: 3px solid var(--edge); border-radius: 0; outline: none; opacity: 1; }
-.forms input:focus { border-color: var(--accent); }
+.forms input:focus { border-color: var(--blue); }
 .forms input.ok { border-color: var(--accent); background: var(--accent); color: var(--on-accent); padding-inline: 10px; }
-.forms input.bad { text-decoration: line-through; border-color: var(--line); }
+.forms input.bad { text-decoration: line-through; border-color: var(--red); background: var(--red-soft); padding-inline: 10px; }
 .forms b { display: block; margin-top: 8px; font-size: 20px; }
 .forms .btn { align-self: flex-end; }
 .drill-list { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: var(--gap); padding: 18px 0 40px; }
@@ -253,7 +244,7 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
 .drill-list li:first-child { padding-top: 2px; }
 .drill-list li > div { display: grid; gap: 2px; align-content: start; }
 .drill-list li > div:only-child { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
-.drill-list mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.drill-list mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 
 /* ---------- Gramer dersleri ---------- */
 .lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); border-bottom: 1px solid var(--edge); }
@@ -267,17 +258,16 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
 .lesson > * { grid-column: 2; max-width: 760px; }
 .lesson > .ph { grid-column: 1 / -1; max-width: none; }
 .lesson .ph h1 { font-size: clamp(30px, 4.6vw, 60px); }
-.lesson .core { padding: 26px 28px; background: var(--accent); color: var(--on-accent); border: 0; font-size: 20px; font-weight: 700; line-height: 1.65; margin-bottom: 8px; }
-.lesson .core .sticker { color: inherit; margin-bottom: 8px; }
+.lesson .core { padding: 26px 28px; background: var(--blue-soft); border: 0; border-left: 6px solid var(--blue); font-size: 20px; font-weight: 700; line-height: 1.65; margin-bottom: 8px; }
+.lesson .core .sticker { color: var(--blue); margin-bottom: 8px; }
 .lesson > h2 { margin: 44px 0 10px; padding-top: 16px; border-top: 1px solid var(--edge); font-size: 26px; line-height: 1.3; width: 100%; }
 .lesson > p { margin: 8px 0; }
 .lesson > ul, .lesson > ol { margin: 8px 0; padding-left: 24px; }
 .lesson > ol li { margin: 4px 0; padding-left: 4px; }
 .lesson > ol li::marker { font-weight: 700; }
-.lesson em { font-style: normal; font-weight: 700; background: linear-gradient(transparent 62%, var(--soft) 62%); }
-[data-theme="light"] .lesson em { background: linear-gradient(transparent 62%, color-mix(in oklab, var(--c2), var(--c1) 62%) 62%); }
-.lesson .trap { margin: 18px 0; padding-left: 18px; border-left: 6px solid var(--c3); }
-.lesson .trap .label { display: block; }
+.lesson em { font-style: normal; font-weight: 700; background: linear-gradient(transparent 62%, var(--mark) 62%); }
+.lesson .trap { margin: 22px 0; padding: 14px 18px; background: var(--red-soft); border-left: 6px solid var(--red); }
+.lesson .trap .label { display: block; color: color-mix(in oklab, var(--red), black 25%); }
 .lesson .table { margin: 14px 0; overflow-x: auto; }
 .lesson table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
 .lesson th { text-align: left; font-size: 13px; color: var(--muted); }
@@ -340,3 +330,13 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
   .lesson { font-size: 16px; }
   .lesson .core { padding: 20px 18px; font-size: 17px; }
 }
+/* Soru tipi dersinde ortak metin, sorularının üstünde bir kez durur */
+.lesson > .q-text { position: static; width: 100%; margin-top: 44px; }
+.exam-types { margin: 44px 0; }
+.exam-types h2 { font-size: 26px; }
+.exam-types p { margin: 6px 0 14px; }
+.past button { display: grid; grid-template-columns: 1fr auto 96px; gap: 16px; align-items: baseline; width: 100%; height: 100%; padding: 14px 0; text-align: left; font-weight: 700; }
+.past button:hover { background: var(--blue-soft); }
+.past button .muted { font-size: 14px; font-weight: 500; }
+.past small { text-align: right; justify-self: end; }
+.past .now { padding: 2px 10px; background: var(--blue); color: var(--bg); font-weight: 700; }

@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { DECK_IDS, DECKS } from "./src/lib/drill";
-import { LESSONS } from "./src/lib/lesson";
+import { LESSONS, TYPES } from "./src/lib/lesson";
 
 // Her bölüm ayrı bir HTML sayfasıdır: klasör -> [giriş dosyası, sekme başlığı]
 const SECTIONS: Record<string, [string, string]> = {
@@ -11,20 +11,19 @@ const SECTIONS: Record<string, [string, string]> = {
 };
 // Bölümün içindeki sayfalar: adres -> sekme başlığı
 const SUB: Record<string, string> = {
-  ...Object.fromEntries(LESSONS.map((l) => [`lesson/${l.id}`, l.title])),
+  ...Object.fromEntries([...LESSONS, ...TYPES].map((l) => [l.to.slice(1), l.title])),
   "drill/hepsi": "Karışık kalıplar",
   ...Object.fromEntries(DECK_IDS.flatMap((d) => [[`drill/${d}`, DECKS[d][0]], [`drill/${d}/list`, `${DECKS[d][0]} listesi`]])),
   "exam/run": "Test", "exam/result": "Sonuç", "exam/misses": "Yanlış defteri",
 };
 
 const html = (entry: string, title: string) => `<!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>${title} · kotoba</title>
-<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("kotoba.v3")).settings.theme||"light"}catch(e){}</script>
 </head>
 <body>
 <div id="root"></div>

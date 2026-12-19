@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { PageHead } from "../components";
 import { correctOf, isRight, type Answers, type Question } from "../lib/exam";
-import { LESSONS, lessonOf, type Block } from "../lib/lesson";
+import { LESSONS, TYPES, type Block } from "../lib/lesson";
 import { Link, PATH } from "../lib/nav";
 import { review } from "../lib/srs";
 import { getState, setState } from "../lib/store";
-import { QuestionView } from "./ExamQuestion";
+import { Blanks, QuestionView } from "./ExamQuestion";
 
 // *İngilizce* ve **vurgu**
 const Rich = ({ t }: { t: string }) => t.split(/(\*\*.+?\*\*|\*.+?\*)/).map((x, i) =>
@@ -28,19 +28,23 @@ function BlockView({ b }: { b: Block }) {
   return <List>{b.items.map((x) => <li key={x}><Rich t={x} /></li>)}</List>;
 }
 
-export default function LessonPage() {
-  const l = lessonOf(PATH[1]);
-  const [ans, setAns] = useState<Answers>({});
-  if (!l) return <div className="empty"><PageHead jp="文法" title="Ders yok" /><Link className="btn" to="/lesson">Derslere dön</Link></div>;
+// Gramer dersleri ile soru tipi dersleri aynı sayfayı kullanır
+const TYPE = PATH[0] === "exam";
+const LIST = TYPE ? TYPES : LESSONS, HOME = TYPE ? "/exam" : "/lesson", JP = TYPE ? "試験" : "文法";
 
-  const at = LESSONS.indexOf(l), next = LESSONS[at + 1];
+export default function LessonPage() {
+  const l = LIST.find((x) => x.id === PATH[1]);
+  const [ans, setAns] = useState<Answers>({});
+  if (!l) return <div className="empty"><PageHead jp={JP} title="Ders yok" /><Link className="btn" to={HOME}>Derslere dön</Link></div>;
+
+  const at = LIST.indexOf(l), next = LIST[at + 1];
   const answered = l.qs.filter((q) => ans[q.id] !== undefined).length;
   const right = l.qs.filter((q) => isRight(q, ans)).length;
 
   const pick = (q: Question, i: number) => {
     const now = { ...ans, [q.id]: i }, s = getState();
     setAns(now);
-    // Yanlış deftere girer; beşi de cevaplanınca ders bitmiş sayılır
+    // Yanlış deftere girer; soruların hepsi cevaplanınca ders bitmiş sayılır
     const miss = i === correctOf(q) ? s.exam.miss : { ...s.exam.miss, [q.id]: review(s.exam.miss[q.id], false) };
     const lessons = Object.keys(now).length < l.qs.length ? s.lessons
       : { ...s.lessons, [l.id]: { right: l.qs.filter((x) => isRight(x, now)).length, at: Date.now() } };
@@ -49,22 +53,25 @@ export default function LessonPage() {
 
   return (
     <article className="lesson">
-      <PageHead jp="文法" title={l.title} sub={<Link to="/lesson">← Ders {at + 1} / {LESSONS.length}</Link>} />
+      <PageHead jp={JP} title={l.title} sub={<Link to={HOME}>← {TYPE ? "Soru tipi" : "Ders"} {at + 1} / {LIST.length}</Link>} />
       <section className="box core"><span className="sticker">Konunun özü</span><p>{l.core}</p></section>
       {l.blocks.map((b, i) => <BlockView key={i} b={b} />)}
       <h2>Şimdi sen dene</h2>
       {l.qs.map((q, i) => (
-        <div key={q.id} className="box q-box">
-          <span className="sticker">{i + 1} / {l.qs.length}</span>
-          <QuestionView q={q} picked={ans[q.id]} onPick={(n) => pick(q, n)} show={ans[q.id] !== undefined} />
-        </div>
+        <Fragment key={q.id}>
+          {q.text && q.text !== l.qs[i - 1]?.text && <div className="q-text" lang="en"><Blanks text={q.text} /></div>}
+          <div className="box q-box">
+            <span className="sticker">{i + 1} / {l.qs.length}</span>
+            <QuestionView q={q} picked={ans[q.id]} onPick={(n) => pick(q, n)} show={ans[q.id] !== undefined} bare />
+          </div>
+        </Fragment>
       ))}
       {answered === l.qs.length && (
         <div className="lesson-end">
-          <p><b>{right} / {l.qs.length} doğru.</b> {right === l.qs.length ? "Konu oturmuş." : right >= 4 ? "İyi. Yarın bu konudan yeni bir soru gelecek." : "Dersi bir daha oku, sonra testi yeniden çöz. Yarın bu konudan yeni sorular gelecek."}</p>
+          <p><b>{right} / {l.qs.length} doğru.</b> {right === l.qs.length ? `${TYPE ? "Yöntem" : "Konu"} oturmuş.` : right >= l.qs.length * 0.8 ? "İyi. Yanlışların yarın deftere gelecek." : "Dersi bir daha oku, sonra testi yeniden çöz. Yanlışların yarın deftere gelecek."}</p>
           <div className="row">
             <button className="btn ghost" onClick={() => setAns({})}>Testi yeniden çöz</button>
-            {next ? <Link className="btn" to={`/lesson/${next.id}`}>{next.title} <span>→</span></Link> : <Link className="btn" to="/exam">Sınav ekranı <span>→</span></Link>}
+            {next ? <Link className="btn" to={next.to}>{next.title} <span>→</span></Link> : <Link className="btn" to="/exam">Sınav ekranı <span>→</span></Link>}
           </div>
         </div>
       )}

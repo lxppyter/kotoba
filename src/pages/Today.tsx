@@ -3,7 +3,7 @@ import { downloadBackup, needsBackup } from "../lib/backup";
 import { dayKey, nextDayAt, shuffled, wordOfDay } from "../lib/daily";
 import { DECK_IDS, drillsLeft } from "../lib/drill";
 import { daysLeft, dueMisses, EXAM_DAY, TARGET } from "../lib/exam";
-import { LESSONS } from "../lib/lesson";
+import { LESSONS, TYPES, type Lesson } from "../lib/lesson";
 import { Link } from "../lib/nav";
 import { STATUS_TR, statusOf, streak, useAppState, type Status } from "../lib/store";
 import { todayLeft } from "../lib/today";
@@ -20,14 +20,18 @@ export default function Today() {
   const words = todayLeft(s).length;
   const due = dueMisses(s.exam, s.day).length;
   const drills = drillsLeft(s.drill, DECK_IDS, s.day, s.seed).length;
-  const lesson = LESSONS.find((l) => !s.lessons[l.id]);
-  const lessonToday = Object.values(s.lessons).some((l) => dayKey(l.at) === s.day);
+  // Her gün bir gramer dersi ve bir soru tipi
+  const lessonJob = (name: string, list: Lesson[], home: string): Job => {
+    const next = list.find((l) => !s.lessons[l.id]);
+    return next ? [name, next.title, next.to, list.some((l) => s.lessons[l.id] && dayKey(s.lessons[l.id].at) === s.day)] : [name, "hepsi bitti", home, true];
+  };
 
   // Günün işleri, yapılacakları sırayla: [iş, ayrıntı, adres, bitti mi]
   const jobs: Job[] = [
     ...(s.exam.runs.length ? [] : [["Seviye testi", s.exam.run ? "yarım kaldı" : "80 soru", "/exam", false]] satisfies Job[]),
     ...(!Object.keys(s.exam.miss).length ? [] : [["Yanlış defteri", due ? `${due} soru` : "bugünlük yok", "/exam/misses", !due]] satisfies Job[]),
-    lesson ? ["Gramer dersi", lesson.title, `/lesson/${lesson.id}`, lessonToday] : ["Gramer dersleri", "hepsi bitti", "/lesson", true],
+    lessonJob("Gramer dersi", LESSONS, "/lesson"),
+    lessonJob("Soru tipi", TYPES, "/exam"),
     ["Kelimeler", words ? `${words} kelime` : `${s.done.length} kelime bitti`, "/study", !words],
     ["Kalıplar", drills ? `${drills} kalıp` : "bugünlük bitti", "/drill/hepsi", !drills],
   ];
