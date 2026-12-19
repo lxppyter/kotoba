@@ -1,6 +1,6 @@
 # Kotoba
 
-[EN](README.en.md) | **TR**
+**TR** | [EN](README.en.md)
 
 Kotoba, YDS ve genel İngilizce kelimelerini kartlarla çalıştıran bir kelime uygulamasıdır. Her gün herkese kendi kelime listesini verir: önce FSRS'in tekrar zamanı gelen kelimeleri, sonra rastgele yeni kelimeler. Liste 24 saatte bir yenilenir, günün kelimesi herkeste aynıdır.
 
