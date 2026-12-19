@@ -1,40 +1,26 @@
-import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { createEmptyCard, fsrs, generatorParameters, Rating, type Card } from "ts-fsrs";
 
 // localStorage'da tarihler sayı (ms) olarak tutulur
 export type StoredCard = Omit<Card, "due" | "last_review"> & { due: number; last_review?: number };
 
-const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retention: 0.9 }));
-export const GRADES: Grade[] = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
+// Dakikalık adımlar kapalı: her kelime günde en çok bir kez sorulur, sonrası gün olarak planlanır
+const scheduler = fsrs(generatorParameters({ enable_fuzz: true, enable_short_term: false, request_retention: 0.9 }));
 
-const toInput = (c: StoredCard | undefined, now: Date) =>
-  c ? { ...c, last_review: c.last_review ?? null } : createEmptyCard(now);
-
-const store = (c: Card): StoredCard => ({ ...c, due: +c.due, last_review: c.last_review ? +c.last_review : undefined });
-
-export function review(c: StoredCard | undefined, g: Grade, now = new Date()): StoredCard {
-  return store(scheduler.next(toInput(c, now), now, g).card);
+// İlk görüşte bilinen kelime zaten biliniyordur (Easy); sonraki doğru cevaplar Good sayılır
+export function review(c: StoredCard | undefined, knows: boolean, now = new Date()): StoredCard {
+  const grade = !knows ? Rating.Again : c ? Rating.Good : Rating.Easy;
+  const card = c ? { ...c, last_review: c.last_review ?? null } : createEmptyCard(now);
+  const next = scheduler.next(card, now, grade).card;
+  return { ...next, due: +next.due, last_review: next.last_review ? +next.last_review : undefined };
 }
 
-function fmt(ms: number) {
-  const MIN = 60000, DAY = 86400000;
-  if (ms < 3600000) return Math.max(1, Math.round(ms / MIN)) + " dk";
-  if (ms < DAY) return Math.round(ms / 3600000) + " sa";
-  const d = Math.round(ms / DAY);
-  if (d < 31) return d + " g";
-  if (d < 365) return +(d / 30).toFixed(1) + " ay";
-  return +(d / 365).toFixed(1) + " yıl";
-}
+const DAY = 86400000;
 
-// Düğmelerde gösterilecek tahmini aralıklar
-export function preview(c: StoredCard | undefined, now = new Date()): string[] {
-  const p = scheduler.repeat(toInput(c, now), now);
-  return GRADES.map((g) => fmt(+p[g].card.due - +now));
+// Kelimenin ne zaman geri geleceği
+export function dueText(due: number, now = Date.now()) {
+  const d = Math.round((due - now) / DAY);
+  if (d <= 1) return "yarın";
+  if (d < 31) return `${d} gün sonra`;
+  if (d < 365) return `${Math.round(d / 30)} ay sonra`;
+  return `${Math.round(d / 365)} yıl sonra`;
 }
-
-export type Status = "new" | "learning" | "young" | "mature";
-export function statusOf(c?: StoredCard): Status {
-  if (!c || c.state === State.New) return "new";
-  if (c.state === State.Learning || c.state === State.Relearning) return "learning";
-  return c.stability >= 21 ? "mature" : "young";
-}
-export const STATUS_TR: Record<Status, string> = { new: "yeni", learning: "öğreniliyor", young: "genç", mature: "oturmuş" };

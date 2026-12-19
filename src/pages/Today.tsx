@@ -1,50 +1,52 @@
 import { Link } from "react-router-dom";
 import { Extra, Speak, Tags } from "../components";
-import { statusOf, STATUS_TR, type Status } from "../lib/srs";
-import { dayKey, dueIds, newLeft, nextNew, streak, todayLog, useAppState } from "../lib/store";
-import { hash, STUDYABLE, WORDS } from "../lib/words";
+import { downloadBackup, needsBackup } from "../lib/backup";
+import { nextDayAt, shuffled, wordOfDay } from "../lib/daily";
+import { STATUS_TR, statusOf, streak, todayLeft, useAppState, type Status } from "../lib/store";
+import { BY_ID, STUDYABLE, WORDS } from "../lib/words";
 
-const ORDER: Status[] = ["mature", "young", "learning", "new"];
+const ORDER: Status[] = ["known", "learning", "new"];
+const WOD_ORDER = shuffled(STUDYABLE.map((w) => w.id), "wod");
 
 export default function Today() {
   const s = useAppState();
-  const due = dueIds(s).length;
-  const nl = nextNew(s, newLeft(s)).length;
-  const total = due + nl;
-  const counts: Record<Status, number> = { new: 0, learning: 0, young: 0, mature: 0 };
-  for (const w of WORDS) counts[statusOf(s.cards[w.id])]++;
-  // Günün kelimesi yalnız tarihe bağlı: gün boyunca değişmez
-  const wod = STUDYABLE.length ? STUDYABLE[hash("wod" + dayKey()) % STUDYABLE.length] : null;
-  const date = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+  const left = todayLeft(s).length;
+  const done = s.done.length;
+  const counts: Record<Status, number> = { known: 0, learning: 0, new: 0 };
+  for (const w of WORDS) counts[statusOf(s, w.id)]++;
+  const wod = BY_ID.get(wordOfDay(WOD_ORDER, s.day))!;
+  const date = new Date(s.day).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const at = new Date(nextDayAt(s.day)).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
 
   return (
     <div className="home">
       <section className="home-main">
         <span className="sticker"><span className="jp">今日</span>{date}</span>
-        <h1>{total ? <>{total} kart<br />seni bekliyor</> : <>Bugünlük<br />bitti</>}</h1>
+        <h1>{left ? <>{left} kelime<br />seni bekliyor</> : <>Bugünlük<br />bitti</>}</h1>
         <div className="home-cta">
-          {total
-            ? <Link className="btn" to="/study">Çalışmaya başla <span>→</span></Link>
-            : <span className="muted">Yarın yeni kartlarla görüşürüz.</span>}
+          {left > 0 && <Link className="btn" to="/study">{done > 0 ? "Devam et" : "Öğrenmeye başla"} <span>→</span></Link>}
+          <span className="muted">Yeni liste: {at}</span>
         </div>
         <div className="mini-stats">
-          <div className="stat due"><span className="label">Tekrar</span><b>{due}</b></div>
-          <div className="stat"><span className="label">Yeni</span><b>{nl}</b></div>
-          <div className="stat"><span className="label">Bugün</span><b>{todayLog(s).reviews}</b></div>
+          <div className="stat due"><span className="label">Kalan</span><b>{left}</b></div>
+          <div className="stat"><span className="label">Biten</span><b>{done}</b></div>
           <div className="stat"><span className="label">Seri</span><b>{streak(s)}</b></div>
         </div>
+        {needsBackup(s) && (
+          <p className="backup">
+            {s.backupAt ? "Son yedeğin 7 günden eski." : "Henüz yedek almadın."} <button onClick={downloadBackup}>Yedeği indir</button>
+          </p>
+        )}
       </section>
 
-      {wod && (
-        <section className="home-wod box">
-          <span className="sticker alt"><span className="jp">今日の言葉</span>Günün kelimesi</span>
-          <div className="w" lang="en">{wod.w}</div>
-          <Tags w={wod}><Speak text={wod.w} /></Tags>
-          <div className="tr">{wod.tr}</div>
-          <div className="muted">{wod.d}</div>
-          <Extra w={wod} />
-        </section>
-      )}
+      <section className="home-wod box">
+        <span className="sticker alt"><span className="jp">今日の言葉</span>Günün kelimesi</span>
+        <div className="w" lang="en">{wod.w}</div>
+        <Tags w={wod}><Speak text={wod.w} /></Tags>
+        <div className="tr">{wod.tr}</div>
+        {wod.d && <div className="muted">{wod.d}</div>}
+        <Extra w={wod} />
+      </section>
 
       <section className="home-progress box">
         <span className="label">İlerleme · {WORDS.length} kelime</span>

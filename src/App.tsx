@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { getState, setState, useAppState } from "./lib/store";
+import { getState, rollDay, setState, useAppState } from "./lib/store";
 import Settings from "./pages/Settings";
 import Study from "./pages/Study";
 import Today from "./pages/Today";
@@ -21,11 +21,17 @@ function Brand() {
 }
 
 export default function App() {
-  const { settings } = useAppState();
+  const { settings, day } = useAppState();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const current = NAV.find(([to]) => (to === "/" ? pathname === "/" : pathname.startsWith(to)));
 
+  // Açık kalan sekmede de gün dönünce liste yenilensin
+  useEffect(() => {
+    const t = setInterval(rollDay, 30000);
+    document.addEventListener("visibilitychange", rollDay);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", rollDay); };
+  }, []);
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
     if (!open) return;
@@ -72,7 +78,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Today />} />
-          <Route path="/study" element={<Study />} />
+          <Route path="/study" element={<Study key={day} />} />
           <Route path="/words" element={<Words />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Today />} />

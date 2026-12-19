@@ -143,18 +143,17 @@ main { padding: 28px 0 96px; }
 .extra { margin-top: 16px; font-size: 15px; text-align: left; }
 .extra p { margin: 6px 0; }
 
-.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+.grades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 26px; }
 .grades button {
   display: grid; gap: 2px; justify-items: center; padding: 14px 10px; border-radius: 18px;
   border: var(--b) solid var(--edge); box-shadow: var(--shadow); background: var(--surface); transition: transform .12s, box-shadow .12s;
 }
 .grades button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--edge); }
 .grades button b { font: 400 24px/1.1 var(--display); text-transform: uppercase; }
-.grades button small { font-size: 12px; font-weight: 700; }
-.grades button kbd { font: 600 11px var(--body); color: var(--muted); }
-.grades .g1 { background: var(--pop); }
-.grades .g3 { background: var(--accent); color: var(--on-accent); }
-.grades .g3 kbd { color: inherit; }
+.grades button kbd { font: 600 11px var(--body); color: inherit; }
+.grades button small { font-size: 12px; font-weight: 600; }
+.grades .no { background: var(--pop); }
+.grades .yes { background: var(--accent); color: var(--on-accent); }
 .reveal { margin: 26px auto 0; display: flex; width: fit-content; padding: 18px 34px; font-size: 15px; }
 .reveal span { opacity: .7; }
 .keys { color: var(--muted); font-size: 12px; margin-top: 18px; text-align: center; }
@@ -189,7 +188,6 @@ label.field input { width: 96px; padding: 8px 14px; border: var(--b) solid var(-
   .crumb-now { display: none; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .stat b { font-size: 48px; }
-  .grades { grid-template-columns: repeat(2, 1fr); }
   .card .ghost-jp { display: none; }
   .list li { grid-template-columns: 1fr; gap: 4px; }
   .list .st { text-align: left; }
@@ -205,9 +203,12 @@ main:has(.home) { padding: 26px 0 20px; }
 .home-main { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
 .home-main .sticker { align-self: flex-start; }
 .home-main h1 { margin: 0; font: 400 clamp(44px, 6.4vw, 92px)/.95 var(--display); text-transform: uppercase; }
-.mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.home-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .mini-stats .stat { padding: 10px 12px 12px; border-radius: 16px; }
 .mini-stats .stat b { font-size: clamp(28px, 3.4vw, 40px); margin-top: 6px; }
+.backup { margin: 0; font-size: 13px; color: var(--muted); }
+.backup button { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .home-wod { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 32px 28px; min-width: 0; }
 .home-wod > .sticker { position: absolute; top: -14px; left: 22px; }
 .home-wod .w { font: 400 clamp(44px, 6vw, 84px)/.95 var(--display); text-transform: uppercase; word-break: break-word; }
@@ -219,8 +220,7 @@ main:has(.home) { padding: 26px 0 20px; }
 .legend { display: flex; gap: 14px; font-size: 12px; font-weight: 600; flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; border: var(--b) solid var(--edge); }
-.k-mature { background: var(--ink); }
-.k-young { background: var(--pop); }
+.k-known { background: var(--ink); }
 .k-learning { background: var(--accent); }
 .k-new { background: var(--bg); }
 .seg .k-new { background: var(--surface); }

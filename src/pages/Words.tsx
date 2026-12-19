@@ -1,7 +1,6 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { PageHead, Speak } from "../components";
-import { statusOf, STATUS_TR } from "../lib/srs";
-import { useAppState } from "../lib/store";
+import { statusOf, STATUS_TR, useAppState } from "../lib/store";
 import { WORDS } from "../lib/words";
 
 const fold = (s: string) => s.toLocaleLowerCase("tr");
@@ -27,7 +26,7 @@ export default function Words() {
       <p className="count label">{res.length} sonuç{res.length > LIMIT ? ` · ilk ${LIMIT}` : ""}</p>
       <ul className="list box">
         {res.slice(0, LIMIT).map((w) => {
-          const c = s.cards[w.id], st = statusOf(c);
+          const st = statusOf(s, w.id);
           return (
             <li key={w.id}>
               <span className="w" lang="en">{w.w} <Speak text={w.w} label="▶" /></span>
@@ -36,7 +35,7 @@ export default function Words() {
                 {w.tr || <span className="muted">Türkçe anlam henüz yok</span>}
                 {w.d && <span className="muted"> · {w.d}</span>}
               </span>
-              <span className={`st ${st}`}>{STATUS_TR[st]}{c ? " · " + new Date(c.due).toLocaleDateString("tr-TR") : ""}</span>
+              <span className={`st ${st}`}>{STATUS_TR[st]}</span>
             </li>
           );
         })}

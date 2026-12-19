@@ -1,27 +1,18 @@
 import { useState } from "react";
 import { PageHead } from "../components";
-import { dayKey, defaults, getState, setState, useAppState } from "../lib/store";
+import { downloadBackup } from "../lib/backup";
+import { defaults, parse, rolled, setState, useAppState } from "../lib/store";
 
 export default function Settings() {
   const s = useAppState();
   const [msg, setMsg] = useState("");
 
-  const exportJson = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(getState())], { type: "application/json" }));
-    a.download = `kotoba-yedek-${dayKey()}.json`;
-    a.click();
-  };
-
   const importJson = async (file?: File) => {
     if (!file) return;
-    try {
-      const data = JSON.parse(await file.text());
-      if (!data.cards) throw new Error();
-      const d = defaults();
-      setState({ ...d, ...data, settings: { ...d.settings, ...data.settings } });
-      setMsg(`Yüklendi: ${Object.keys(data.cards).length} kart.`);
-    } catch { setMsg("Dosya okunamadı."); }
+    const data = parse(await file.text());
+    if (!data) { setMsg("Dosya okunamadı."); return; }
+    setState(rolled(data));
+    setMsg(`Yüklendi: ${Object.keys(data.cards).length} kelime.`);
   };
 
   const reset = () => {
@@ -35,12 +26,12 @@ export default function Settings() {
       <PageHead jp="設定" title="Ayarlar" sub="İlerleme yalnızca bu tarayıcıda durur. Ara ara yedek al." />
       <div className="settings box">
         <label className="field">
-          Günlük yeni kelime sayısı
-          <input type="number" min={0} max={200} value={s.settings.newPerDay}
-            onChange={(e) => setState({ ...s, settings: { ...s.settings, newPerDay: Math.max(0, +e.target.value || 0) } })} />
+          Günlük kelime sayısı
+          <input type="number" min={0} max={200} value={s.settings.perDay}
+            onChange={(e) => setState({ ...s, settings: { ...s.settings, perDay: Math.min(200, Math.max(0, Math.floor(+e.target.value) || 0)) } })} />
         </label>
         <div className="row">
-          <button className="btn" onClick={exportJson}>Yedeği indir (JSON)</button>
+          <button className="btn" onClick={downloadBackup}>Yedeği indir (JSON)</button>
           <label className="btn ghost">
             Yedekten yükle
             <input type="file" accept="application/json" hidden onChange={(e) => importJson(e.target.files?.[0])} />

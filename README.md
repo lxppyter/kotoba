@@ -2,7 +2,7 @@
 
 [EN](README.en.md) | **TR**
 
-Kotoba, aralıklı tekrar (FSRS) yöntemiyle çalışan kişisel bir İngilizce kelime uygulamasıdır. YDS ve genel İngilizce kelimelerini kartlarla çalıştırır, her kelimeyi unutmaya yaklaştığın anda yeniden karşına çıkarır.
+Kotoba, YDS ve genel İngilizce kelimelerini kartlarla çalıştıran bir kelime uygulamasıdır. Her gün herkese kendi kelime listesini verir: önce FSRS'in tekrar zamanı gelen kelimeleri, sonra rastgele yeni kelimeler. Liste 24 saatte bir yenilenir, günün kelimesi herkeste aynıdır.
 
 *Kotoba (言葉), Japonca "kelime" demektir.*
 

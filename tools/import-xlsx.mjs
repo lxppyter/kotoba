@@ -1,6 +1,6 @@
 // Kullanım: npm run import:yds  (ya da node tools/import-xlsx.mjs <xlsx> <çıktı.json> <etiket>)
 // Sütunlar: A sıra, B kelime, C Türkçe anlam, D alan
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { inflateRawSync } from "node:zlib";
 
 const [src, out, tag = "YDS"] = process.argv.slice(2);
@@ -56,7 +56,12 @@ for (const x of words) {
   if (!map.has(k)) map.set(k, x);
   else if (!map.get(k).tr.includes(x.tr)) map.get(k).tr += "; " + x.tr;
 }
-const list = [...map.values()].map((x) => ({ id: x.w.toLowerCase(), ...x }));
+// Yazılmış seviyeler korunur
+const lvl = new Map(existsSync(out) ? JSON.parse(readFileSync(out, "utf8")).map((x) => [x.id, x.lvl]) : []);
+const list = [...map.values()].map((x) => {
+  const id = x.w.toLowerCase();
+  return { id, ...x, ...(lvl.get(id) && { lvl: lvl.get(id) }) };
+});
 
 writeFileSync(out, JSON.stringify(list));
 console.log(`${words.length} satır, ${list.length} tekil kelime -> ${out}`);

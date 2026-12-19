@@ -33,11 +33,5 @@ for (const list of Object.values(lists)) {
 export const WORDS: Word[] = [...map.values()].sort((a, b) => a.w.localeCompare(b.w));
 export const BY_ID = map;
 
-// Yeni kartların sırası: id'den türetilen sabit karışık sıra
-export const hash = (s: string) => {
-  let h = 2166136261;
-  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return h >>> 0;
-};
-// Türkçe anlamı olmayan kelimeler (henüz zenginleştirilmemiş genel kelimeler) karta girmez
+// Türkçe anlamı olmayan kelimeler karta girmez
 export const STUDYABLE = WORDS.filter((w) => w.tr);

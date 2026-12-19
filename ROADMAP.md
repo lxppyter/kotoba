@@ -4,13 +4,15 @@ Hedef: YDS'de 95+, yurt dışında iş görüşmesi ve günlük hayatta rahat ko
 
 ## Kelimeler
 
-- [x] YDS listesi (4552 kelime), FSRS ile aralıklı tekrar
+- [x] YDS listesi (4552 kelime)
 - [x] Genel kelime listesi (3506 kelime)
-- [ ] Genel kelimelerin Türkçe anlamları
+- [x] Genel kelimelerin Türkçe anlamları
+- [x] Bütün kelimelerin seviyeleri (A1–C2)
+- [x] Herkese farklı, 24 saatte yenilenen günlük liste; tekrarlar FSRS ile
 - [ ] Eş anlamlılar, zıt anlamlılar, eş sesliler
 - [ ] Kullanım farkları (ör. affect / effect, rise / raise)
 - [ ] Idiom ve phrasal verb'ler
-- [ ] Her kelimeye bir örnek cümle
+- [ ] Her kelimeye seviyesine göre bir örnek cümle
 
 ## Speaking
 

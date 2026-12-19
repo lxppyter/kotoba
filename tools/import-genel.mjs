@@ -7,6 +7,10 @@ const yds = existsSync("src/data/yds.json")
   ? new Set(JSON.parse(readFileSync("src/data/yds.json", "utf8")).map((w) => w.id))
   : new Set();
 
+// Yazılmış anlam ve seviyeler korunur
+const OUT = "src/data/genel.json";
+const old = new Map(existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).map((w) => [w.id, w]) : []);
+
 const out = [];
 const seen = new Set();
 for (const line of readFileSync("source/genel.txt", "utf8").split(/\r?\n/)) {
@@ -14,7 +18,7 @@ for (const line of readFileSync("source/genel.txt", "utf8").split(/\r?\n/)) {
   const id = w?.toLowerCase();
   if (!id || seen.has(id) || yds.has(id)) continue;
   seen.add(id);
-  out.push({ id, w, tr: "", d: "", src: ["Genel"], pos });
+  out.push({ tr: "", d: "", ...old.get(id), id, w, src: ["Genel"], pos });
 }
-writeFileSync("src/data/genel.json", JSON.stringify(out));
+writeFileSync(OUT, JSON.stringify(out));
 console.log(`genel.json: ${out.length} kelime`);
