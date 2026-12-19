@@ -10,18 +10,27 @@ belki, olabilir ki | perhaps, maybe, possibly, conceivably | [Perhaps] the resul
 iddiaya göre, sözde | allegedly, supposedly, purportedly | He [allegedly] stole documents from the company.
 aslında, gerçekte | actually, in fact, in reality, as a matter of fact | The building looks old, but it was [actually] built in 1990.
 esasen, temelde | basically, essentially, fundamentally, in essence | The two theories are [essentially] the same.
+gerçekten de | indeed, truly, genuinely | The task was [indeed] harder than we had expected.
+teoride, kâğıt üzerinde | theoretically, in theory, on paper | [Theoretically], the machine could run for a hundred years.
 
 ## Sentence adverbs: tutum @b
 ne yazık ki | unfortunately, sadly, regrettably | [Unfortunately], most of the paintings were lost in the fire.
 neyse ki | fortunately, luckily, thankfully | [Fortunately], nobody was injured in the accident.
 şaşırtıcı biçimde | surprisingly, astonishingly, strikingly, amazingly | [Surprisingly], the cheapest phone performed best.
 ilginçtir ki | interestingly, curiously, intriguingly | [Interestingly], the same custom exists in two distant countries.
-açıkçası, dürüst olmak gerekirse | frankly, honestly, to be honest, candidly | [Frankly], I do not think the plan will work.
+açıkçası, dürüst olmak gerekirse | frankly, honestly, to be honest, candidly, truthfully | [Frankly], I do not think the plan will work.
 beklendiği gibi | predictably, unsurprisingly, as expected | [Predictably], prices rose as soon as the tax was introduced.
 kısaca | briefly, in short, in brief, in a nutshell | [In short], the experiment was a failure.
+umarım ki | hopefully, with any luck | [Hopefully], the weather will be better tomorrow.
+ideal olarak | ideally, in an ideal world | [Ideally], every child should learn to swim.
+bu arada, sırası gelmişken | incidentally, by the way | [Incidentally], I met your cousin at the conference.
+ne gariptir ki | strangely, oddly, strangely enough | [Strangely], nobody heard the explosion.
+doğal olarak, haliyle | naturally, of course, understandably | [Naturally], the parents were worried about their son.
+ne ironiktir ki | ironically, paradoxically | [Ironically], the fire station burned down.
+bana göre, şahsen | personally, in my opinion, in my view | [Personally], I prefer the old design.
 
 ## Focus adverbs @c
-yalnızca | only, solely, merely, exclusively, purely | The decision was based [solely] on cost.
+yalnızca | only, solely, merely, exclusively, purely, simply | The decision was based [solely] on cost.
 özellikle | especially, particularly, in particular, notably | Children are [particularly] sensitive to air pollution.
 başlıca, büyük ölçüde | mainly, mostly, chiefly, primarily, largely, predominantly | The disease affects [mainly] older people.
 tam olarak | exactly, precisely, just | Nobody knows [exactly] when the city was founded.
@@ -47,6 +56,7 @@ biraz, az miktarda | slightly, somewhat, marginally, a little | The second versi
 yaklaşık olarak | approximately, roughly, about, around | The wall is [approximately] three metres high.
 görece | relatively, comparatively | The new treatment is [relatively] cheap.
 yeterince | sufficiently, adequately, enough | The workers were not [adequately] trained.
+ciddi biçimde, ağır | seriously, severely, gravely | Three passengers were [seriously] injured in the crash.
 
 ## Zaman @e
 aniden | suddenly, abruptly, all of a sudden, unexpectedly | The meeting ended [abruptly] when the alarm rang.
@@ -76,4 +86,6 @@ ayrı ayrı | separately, individually, one by one | Each patient was examined [
 gizlice | secretly, covertly, in secret | They [secretly] recorded the conversation.
 kendiliğinden | automatically, spontaneously, of its own accord | The doors open [automatically].
 doğru biçimde | correctly, accurately, properly | The device measures temperature [accurately].
+akıllıca | wisely, sensibly, prudently | She [wisely] decided to wait for a better offer.
+gizli kalmak kaydıyla | confidentially, in confidence, off the record | The minister told the journalist about the plan [off the record].
 `;

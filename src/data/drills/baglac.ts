@@ -25,6 +25,8 @@ unlike | + isim | -den farklı olarak | [Unlike] most birds, penguins cannot fly
 as opposed to | + isim | -in aksine, -e karşılık | The course focuses on practice [as opposed to] theory.
 however hard | + özne + fiil | ne kadar çok ... -se de | [However hard] he tried, he could not open the door.
 no matter how | + sıfat/zarf + cümle | ne kadar ... olursa olsun | [No matter how] careful you are, accidents can happen.
+much as | + cümle | her ne kadar ... -se de | [Much as] I admire his work, I cannot agree with him.
+in contrast to | + isim | -in aksine | [In contrast to] his brother, he is very shy.
 
 ## Ekleme
 moreover | ; moreover, + cümle | üstelik, dahası | The flat is small; [moreover], the rent is too high.
@@ -53,6 +55,11 @@ now that | + cümle | artık ... -dığına göre | [Now that] the exams are ove
 seeing that | + cümle | -dığına göre, madem ki | [Seeing that] the shop is closed, we will have to come back tomorrow. | Zaman
 inasmuch as | + cümle | -dığı için, -dığı ölçüde (resmî) | The decision is important [inasmuch as] it affects every citizen.
 given that | + cümle | -dığı göz önüne alınırsa | [Given that] he had no experience, he did remarkably well. | Koşul
+by reason of | + isim | -den dolayı (resmî) | He was excused from the army [by reason of] his age.
+by virtue of | + isim | sayesinde, -den dolayı (resmî) | She became a citizen [by virtue of] her marriage.
+on the grounds that | + cümle | gerekçesiyle | The request was refused [on the grounds that] it came too late.
+on the grounds of | + isim | gerekçesiyle | He resigned [on the grounds of] ill health.
+seeing as | + cümle | madem ki, -dığına göre | [Seeing as] we are all here, let's begin. | Zaman
 
 ## Sonuç
 therefore | ; therefore, + cümle | bu nedenle | The road was blocked; [therefore], we took another route.
@@ -65,6 +72,9 @@ so | , so + cümle | bu yüzden | The museum was free, [so] it was very crowded.
 so that (so ... that) | so + sıfat/zarf + that + cümle | o kadar ... ki | The lecture was [so] boring [that] half the audience left.
 such that (such ... that) | such + (a) + sıfat + isim + that | öyle bir ... ki | It was [such] a heavy storm [that] several trees fell.
 for this reason | ; for this reason, + cümle | bu nedenle | Bats hunt at night; [for this reason], they rely on sound.
+as a consequence | ; as a consequence, + cümle | sonuç olarak | The bridge collapsed; [as a consequence], the village was cut off.
+that is why | ; that is why + cümle | bu yüzden | The soil is poor; [that is why] few crops grow here.
+which is why | , which is why + cümle | bu yüzden | The road is narrow, [which is why] lorries cannot use it.
 
 ## Zaman
 when | + cümle | -dığında | [When] the bell rang, everyone left the room.
@@ -84,6 +94,9 @@ since (zaman) | + V2 / tarih; ana cümle have V3 | -den beri | They have lived a
 meanwhile | ; meanwhile, + cümle | bu arada | Boil the rice; [meanwhile], chop the vegetables.
 upon | + isim / -ing | -ınca, -er -mez | [Upon] hearing the news, she left for the airport.
 as long as (zaman) | + cümle | -dığı sürece | I will remember that day [as long as] I live. | Koşul
+barely when (barely ... when) | Barely had + özne + V3 + when + V2 | -er -mez | [Barely] had the meeting begun [when] an argument broke out.
+just as (zaman) | + cümle | tam -dığı sırada | The phone rang [just as] I was leaving the house. | Benzerlik ve örnek
+for (süre) | + süre; ana cümle çoğunlukla have V3 | -dır, boyunca | The castle has been empty [for] two hundred years.
 
 ## Koşul
 if | + cümle | eğer, -se | [If] you heat ice, it melts.
@@ -104,6 +117,9 @@ without | + isim / -ing | olmasaydı, olmadan | [Without] your help, I would hav
 but for | + isim | olmasaydı | [But for] the seat belt, he would have been killed.
 whether or not | + cümle | -se de -mese de | The meeting will go ahead [whether or not] he attends.
 assuming that | + cümle | varsayarsak | [Assuming that] prices stay the same, the project will cost two million. | Sebep
+suppose | + cümle | diyelim ki, varsayalım ki | [Suppose] you lost your job, what would you do?
+what if | + cümle | ya ... -se | [What if] the train is late? We will miss our flight.
+if only | + V2 / had V3 | keşke | [If only] I had listened to your advice!
 
 ## Amaç
 so that | + cümle (can, could, will, would) | -sin diye, -mesi için | She spoke slowly [so that] everyone could understand her.
@@ -126,6 +142,7 @@ for example | ; for example, + cümle | örneğin | Some animals can live withou
 for instance | ; for instance, + cümle | örneğin | Many words have changed meaning; [for instance], "nice" once meant "foolish".
 such as | + isim | gibi, örneğin | Root vegetables [such as] carrots store energy underground.
 as if | + cümle | sanki, -mış gibi | He behaves [as if] he owned the place.
+as though | + cümle | sanki, -mış gibi | She looked at me [as though] I were a stranger.
 `;
 
 // Eşleşmeli bağlaçlar. Satır: kalıp | boşluğa gelen | Türkçesi | cümle | boşluğa uyabilecek başka seçenekler

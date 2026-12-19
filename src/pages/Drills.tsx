@@ -8,7 +8,7 @@ export default function Drills() {
   const total = drillsLeft(s.drill, DECK_IDS, s.day, s.seed).length;
   return (
     <>
-      <PageHead jp="型" title="Kalıplar" sub={`Her desteden günde ${NEW_PER_DECK} yeni kalıp; yanlışların ertesi gün geri gelir.`} />
+      <PageHead jp="型" title="Kalıplar" sub={`Her desteden günde ${NEW_PER_DECK} yeni kalıp; yanlışların ertesi gün, bildiklerin unutmadan hemen önce geri gelir.`} />
       {total > 0
         ? <p className="exam-note"><Link className="btn" to="/drill/hepsi">Karışık çalış · {total} <span>→</span></Link></p>
         : <p className="exam-note">Bugünün kalıpları bitti.</p>}

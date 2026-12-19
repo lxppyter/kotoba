@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { PageHead } from "../components";
-import { isRight, PARTS, score, TARGET, testOf, type Part } from "../lib/exam";
-import { lessonFor } from "../lib/lesson";
+import { isRight, lessonOfQ, PARTS, score, TARGET, testOf, type Part } from "../lib/exam";
 import { Link } from "../lib/nav";
 import { useAppState } from "../lib/store";
 import { fmtPoints } from "./Exam";
@@ -22,9 +21,14 @@ export default function ExamResult() {
   const sc = score(qs, run.ans);
   const need = Math.ceil((TARGET * qs.length) / 100) - sc.right;
   const wrong = qs.filter((q) => !isRight(q, run.ans));
-  const count = new Map<string, number>();
-  for (const q of wrong) count.set(q.t, (count.get(q.t) ?? 0) + 1);
-  const topics = [...count].sort((a, b) => b[1] - a[1]);
+  // Konu -> [yanlış sayısı, çalışılacak sayfa]
+  const count = new Map<string, [number, string?]>();
+  for (const q of wrong) {
+    const t = q.p === "kelime" ? `Kelime: ${q.t.toLocaleLowerCase("tr")}` : q.t, l = lessonOfQ(q);
+    const to = l ? `/lesson/${l.id}` : q.t === "Preposition" ? "/drill/preposition" : q.t === "Phrasal verb" ? "/drill/phrasal" : undefined;
+    count.set(t, [(count.get(t)?.[0] ?? 0) + 1, to]);
+  }
+  const topics = [...count].sort((a, b) => b[1][0] - a[1][0]);
 
   return (
     <>
@@ -43,12 +47,10 @@ export default function ExamResult() {
         })}
       </section>
       {topics.length > 0 && (
-        <p className="exam-topics"><span className="label">Çalışılacak konular</span>{topics.map(([t, n]) => {
-          const l = lessonFor(t);
-          return l ? <Link key={t} className="topic" to={`/lesson/${l.id}`}>{t} <b>{n}</b> →</Link> : <span key={t} className="topic">{t} <b>{n}</b></span>;
-        })}</p>
+        <p className="exam-topics"><span className="label">Çalışılacak konular</span>{topics.map(([t, [n, to]]) =>
+          to ? <Link key={t} className="topic" to={to}>{t} <b>{n}</b> →</Link> : <span key={t} className="topic">{t} <b>{n}</b></span>)}</p>
       )}
-      {wrong.length > 0 && <p className="exam-note">Yanlış ve boş soruların deftere girdi; yarından itibaren yeniden sorulacak.</p>}
+      {wrong.length > 0 && <p className="exam-note">Yanlış ve boş soruların deftere girdi. Yarından itibaren gramerde aynı konudan yeni sorular, ötekilerde sorunun kendisi gelecek.</p>}
       <div className="row exam-filter">
         <button className={all ? "btn ghost" : "btn"} onClick={() => setAll(false)}>Yanlışlar ({wrong.length})</button>
         <button className={all ? "btn" : "btn ghost"} onClick={() => setAll(true)}>Hepsi ({qs.length})</button>

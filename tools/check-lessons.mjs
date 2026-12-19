@@ -1,5 +1,5 @@
 // Dersleri denetler: npm run check
-import { optionOrder, correctOf, Q_BY_ID, TESTS } from "../src/lib/exam.ts";
+import { askFor, emptyExam, optionOrder, correctOf, Q_BY_ID, TESTS } from "../src/lib/exam.ts";
 import { LESSONS, lessonFor } from "../src/lib/lesson.ts";
 
 const errors = [];
@@ -15,10 +15,15 @@ for (const l of LESSONS) {
     for (const t of b.k === "table" ? b.rows.flat() : "items" in b ? b.items : [b.text])
       ok((t.match(/\*/g) ?? []).length % 2 === 0, `${l.id}: yıldız kapanmamış: ${t}`);
   }
-  for (const q of l.qs) {
+  ok(l.extra.length === 5, `${l.id}: ${l.extra.length} yedek soru`);
+  // Defter aynı soruyu sormaz, yedekler bitmeden tekrar etmez
+  const e = { ...emptyExam(), seen: {} }, asked = new Set();
+  for (let i = 1; i <= 9; i++) { const q = askFor(e, l.qs[0].id); asked.add(q.id); e.seen[q.id] = i; }
+  ok(asked.size === 9 && !asked.has(l.qs[0].id), `${l.id}: defter sırası ${[...asked]}`);
+  for (const q of [...l.qs, ...l.extra]) {
     ok(q.a.length === 5 && new Set(q.a).size === 5 && q.why, `${q.id}: seçenek ya da açıklama`);
     ok(q.q.split("----").length === 2, `${q.id}: tek boşluk olmalı`);
-    ok(Q_BY_ID.get(q.id) === q, `${q.id}: yanlış defteri bulamıyor`);
+    if (l.qs.includes(q)) ok(Q_BY_ID.get(q.id) === q, `${q.id}: yanlış defteri bulamıyor`);
     spots[optionOrder(q).indexOf(correctOf(q))]++;
   }
 }

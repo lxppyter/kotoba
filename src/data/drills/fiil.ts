@@ -57,6 +57,9 @@ wear | wore | worn | giymek, yıpranmak
 weave | wove | woven | dokumak
 withdraw | withdrew | withdrawn | geri çekmek, çekilmek
 write | wrote | written | yazmak
+saw | sawed | sawn/sawed | testereyle kesmek
+sew | sewed | sewn/sewed | dikmek (dikiş)
+dive | dived/dove | dived | dalmak (suya)
 
 ## V2 ve V3 aynı
 bend | bent | bent | bükmek, eğilmek
@@ -122,6 +125,7 @@ win | won | won | kazanmak
 wind | wound | wound | sarmak, kıvrılmak
 withhold | withheld | withheld | vermemek, saklı tutmak
 withstand | withstood | withstood | dayanmak
+speed | sped/speeded | sped/speeded | hız yapmak
 
 ## V1 ve V3 aynı
 become | became | become | olmak, haline gelmek
@@ -148,4 +152,5 @@ split | split | split | bölmek, ayrılmak
 spread | spread | spread | yayılmak, yaymak
 thrust | thrust | thrust | itmek, saplamak
 upset | upset | upset | üzmek, bozmak
+fit | fit/fitted | fit/fitted | uymak (beden)
 `;

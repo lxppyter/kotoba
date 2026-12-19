@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { PageHead, Speak } from "../components";
-import { answerDrill, DECK_IDS, DECKS, DRILL_BY_ID, drillsLeft, formOk, isRightDrill, options, type Deck, type Drill } from "../lib/drill";
+import { answerDrill, DECK_IDS, DECKS, DRILL_BY_ID, drillsLeft, formOk, isRightDrill, options, plain, type Deck, type Drill } from "../lib/drill";
 import { Link, PATH } from "../lib/nav";
 import { dueText } from "../lib/srs";
 import { getState, setState, useAppState } from "../lib/store";
@@ -11,7 +11,7 @@ export function Sentence({ s, fill }: { s: string; fill?: string }) {
 }
 export const full = (d: Drill) => (d.s ?? "").replace("----", d.kind === "fill" ? d.ans[0] : "").replace(/[[\]]/g, "");
 
-const ASK = { rel: "İşaretli bağlaç hangi ilişkiyi kurar?", fill: "Boşluğa hangisi gelir?", syn: "Eş anlamlısı hangisi?", form: "V2 ve V3 hâlini yaz." };
+const ASK = { rel: "İşaretli bağlaç hangi ilişkiyi kurar?", mean: "İşaretli fiilin anlamı hangisi?", fill: "Boşluğa hangisi gelir?", syn: "Eş anlamlısı hangisi?", form: "V2 ve V3 hâlini yaz." };
 
 function Forms({ d, given, onAnswer }: { d: Drill; given?: string[]; onAnswer: (g: string[]) => void }) {
   const [v, setV] = useState(["", ""]);
@@ -47,7 +47,9 @@ export default function DrillRun() {
   const [done, setDone] = useState<{ id: string; given: string[]; opts: string[] }>();
   const [tally, setTally] = useState({ ok: 0, n: 0 });
   const d = DRILL_BY_ID.get(done?.id ?? left[0]);
-  const opts = useMemo(() => done?.opts ?? (d && d.kind !== "form" ? options(d, s.day) : []), [d, done, s.day]);
+  const opts = useMemo(() => done?.opts ?? (d && d.kind !== "form" ? options(d, s.day, s.drill.cards[d.id]?.reps) : []), [d, done, s.day]);
+  // Soru Türkçeden İngilizceye mi?
+  const back = !!d && (d.kind === "rel" || d.kind === "mean") && opts.includes(plain(d.w));
 
   const answer = useCallback((given: string[]) => {
     if (!d || done) return;
@@ -76,7 +78,7 @@ export default function DrillRun() {
   );
 
   const right = done && isRightDrill(d, done.given);
-  const big = d.kind === "syn" || d.kind === "form";
+  const big = d.kind === "syn" || d.kind === "form" || back;
   return (
     <>
       <div className="progress label">
@@ -87,14 +89,16 @@ export default function DrillRun() {
       <div className="box q-box drill">
         <span className="sticker">{DECKS[d.deck][0]}</span>
         <div className="q">
-          {big
+          {back
+            ? <p className="drill-w tr">{d.tr}{d.use && <small>{d.use}</small>}</p>
+            : big
             ? <p className="drill-w" lang="en">{d.w}{d.kind === "form" && <small>{d.tr}</small>}</p>
             : <p className="drill-s" lang="en"><Sentence s={d.s!} /></p>}
-          <p className="label">{ASK[d.kind]}</p>
+          <p className="label">{back ? (d.kind === "rel" ? "Bu anlamı hangi bağlaç verir?" : "Bu anlama gelen fiil hangisi?") : ASK[d.kind]}</p>
           {d.kind === "form"
             ? <Forms key={d.id} d={d} given={done?.given} onAnswer={answer} />
             : (
-              <div className={d.kind === "rel" ? "q-a" : "q-a short"}>
+              <div className={!back && (d.kind === "rel" || d.kind === "mean") ? "q-a" : "q-a short"}>
                 {opts.map((o, n) => {
                   const cls = !done ? "" : d.ans.includes(o) ? "ok" : o === done.given[0] ? "bad" : "";
                   return <button key={o} className={cls} disabled={!!done} onClick={() => answer([o])}><kbd>{n + 1}</kbd><span>{o}</span></button>;

@@ -44,7 +44,7 @@ export default function LessonPage() {
     const miss = i === correctOf(q) ? s.exam.miss : { ...s.exam.miss, [q.id]: review(s.exam.miss[q.id], false) };
     const lessons = Object.keys(now).length < l.qs.length ? s.lessons
       : { ...s.lessons, [l.id]: { right: l.qs.filter((x) => isRight(x, now)).length, at: Date.now() } };
-    setState({ ...s, exam: { ...s.exam, miss }, lessons });
+    setState({ ...s, exam: { ...s.exam, miss, seen: { ...s.exam.seen, [q.id]: Date.now() } }, lessons });
   };
 
   return (
@@ -61,7 +61,7 @@ export default function LessonPage() {
       ))}
       {answered === l.qs.length && (
         <div className="lesson-end">
-          <p><b>{right} / {l.qs.length} doğru.</b> {right === l.qs.length ? "Konu oturmuş." : right >= 4 ? "İyi. Yanlışın yarın geri gelecek." : "Dersi bir daha oku, sonra testi yeniden çöz. Yanlışların yarın geri gelecek."}</p>
+          <p><b>{right} / {l.qs.length} doğru.</b> {right === l.qs.length ? "Konu oturmuş." : right >= 4 ? "İyi. Yarın bu konudan yeni bir soru gelecek." : "Dersi bir daha oku, sonra testi yeniden çöz. Yarın bu konudan yeni sorular gelecek."}</p>
           <div className="row">
             <button className="btn ghost" onClick={() => setAns({})}>Testi yeniden çöz</button>
             {next ? <Link className="btn" to={`/lesson/${next.id}`}>{next.title} <span>→</span></Link> : <Link className="btn" to="/exam">Sınav ekranı <span>→</span></Link>}

@@ -24,3 +24,5 @@ export function shuffled(ids: string[], seed: string) {
 
 // Yalnızca tarihe bağlı: herkeste aynı kelime, liste bitene kadar tekrar etmez
 export const wordOfDay = (order: string[], day: string) => order[dayNumber(day) % order.length];
+
+export const EXAM_DAY = "2027-03-28"; // 2027-YDS/1
