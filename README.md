@@ -1,31 +1,15 @@
-# kotoba
+# Kotoba
 
-Kişisel İngilizce kelime çalışma uygulaması: FSRS ile aralıklı tekrar yapılan kelime kartları ve günlük çalışma ekranı.
+[EN](README.en.md) | **TR**
 
-Yayında: https://lxppyter.github.io/kotoba/
+Kotoba, aralıklı tekrar (FSRS) yöntemiyle çalışan kişisel bir İngilizce kelime uygulamasıdır. YDS ve genel İngilizce kelimelerini kartlarla çalıştırır, her kelimeyi unutmaya yaklaştığın anda yeniden karşına çıkarır.
 
-React + Vite + TypeScript, aralıklı tekrar için [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs).
+*Kotoba (言葉), Japonca "kelime" demektir.*
 
-## Çalıştırmak
+**Site:** https://lxppyter.github.io/kotoba/
 
-```
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # docs/ (GitHub Pages için /kotoba/ alt yolu)
-npm run preview    # http://localhost:4173/kotoba/
-```
+![Günlük ekran](screenshots/bugun.png)
 
-## Kelime verisi
+![Kelime kartı](screenshots/calisma.png)
 
-`src/data` altındaki her JSON bir kelime listesidir; aynı kelime birden çok listede varsa birleşir.
-
-- `src/data/yds.json`: YDS listesi. `npm run import:yds` ile `source/yds-words.xlsx` dosyasından üretilir (sütunlar: A sıra, B kelime, C Türkçe anlam, D alan).
-- `src/data/genel.json`: YDS listesinde olmayan genel İngilizce kelimeler (söz türüyle). `npm run import:genel` ile `source/genel.txt` dosyasından üretilir.
-
-## İlerleme
-
-İlerleme tarayıcının localStorage alanında tutulur (`kotoba.v2`). Yerel sürüm ile yayındaki site ayrı ilerleme tutar; Ayarlar'dan JSON yedeği alıp diğerine yükleyebilirsin.
-
-## Yol haritası
-
-[ROADMAP.md](ROADMAP.md)
+![Kelime listesi](screenshots/kelimeler.png)
