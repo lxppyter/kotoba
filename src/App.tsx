@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { getState, rollDay, setState, settleExam, useAppState } from "./lib/store";
+import DrillList from "./pages/DrillList";
+import DrillRun from "./pages/DrillRun";
+import Drills from "./pages/Drills";
 import Exam from "./pages/Exam";
 import ExamResult from "./pages/ExamResult";
 import ExamRun from "./pages/ExamRun";
@@ -11,7 +14,7 @@ import Today from "./pages/Today";
 import Words from "./pages/Words";
 
 const NAV = [
-  ["/", "Bugün", "今日"], ["/study", "Çalış", "練習"], ["/exam", "Sınav", "試験"],
+  ["/", "Bugün", "今日"], ["/study", "Çalış", "練習"], ["/drill", "Kalıplar", "型"], ["/exam", "Sınav", "試験"],
   ["/words", "Kelimeler", "単語"], ["/settings", "Ayarlar", "設定"],
 ] as const;
 
@@ -85,6 +88,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/study" element={<Study key={day} />} />
+          <Route path="/drill" element={<Drills />} />
+          <Route path="/drill/:deck" element={<DrillRun key={pathname} />} />
+          <Route path="/drill/:deck/list" element={<DrillList />} />
           <Route path="/exam" element={<Exam />} />
           <Route path="/exam/run" element={<ExamRun />} />
           <Route path="/exam/result/:i" element={<ExamResult />} />

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { dayKey, nextDayAt, prevDay, shuffled } from "./daily";
+import { emptyDrill, type DrillState } from "./drill";
 import { emptyExam, endsAt, finish, type ExamState } from "./exam";
 import { review, type StoredCard } from "./srs";
 import { STUDYABLE } from "./words";
@@ -13,6 +14,7 @@ export type AppState = {
   log: Record<string, number>;       // gün -> verilen cevap sayısı
   backupAt?: number;                 // son yedeğin zamanı
   exam: ExamState;                   // sınavlar ve yanlış defteri
+  drill: DrillState;                 // bağlaç, zarf, preposition ve fiil kartları
   settings: Settings;
 };
 
@@ -21,7 +23,7 @@ const OLD_KEY = "kotoba.v2";
 
 export const defaults = (): AppState => ({
   seed: Math.random().toString(36).slice(2, 10),
-  day: dayKey(), done: [], cards: {}, log: {}, exam: emptyExam(),
+  day: dayKey(), done: [], cards: {}, log: {}, exam: emptyExam(), drill: emptyDrill(),
   settings: { perDay: 20, theme: "light" },
 });
 

@@ -9,11 +9,11 @@ Sınav: 28 Mart 2027 (YDS/1). Hedef 95, yani 80 soruda 76 doğru.
 - [x] Seviye testi: YDS dağılımında 80 özgün soru, 180 dakika, her soruda açıklama
 - [x] Yanlış defteri: yanlış ve boş sorular FSRS ile geri gelir
 - [x] Günlük listede yeni YDS kelimeleri önce gelir
-- [ ] Bağlaç kartları: eşleşmeli, ekleme, zıtlık, sebep-sonuç, zaman, koşul, amaç
-- [ ] Zarflar: eş anlamlı gruplar, focus adverbs, sentence adverbs
-- [ ] Preposition kalıpları: noun, verb ve adjective + preposition, preposition + noun
+- [x] Bağlaç kartları: eşleşmeli, ekleme, zıtlık, sebep-sonuç, zaman, koşul, amaç
+- [x] Zarflar: eş anlamlı gruplar, focus adverbs, sentence adverbs
+- [x] Preposition kalıpları: noun, verb ve adjective + preposition, preposition + noun
 - [ ] 480 phrasal verb, sınavda çıkma sayılarına göre
-- [ ] Irregular verbs
+- [x] Irregular verbs
 - [ ] Gramer dersleri: tenses, passive, modals, conditionals, gerund & infinitive, reduction, noun clause,
       relative clause, dummy it, quantifiers, pronouns, adjective & adverb, comparative & superlative
 - [ ] 10 soru tipi: yaklaşım, ipuçları ve alıştırma
