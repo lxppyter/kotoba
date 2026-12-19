@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Extra, Speak, Tags } from "../components";
 import { downloadBackup, needsBackup } from "../lib/backup";
+import { daysLeft, dueMisses } from "../lib/exam";
 import { nextDayAt, shuffled, wordOfDay } from "../lib/daily";
 import { STATUS_TR, statusOf, streak, todayLeft, useAppState, type Status } from "../lib/store";
 import { BY_ID, STUDYABLE, WORDS } from "../lib/words";
@@ -12,6 +13,7 @@ export default function Today() {
   const s = useAppState();
   const left = todayLeft(s).length;
   const done = s.done.length;
+  const due = dueMisses(s.exam, s.day).length;
   const counts: Record<Status, number> = { known: 0, learning: 0, new: 0 };
   for (const w of WORDS) counts[statusOf(s, w.id)]++;
   const wod = BY_ID.get(wordOfDay(WOD_ORDER, s.day))!;
@@ -32,6 +34,10 @@ export default function Today() {
           <div className="stat"><span className="label">Biten</span><b>{done}</b></div>
           <div className="stat"><span className="label">Seri</span><b>{streak(s)}</b></div>
         </div>
+        <Link className="exam-strip" to={due ? "/exam/misses" : "/exam"}>
+          <b>YDS'ye {daysLeft(s.day)} gün</b>
+          <span>{due ? `${due} yanlış bekliyor` : s.exam.runs.length ? "Sınav ekranı" : "Seviye testini çöz"} →</span>
+        </Link>
         {needsBackup(s) && (
           <p className="backup">
             {s.backupAt ? "Son yedeğin 7 günden eski." : "Henüz yedek almadın."} <button onClick={downloadBackup}>Yedeği indir</button>

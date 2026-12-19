@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { dayKey, nextDayAt, prevDay, shuffled } from "./daily";
+import { emptyExam, endsAt, finish, type ExamState } from "./exam";
 import { review, type StoredCard } from "./srs";
 import { STUDYABLE } from "./words";
 
@@ -11,6 +12,7 @@ export type AppState = {
   cards: Record<string, StoredCard>; // FSRS kartları; kartı olmayan kelime yenidir
   log: Record<string, number>;       // gün -> verilen cevap sayısı
   backupAt?: number;                 // son yedeğin zamanı
+  exam: ExamState;                   // sınavlar ve yanlış defteri
   settings: Settings;
 };
 
@@ -19,7 +21,7 @@ const OLD_KEY = "kotoba.v2";
 
 export const defaults = (): AppState => ({
   seed: Math.random().toString(36).slice(2, 10),
-  day: dayKey(), done: [], cards: {}, log: {},
+  day: dayKey(), done: [], cards: {}, log: {}, exam: emptyExam(),
   settings: { perDay: 20, theme: "light" },
 });
 
@@ -85,13 +87,26 @@ export function rollDay() {
   if (next !== state) setState(next);
 }
 
+// Süresi dolan testi bitirir; bitirdiyse true döner
+export function settleExam() {
+  const { run } = state.exam;
+  if (!run || Date.now() < endsAt(run)) return false;
+  setState({ ...state, exam: finish(state.exam) });
+  return true;
+}
+
 const IDS = STUDYABLE.map((w) => w.id);
 const KNOWN_ID = new Set(IDS);
+const YDS = new Set(STUDYABLE.filter((w) => w.src.includes("YDS")).map((w) => w.id));
+export const ydsLeft = (s: AppState) => [...YDS].filter((id) => !s.cards[id]).length;
 let cache = { key: "", order: [] as string[] };
-// Yeni kelimelerin bugünkü karışık sırası: kişiye ve güne özel
+// Yeni kelimelerin bugünkü karışık sırası: kişiye ve güne özel, YDS listesi önce
 const orderOf = (s: AppState) => {
   const key = s.seed + s.day;
-  if (cache.key !== key) cache = { key, order: shuffled(IDS, key) };
+  if (cache.key !== key) {
+    const all = shuffled(IDS, key);
+    cache = { key, order: [...all.filter((id) => YDS.has(id)), ...all.filter((id) => !YDS.has(id))] };
+  }
   return cache.order;
 };
 

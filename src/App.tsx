@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { getState, rollDay, setState, useAppState } from "./lib/store";
+import { getState, rollDay, setState, settleExam, useAppState } from "./lib/store";
+import Exam from "./pages/Exam";
+import ExamResult from "./pages/ExamResult";
+import ExamRun from "./pages/ExamRun";
+import Misses from "./pages/Misses";
 import Settings from "./pages/Settings";
 import Study from "./pages/Study";
 import Today from "./pages/Today";
 import Words from "./pages/Words";
 
 const NAV = [
-  ["/", "Bugün", "今日"], ["/study", "Çalış", "練習"], ["/words", "Kelimeler", "単語"],
-  ["/settings", "Ayarlar", "設定"],
+  ["/", "Bugün", "今日"], ["/study", "Çalış", "練習"], ["/exam", "Sınav", "試験"],
+  ["/words", "Kelimeler", "単語"], ["/settings", "Ayarlar", "設定"],
 ] as const;
 
 function toggleTheme() {
@@ -28,9 +32,11 @@ export default function App() {
 
   // Açık kalan sekmede de gün dönünce liste yenilensin
   useEffect(() => {
-    const t = setInterval(rollDay, 30000);
-    document.addEventListener("visibilitychange", rollDay);
-    return () => { clearInterval(t); document.removeEventListener("visibilitychange", rollDay); };
+    const tick = () => { rollDay(); settleExam(); };
+    tick();
+    const t = setInterval(tick, 30000);
+    document.addEventListener("visibilitychange", tick);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", tick); };
   }, []);
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); }, [pathname]);
   useEffect(() => {
@@ -79,6 +85,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/study" element={<Study key={day} />} />
+          <Route path="/exam" element={<Exam />} />
+          <Route path="/exam/run" element={<ExamRun />} />
+          <Route path="/exam/result/:i" element={<ExamResult />} />
+          <Route path="/exam/misses" element={<Misses />} />
           <Route path="/words" element={<Words />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Today />} />

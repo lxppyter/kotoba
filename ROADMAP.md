@@ -2,6 +2,23 @@
 
 Hedef: YDS'de 95+, yurt dışında iş görüşmesi ve günlük hayatta rahat konuşacak bir İngilizce.
 
+## YDS hazırlığı
+
+Sınav: 28 Mart 2027 (YDS/1). Hedef 95, yani 80 soruda 76 doğru.
+
+- [x] Seviye testi: YDS dağılımında 80 özgün soru, 180 dakika, her soruda açıklama
+- [x] Yanlış defteri: yanlış ve boş sorular FSRS ile geri gelir
+- [x] Günlük listede yeni YDS kelimeleri önce gelir
+- [ ] Bağlaç kartları: eşleşmeli, ekleme, zıtlık, sebep-sonuç, zaman, koşul, amaç
+- [ ] Zarflar: eş anlamlı gruplar, focus adverbs, sentence adverbs
+- [ ] Preposition kalıpları: noun, verb ve adjective + preposition, preposition + noun
+- [ ] 480 phrasal verb, sınavda çıkma sayılarına göre
+- [ ] Irregular verbs
+- [ ] Gramer dersleri: tenses, passive, modals, conditionals, gerund & infinitive, reduction, noun clause,
+      relative clause, dummy it, quantifiers, pronouns, adjective & adverb, comparative & superlative
+- [ ] 10 soru tipi: yaklaşım, ipuçları ve alıştırma
+- [ ] Süreli denemeler
+
 ## Kelimeler
 
 - [x] YDS listesi (4552 kelime)
@@ -48,11 +65,6 @@ Her konu aynı iskeletle yazılır:
 - [ ] IELTS Speaking Part 2: cue card, 1 dakika hazırlık, 2 dakika konuşma iskeleti
 - [ ] IELTS Speaking Part 3: fikir + gerekçe + karşı görüş + sonuç
 - [ ] TOEFL iBT Speaking görevleri (güncel formatı resmi kaynaktan doğrulayarak)
-
-## Gramer
-
-- [ ] YDS'de sık çıkan yapılar: relative clauses, conditionals, inversion, bağlaçlar, passive
-- [ ] Her yapı için kısa boşluk doldurma alıştırmaları
 
 ## Uygulama
 
