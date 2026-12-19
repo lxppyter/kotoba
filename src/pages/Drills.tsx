@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { PageHead } from "../components";
 import { DECK_IDS, DECKS, DRILLS, drillsLeft, NEW_PER_DECK } from "../lib/drill";
+import { Link } from "../lib/nav";
 import { useAppState } from "../lib/store";
 
 export default function Drills() {

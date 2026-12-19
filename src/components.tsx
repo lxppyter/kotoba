@@ -8,9 +8,11 @@ const READ: Record<string, string> = { "今日": "kyō", "練習": "renshū", "�
 export function PageHead({ jp, title, sub }: { jp: string; title: string; sub?: ReactNode }) {
   return (
     <header className="ph">
-      <span className="sticker"><span className="jp">{jp}</span>{READ[jp] ?? ""}</span>
-      <h1>{title}</h1>
-      {sub && <p className="sub">{sub}</p>}
+      <p className="kanji"><span className="jp">{jp}</span>{READ[jp] ?? ""}</p>
+      <div>
+        <h1>{title}</h1>
+        {sub && <p className="sub">{sub}</p>}
+      </div>
     </header>
   );
 }

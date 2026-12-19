@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { PageHead } from "../components";
 import { LESSONS } from "../lib/lesson";
+import { Link } from "../lib/nav";
 import { useAppState } from "../lib/store";
 
 export default function Lessons() {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { PageHead } from "../components";
 import { endsAt, finish, PARTS, testOf } from "../lib/exam";
+import { go, Link } from "../lib/nav";
 import { getState, setState, settleExam, useAppState } from "../lib/store";
 import { keyToOption, QuestionView } from "./ExamQuestion";
 
@@ -12,7 +12,6 @@ const clock = (ms: number) => {
 
 export default function ExamRun() {
   const s = useAppState();
-  const go = useNavigate();
   const run = s.exam.run;
   const qs = run ? testOf(run.test)!.qs : [];
   // Yarım kalan testte ilk boş sorudan devam edilir
@@ -28,9 +27,9 @@ export default function ExamRun() {
   // Test elle ya da süre dolunca bitince sonuca geçilir
   const running = useRef(!!run);
   useEffect(() => {
-    if (running.current && !run) go(`/exam/result/${getState().exam.runs.length - 1}`, { replace: true });
+    if (running.current && !run) go(`/exam/result?i=${getState().exam.runs.length - 1}`, true);
     running.current = !!run;
-  }, [run, go]);
+  }, [run]);
 
   const q = qs[at];
   const pick = useCallback((i: number) => {

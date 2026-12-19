@@ -1,6 +1,8 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { PageHead, Speak } from "../components";
+import { Link } from "../lib/nav";
 import { statusOf, STATUS_TR, useAppState } from "../lib/store";
+import { todayLeft } from "../lib/today";
 import { WORDS } from "../lib/words";
 
 const fold = (s: string) => s.toLocaleLowerCase("tr");
@@ -10,6 +12,7 @@ export default function Words() {
   const s = useAppState();
   const [q, setQ] = useState("");
   const dq = useDeferredValue(q);
+  const left = useMemo(() => todayLeft(s).length, [s]);
 
   const res = useMemo(() => {
     const fq = fold(dq.trim());
@@ -21,8 +24,9 @@ export default function Words() {
 
   return (
     <>
-      <PageHead jp="単語" title="Kelimeler" sub="İngilizce kelime, Türkçe anlam ya da alan adıyla ara." />
-      <input className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="abate, azaltmak, hukuk…" autoFocus aria-label="Kelime ara" />
+      <PageHead jp="単語" title="Kelimeler" sub={left ? `Bugün ${left} kelime seni bekliyor.` : "Bugünün kelimeleri bitti."} />
+      {left > 0 && <p className="exam-note"><Link className="btn" to="/study">Çalış · {left} <span>→</span></Link></p>}
+      <input className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="abate, azaltmak, hukuk…" aria-label="Kelime ara" />
       <p className="count label">{res.length} sonuç{res.length > LIMIT ? ` · ilk ${LIMIT}` : ""}</p>
       <ul className="list box">
         {res.slice(0, LIMIT).map((w) => {

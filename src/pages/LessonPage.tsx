@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
 import { PageHead } from "../components";
 import { correctOf, isRight, type Answers, type Question } from "../lib/exam";
 import { LESSONS, lessonOf, type Block } from "../lib/lesson";
+import { Link, PATH } from "../lib/nav";
 import { review } from "../lib/srs";
 import { getState, setState } from "../lib/store";
 import { QuestionView } from "./ExamQuestion";
@@ -29,8 +29,7 @@ function BlockView({ b }: { b: Block }) {
 }
 
 export default function LessonPage() {
-  const { id } = useParams();
-  const l = lessonOf(id);
+  const l = lessonOf(PATH[1]);
   const [ans, setAns] = useState<Answers>({});
   if (!l) return <div className="empty"><PageHead jp="文法" title="Ders yok" /><Link className="btn" to="/lesson">Derslere dön</Link></div>;
 

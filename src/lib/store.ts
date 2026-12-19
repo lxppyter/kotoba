@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from "react";
-import { dayKey, nextDayAt, prevDay, shuffled } from "./daily";
+import { dayKey, prevDay } from "./daily";
 import { emptyDrill, type DrillState } from "./drill";
 import { emptyExam, endsAt, finish, type ExamState } from "./exam";
 import type { LessonState } from "./lesson";
 import { review, type StoredCard } from "./srs";
-import { STUDYABLE } from "./words";
 
 export type Settings = { perDay: number; theme: "light" | "dark" };
 export type AppState = {
@@ -86,6 +85,15 @@ export const getState = () => state;
 export const useAppState = () =>
   useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => state);
 
+// Geri tuşuyla dönülen sayfa ve öteki sekmeler eski ilerlemeyi geri yazmasın
+const reread = () => {
+  state = rolled(parse(localStorage.getItem(KEY)) ?? state);
+  document.documentElement.dataset.theme = state.settings.theme;
+  subs.forEach((f) => f());
+};
+addEventListener("pageshow", (e) => e.persisted && reread());
+addEventListener("storage", (e) => e.key === KEY && reread());
+
 export function rollDay() {
   const next = rolled(state);
   if (next !== state) setState(next);
@@ -97,38 +105,6 @@ export function settleExam() {
   if (!run || Date.now() < endsAt(run)) return false;
   setState({ ...state, exam: finish(state.exam) });
   return true;
-}
-
-const IDS = STUDYABLE.map((w) => w.id);
-const KNOWN_ID = new Set(IDS);
-const YDS = new Set(STUDYABLE.filter((w) => w.src.includes("YDS")).map((w) => w.id));
-export const ydsLeft = (s: AppState) => [...YDS].filter((id) => !s.cards[id]).length;
-let cache = { key: "", order: [] as string[] };
-// Yeni kelimelerin bugünkü karışık sırası: kişiye ve güne özel, YDS listesi önce
-const orderOf = (s: AppState) => {
-  const key = s.seed + s.day;
-  if (cache.key !== key) {
-    const all = shuffled(IDS, key);
-    cache = { key, order: [...all.filter((id) => YDS.has(id)), ...all.filter((id) => !YDS.has(id))] };
-  }
-  return cache.order;
-};
-
-// Bugün kalanlar: önce tekrar zamanı gelenler, kalan yere yeni kelimeler
-export function todayLeft(s: AppState): string[] {
-  const room = Math.max(0, s.settings.perDay - s.done.length);
-  const done = new Set(s.done);
-  const end = nextDayAt(s.day);
-  const due = Object.keys(s.cards)
-    .filter((id) => s.cards[id].due < end && !done.has(id) && KNOWN_ID.has(id))
-    .sort((a, b) => s.cards[a].due - s.cards[b].due)
-    .slice(0, room);
-  const fresh: string[] = [];
-  for (const id of orderOf(s)) {
-    if (due.length + fresh.length >= room) break;
-    if (!s.cards[id]) fresh.push(id);
-  }
-  return [...due, ...fresh];
 }
 
 let asked = false;

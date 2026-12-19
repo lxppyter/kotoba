@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { PageHead } from "../components";
 import { correctOf, dueMisses, PARTS, Q_BY_ID } from "../lib/exam";
+import { Link } from "../lib/nav";
 import { dueText, review } from "../lib/srs";
 import { getState, setState, useAppState } from "../lib/store";
 import { keyToOption, QuestionView } from "./ExamQuestion";

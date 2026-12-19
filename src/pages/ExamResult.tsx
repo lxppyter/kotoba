@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
 import { PageHead } from "../components";
 import { isRight, PARTS, score, TARGET, testOf, type Part } from "../lib/exam";
 import { lessonFor } from "../lib/lesson";
+import { Link } from "../lib/nav";
 import { useAppState } from "../lib/store";
 import { fmtPoints } from "./Exam";
 import { QuestionView } from "./ExamQuestion";
 
 export default function ExamResult() {
-  const { i } = useParams();
-  const run = useAppState().exam.runs[Number(i)];
+  const { runs } = useAppState().exam;
+  const run = runs[Number(new URLSearchParams(location.search).get("i") ?? runs.length - 1)];
   const [all, setAll] = useState(false);
   if (!run) return (
     <div className="empty">

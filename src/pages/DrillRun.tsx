@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router-dom";
 import { PageHead, Speak } from "../components";
 import { answerDrill, DECK_IDS, DECKS, DRILL_BY_ID, drillsLeft, formOk, isRightDrill, options, type Deck, type Drill } from "../lib/drill";
+import { Link, PATH } from "../lib/nav";
 import { dueText } from "../lib/srs";
 import { getState, setState, useAppState } from "../lib/store";
 
@@ -39,7 +39,7 @@ function Forms({ d, given, onAnswer }: { d: Drill; given?: string[]; onAnswer: (
 }
 
 export default function DrillRun() {
-  const { deck = "" } = useParams();
+  const deck = PATH[1];
   const s = useAppState();
   const decks = useMemo(() => (deck in DECKS ? [deck as Deck] : DECK_IDS), [deck]);
   const left = drillsLeft(s.drill, decks, s.day, s.seed);

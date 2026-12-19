@@ -1,10 +1,10 @@
-import { Link, useParams } from "react-router-dom";
 import { PageHead } from "../components";
 import { DECKS, DRILLS, type Deck, type Drill } from "../lib/drill";
+import { Link, PATH } from "../lib/nav";
 import { Sentence } from "./DrillRun";
 
 export default function DrillList() {
-  const { deck = "" } = useParams();
+  const deck = PATH[1];
   if (!(deck in DECKS)) return <div className="empty"><PageHead jp="型" title="Deste yok" /><Link className="btn" to="/drill">Destelere dön</Link></div>;
   const groups = new Map<string, Drill[]>();
   const seen = new Set<string>();

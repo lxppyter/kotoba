@@ -1,14 +1,14 @@
-import { Link, useNavigate } from "react-router-dom";
 import { PageHead } from "../components";
 import { daysLeft, dueMisses, EXAM_DAY, score, TARGET, testOf, TESTS } from "../lib/exam";
-import { setState, useAppState, ydsLeft } from "../lib/store";
+import { go, Link } from "../lib/nav";
+import { setState, useAppState } from "../lib/store";
+import { ydsLeft } from "../lib/today";
 
 const fmtDay = (t: number | string) => new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 export const fmtPoints = (n: number) => n.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
 
 export default function Exam() {
   const s = useAppState();
-  const go = useNavigate();
   const { run, runs, miss } = s.exam;
   const days = daysLeft(s.day);
   const due = dueMisses(s.exam, s.day).length;
@@ -63,7 +63,7 @@ export default function Exam() {
               const t = testOf(r.test)!, sc = score(t.qs, r.ans);
               return (
                 <li key={r.start}>
-                  <Link to={`/exam/result/${i}`}><b>{fmtPoints(sc.points)}</b><span>{t.title}</span><span className="muted">{sc.right} / {sc.total} doğru</span><span className="muted">{fmtDay(r.at)}</span></Link>
+                  <Link to={`/exam/result?i=${i}`}><b>{fmtPoints(sc.points)}</b><span>{t.title}</span><span className="muted">{sc.right} / {sc.total} doğru</span><span className="muted">{fmtDay(r.at)}</span></Link>
                 </li>
               );
             }).reverse()}

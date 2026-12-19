@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { Extra, PageHead, Speak, Tags } from "../components";
 import { nextDayAt } from "../lib/daily";
+import { Link } from "../lib/nav";
 import { speak } from "../lib/speak";
 import { dueText, review } from "../lib/srs";
-import { answer, todayLeft, useAppState } from "../lib/store";
+import { answer, useAppState } from "../lib/store";
+import { todayLeft } from "../lib/today";
 import { BY_ID } from "../lib/words";
 
 export default function Study() {
@@ -58,7 +59,7 @@ export default function Study() {
       </div>
       <div className="card box">
         <span className="sticker">{card ? "tekrar" : "yeni"}</span>
-        <span className="ghost-jp" aria-hidden>単語</span>
+        <span className="ghost-jp jp" aria-hidden>単語</span>
         <div className="w" lang="en">{w.w}</div>
         <Tags w={w}><Speak text={w.w} /></Tags>
         {shown && (
