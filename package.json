@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "check": "node tools/check-exams.mjs && node tools/check-drills.mjs && node tools/check-lessons.mjs",
+    "check": "node tools/check-exams.mjs && node tools/check-drills.mjs && node tools/check-lessons.mjs && node tools/check-reading.mjs",
     "preview": "vite preview",
     "import:akademik": "node tools/import-xlsx.mjs source/akademik.xlsx src/data/akademik.json Akademik",
     "import:genel": "node tools/import-genel.mjs"

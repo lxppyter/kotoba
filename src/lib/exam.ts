@@ -1,8 +1,10 @@
 import { WHY } from "../data/exams/aciklama.ts";
 import DENEMELER from "../data/exams/denemeler.json" with { type: "json" };
+import KONU from "../data/exams/konu.json" with { type: "json" };
 import { SEVIYE } from "../data/exams/seviye.ts";
 import { dayKey, nextDayAt, shuffled } from "./daily.ts";
 import { lessonFor, LESSONS, TYPES } from "./lesson.ts";
+import { isReading, PASSAGES } from "./reading.ts";
 import { review, type StoredCard } from "./srs.ts";
 
 export type Question = {
@@ -32,15 +34,18 @@ export const PARTS = {
 export type Part = keyof typeof PARTS;
 
 export type Test = { id: string; title: string; minutes: number; qs: Question[] };
-// Denemeler; ortak metinler bir kez yazılır, x metnin yeridir
-type Packed = { id: string; title: string; minutes: number; texts: string[]; qs: { n: number; p: string; t: string; q: string; a: string[]; c: number; x?: number }[] };
-export const PAST: Test[] = (DENEMELER as Packed[]).map((t) => ({
+// Denemeler ve konu testleri; ortak metinler bir kez yazılır, x metnin yeridir
+type Packed = { id: string; title: string; minutes: number; texts: string[]; qs: { n: number | string; p: string; t: string; q: string; a: string[]; c: number; x?: number }[] };
+const unpack = (t: Packed): Test => ({
   id: t.id, title: t.title, minutes: t.minutes,
   qs: t.qs.map((q) => ({ id: `${t.id}-${q.n}`, p: q.p as Part, t: q.t, q: q.q, a: q.a, c: q.c, why: WHY.get(`${t.id}-${q.n}`) ?? "", ...(q.x !== undefined && { text: t.texts[q.x] }) })),
-})).reverse();
-export const TESTS: Test[] = [{ id: "seviye", title: "Seviye testi", minutes: 180, qs: SEVIYE }, ...PAST];
+});
+export const PAST: Test[] = (DENEMELER as Packed[]).map(unpack).reverse();
+// Konu testleri: her biri tek bir konuyu ya da soru tipini süreli çalıştırır
+export const KONU_TESTS: Test[] = (KONU as Packed[]).map(unpack);
+export const TESTS: Test[] = [{ id: "seviye", title: "Seviye testi", minutes: 180, qs: SEVIYE }, ...PAST, ...KONU_TESTS];
 export const testOf = (id: string) => TESTS.find((t) => t.id === id);
-export const Q_BY_ID = new Map([...TESTS, ...LESSONS, ...TYPES].flatMap((t) => t.qs).map((q) => [q.id, q]));
+export const Q_BY_ID = new Map([...TESTS, ...LESSONS, ...TYPES, ...PASSAGES].flatMap((t) => t.qs).map((q) => [q.id, q]));
 
 export { daysLeft, TARGET } from "./daily.ts";
 
@@ -78,9 +83,9 @@ export function finish(e: ExamState, now = Date.now()): ExamState {
 }
 
 // Yanlış, o sorunun değil konunun ya da soru tipinin eksiğidir: defter aynı dersten, en uzun süredir görülmeyen soruyu sorar.
-// Kelimede eksik olan kelimenin kendisidir; orada aynı soru gelir.
+// Kelimede eksik olan kelimenin kendisidir; orada aynı soru gelir. Okuma sorusu da metniyle birlikte aynen gelir.
 const BY_TOPIC: Part[] = ["gramer", "cloze", "tamamlama", "yakin"];
-export const lessonOfQ = (q: Question) => (BY_TOPIC.includes(q.p) ? lessonFor(q.t) : undefined)
+export const lessonOfQ = (q: Question) => isReading(q) ? undefined : (BY_TOPIC.includes(q.p) ? lessonFor(q.t) : undefined)
   ?? (["kelime", "gramer", "cloze"].includes(q.p) ? undefined : TYPES.find((l) => l.id === q.p));
 export function askFor(e: ExamState, id: string): Question {
   const q = Q_BY_ID.get(id)!, l = lessonOfQ(q);

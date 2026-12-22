@@ -3,15 +3,16 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { DECK_IDS, DECKS } from "./src/lib/drill";
 import { LESSONS, TYPES } from "./src/lib/lesson";
+import { PASSAGES } from "./src/lib/reading";
 
 // Her bölüm ayrı bir HTML sayfasıdır: klasör -> [giriş dosyası, sekme başlığı]
 const SECTIONS: Record<string, [string, string]> = {
   "": ["today", "Bugün"], study: ["study", "Kelime çalış"], words: ["words", "Kelimeler"], lesson: ["lesson", "Gramer"],
-  drill: ["drill", "Kalıplar"], exam: ["exam", "Sınav"], settings: ["settings", "Ayarlar"],
+  drill: ["drill", "Kalıplar"], reading: ["reading", "Okuma"], exam: ["exam", "Sınav"], settings: ["settings", "Ayarlar"],
 };
 // Bölümün içindeki sayfalar: adres -> sekme başlığı
 const SUB: Record<string, string> = {
-  ...Object.fromEntries([...LESSONS, ...TYPES].map((l) => [l.to.slice(1), l.title])),
+  ...Object.fromEntries([...LESSONS, ...TYPES, ...PASSAGES].map((l) => [l.to.slice(1), l.title])),
   "drill/hepsi": "Karışık kalıplar",
   ...Object.fromEntries(DECK_IDS.flatMap((d) => [[`drill/${d}`, DECKS[d][0]], [`drill/${d}/list`, `${DECKS[d][0]} listesi`]])),
   "exam/run": "Test", "exam/result": "Sonuç", "exam/misses": "Yanlış defteri",

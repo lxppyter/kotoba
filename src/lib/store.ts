@@ -3,6 +3,7 @@ import { dayKey, prevDay } from "./daily";
 import { emptyDrill, type DrillState } from "./drill";
 import { emptyExam, endsAt, finish, testOf, type ExamState } from "./exam";
 import type { LessonState } from "./lesson";
+import type { ReadingState } from "./reading";
 import { review, type StoredCard } from "./srs";
 
 export type Settings = { perDay: number };
@@ -16,6 +17,7 @@ export type AppState = {
   exam: ExamState;                   // sınavlar ve yanlış defteri
   drill: DrillState;                 // bağlaç, zarf, preposition ve fiil kartları
   lessons: LessonState;              // bitirilen gramer dersleri
+  reading: ReadingState;             // bitirilen okuma metinleri
   settings: Settings;
 };
 
@@ -24,7 +26,7 @@ const OLD_KEY = "kotoba.v2";
 
 export const defaults = (): AppState => ({
   seed: Math.random().toString(36).slice(2, 10),
-  day: dayKey(), done: [], cards: {}, log: {}, exam: emptyExam(), drill: emptyDrill(), lessons: {},
+  day: dayKey(), done: [], cards: {}, log: {}, exam: emptyExam(), drill: emptyDrill(), lessons: {}, reading: {},
   settings: { perDay: 20 },
 });
 

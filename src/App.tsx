@@ -4,7 +4,7 @@ import { rollDay, settleExam } from "./lib/store";
 
 const NAV = [
   ["/", "Bugün", "今日"], ["/lesson", "Gramer", "文法"], ["/words", "Kelimeler", "単語"], ["/drill", "Kalıplar", "型"],
-  ["/exam", "Sınav", "試験"], ["/settings", "Ayarlar", "設定"],
+  ["/reading", "Okuma", "読解"], ["/exam", "Sınav", "試験"], ["/settings", "Ayarlar", "設定"],
 ] as const;
 const HERE = `/${PATH[0] === "study" ? "words" : PATH[0] ?? ""}`;
 

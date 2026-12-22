@@ -1,3 +1,5 @@
+import { KONU } from "./konu-aciklama.ts";
+
 // Deneme sorularının açıklamaları: önce doğru cevaba götüren ipucu, sonra diğer şıkların neden düştüğü.
 const DENEME_1: Record<number, string> = {
   // Kelime
@@ -1916,5 +1918,315 @@ const DENEME_19: Record<number, string> = {
   80: "Tat ALGIMIZ: II tabak etkisi → III \"THIS is because\" → IV renk → V şarap deneyi. I menü türleri. restaurant ortak diye giriş sanılır; algı II'de başlıyor.",
 };
 
+const DENEME_20: Record<number, string> = {
+  // Kelime
+  1: "Politika obeziteyle BAŞ ETMEK için uygulandı: cope with. Sorunla birlikte gelen fiil. look over: gözden geçirmek, run through: hızlıca bakmak, put out: söndürmek, take down: indirmek, not almak.",
+  2: "\"such an extent THAT ...\" = o kadar ki: such a/an + isim + that. extent bir isim, önünde an var; so ise sıfat ister (so expensive that). more / than kıyas kurar ama burada kıyaslanan bir şey yok.",
+  3: "Şirketler şikâyet EDEGELDİ, bugün de sürüyor: have complained. Yasa gelişmeyi yavaşlatABİLİR: could slow, bir olasılık. C'deki would have slowed olmayan bir geçmiş ister; E'de will slow kesinlik bildirir, şikâyete uymaz.",
+  4: "Üstünlükte \"dünyadaki BAŞKA HERHANGİ bir nehirden\": faster than any other + tekil isim. Kalıbı ezberle. the other iki şeyden ötekidir; other tek başına çoğul ister; each other birbirini demek.",
+  5: "protection AGAINST = -e karşı koruma. infected WITH = ile enfekte. İki kalıp da sabit. protection from de denir ama infected on olmaz; ikinci boşluk B'yi eler. infected with ile diagnosed with aynı edatı alır.",
+  6: "Teknolojinin rolü büyüdüğü İÇİN yeni bir uzmanlık doğdu: As = since, sebep. Virgülden sonraki cümle sonuç. Besides arkasından isim ister. As though: sanki. Unless: -medikçe, ters anlam.",
+
+  // Dil bilgisi
+  7: "Evrim kuramı insan kökenini açıklıyor, bu yüzden toplumlarda derin bir ETKİSİ oldu: have a profound impact on. dismissal: reddetme, recovery: iyileşme, recognition: tanınma, distrust: güvensizlik.",
+  8: "Yaşam düzeyini artıran şey bir BÜYÜME oranı: rate of growth. \"increase in living standards\" yönü veriyor. recession: durgunluk, ters. turmoil: kargaşa, severity: şiddet, commitment: bağlılık.",
+  9: "Gezegen yıldızın yanında küçük, bu yüzden onu doğrudan SAPTAMAK zor: detect = bulmak, fark etmek. difficult görünce görmeyi zorlaştıran şeyi düşün. allocate: ayırmak, harvest: hasat etmek, exceed: aşmak.",
+  10: "transition FROM ... TO = -den -e geçiş. rely ON = -e dayanmak. İki kalıbı da tanırsan soru biter. between ... and olur, between ... to olmaz. rely ile depend aynı edatı alır: on.",
+  11: "Karar doktorun alışkanlığından ve hastanenin kültüründen ÖNEMLİ ÖLÇÜDE etkileniyor: significantly influenced. Derece zarfı aranıyor. previously: önceden, conveniently: rahatça, accurately: doğru biçimde.",
+  12: "Müzelerin bütün eserleri sergilemeye YETERLİ yeri yok: sufficient space. \"not have\" ile birlikte doğal duran sıfat. deficient zaten yetersiz demek; not deficient anlamı tersine çevirir. sparse: seyrek, grateful: minnettar.",
+  13: "Uzmanlar BUGÜN inanıyor: believe. by 2050 gelecek gösteriyor: will head. Ana cümlede geniş zaman, yan cümlede gelecek. A ve E'de by 2050 ile uyuşmayan geçmiş zaman var; C'deki are headed bugünü anlatır.",
+  14: "Gelişmekte olan ülkeler en çok ZARAR görecek ↔ sanayi ülkeleri YARAR bile görebilir: whereas, zıtlık. hit hardest ile benefit karşı karşıya. because sebep kurar; if ve unless koşul.",
+  15: "Kalıntılar kanıt SUNUYOR: providing = which provide, etken kısaltma. Uygarlık bölgeyi bir zamanlar YÖNETTİ: once + geçmiş zaman: dominated. A'daki provided edilgen olur; kalıntı kanıt sunan taraf.",
+  16: "Kötü toprak ve yöntem YÜZÜNDEN çiftçi fazla ürün alamıyor: Because of + isim. \"even in years with enough rain\" sebebin gücünü vurguluyor. In spite of yapsan kötü toprağa rağmen olur; mantık ters.",
+
+  // Cloze
+  17: "Mamutlar ısınınca ÖLMÜŞ OLABİLİR: may have died, geçmişe dönük tahmin. Sonraki cümle \"may also\" diye başka bir olasılık sunuyor. would have died bir koşul ister; ought to have died olması gerekirdi demek.",
+  18: "\"Mamut sözü DEV anlamına gelse de\" aslında Afrika fili BOYUNDAYDILAR: Although. Beklenti bozuluyor. Because yapsan büyüklük sebep olur; tam tersi. Now that: madem, Once: -ince.",
+  19: "Kulakları bugünkü fillerinKİLERDEN küçüktü: those of = the ears of. Çoğul isim tekrarlanmasın diye those, tekil için that. ears çoğul olduğu için that olmaz. which ve whose ilgi zamiri, burada yan cümle yok.",
+  20: "Küçük kulak, soğuğa bir UYUM: adaptation to the cold climate. \"kept them warmer\" bir yarar anlatıyor. extinction: yok oluş, affliction: dert, explosion: patlama, opportunity: fırsat.",
+  21: "Çoğunlukla ot, ama BAŞKA türde bitkiler de: other + çoğul isim (types). another tekil ister; others kendinden sonra isim almaz; every other bir atlayarak demek; each other birbirini.",
+  22: "Toplu iğne başı yaklaşık bir milimetre ÇAPINDA: a millimetre across = eninde. Ölçü + across bir şeyin genişliğini verir. about ölçüden önce gelir (about a millimetre). along: boyunca, among: arasında.",
+  23: "Çubuk bakteriler 2-4 mikron UZUN ↔ yuvarlaklar 1 mikron: while, karşılaştırma. İki tür yan yana konuyor. so that amaç, in case önlem, unless koşul; just as benzerlik kurar, oysa boylar farklı.",
+  24: "\"if you enlarged ... it WOULD BE\": ikinci tip koşul, hayalî durum. enlarged geçmiş görünür ama anlam şimdiki hayal. Sonraki cümle de \"would be over a mile\" diye aynı yapıyı sürdürüyor.",
+  25: "100 kat büyütmede bakteri zor görünür, yapısını SEÇEMEZSİN: make out = görüp ayırt etmek. barely visible ipucu. take up: yer kaplamak, use up: tüketmek, break out: patlak vermek, take place: olmak.",
+  26: "Kamçılar döner, bakteriyi suyun İÇİNDEN iter: through the water. Bir ortamın içinde ilerlemek through. above: üstünde, by: yanında, ile; at bir noktayı gösterir.",
+
+  // Cümle tamamlama
+  27: "\"Konum, altyapı ve para EKSİKLİĞİ yüzünden\" en büyük su açığını EN YOKSULLAR çeker: B. as a result of bir zararın sebebini söylüyor. A ve C çözüm arıyor. D kimse korunamaz diyor; sebep bir gruba işaret ediyor.",
+  28: "has been governed present perfect: süre ya da başlangıç ister: since 1959: B. A'da was impeached ve D'deki just as ile bağ kurulmuyor. E nonetheless ile zıtlık kuruyor ama zıt bir şey yok.",
+  29: "\"..., but YÖNTEMLER değişti (has)\": has, has changed'in kısaltması. Önce DEĞİŞMEYEN bir şey olmalı: amaç değişmedi: C. not changed ile has karşı karşıya. D ve E sorunun büyüklüğünden söz ediyor.",
+  30: "Tanrı insanı kendi suretinde yarattı, BU DA herkesin bedenine saygı göstermesi gerektiği ANLAMINA gelir: which means. Önceki cümlenin tamamına bağlanan which. C'de özne yok; A'da but ters bir şey ister.",
+  31: "Yükümlülüğümüze, ÖTEKİLER anlaşmaya uyduğu SÜRECE bağlı kalırız: as long as. will continue ile geniş zaman uyumlu. C geçmiş (was written). D \"ihlal sürdükçe\" der; mantık ters. B ve E bağlaç değil.",
+  32: "\"Neden eksikler konusunda\" bir SEBEP görüşü gelmeli: kötü okuma ve hata korkusu: D. On the issue of why sebep istiyor. B, C ve E farkı anlatıyor, nedenini söylemiyor. A neyin tersi belli değil.",
+  33: "Bütçe artırıldı, her sınıfa bilgisayar ALMAK İÇİN: in order to, amaç. Para artınca ne için olduğu sorulur. B ve E zıtlık kuruyor ama zıt bir şey yok. A or else: yoksa, tehdit anlamı verir.",
+  34: "\"; therefore, aynı tedavi HER ZAMAN uymaz\": önce birden çok sebep olmalı: kuru cilt BİRÇOK durumun belirtisi olabilir: D. different conditions ile same treatment karşıt. E sistemli yayılım tersine aynı tedaviyi destekler.",
+  35: "\"Çatışma çıkar DİYE\" hazırlanın: in case, önlem. Hükümet halkı hazırlanmaya çağırdı: D. C had taken geçmişin geçmişi; break out ile uyuşmaz. E gerilim anlatıyor, önlem değil.",
+  36: "Portakal bağışıklığı güçlendirir, ÇÜNKÜ C vitamini çok: Due to + isim. E \"zengin olsa da\" der; zıtlık yanlış. A yaprak şekli, C meyve türü, D içiliş biçimi; yararla ilgisi yok.",
+
+  // Çeviri
+  37: "Ana cümle \"temperatures ... reach up to 50 degrees\": özne SICAKLIKLAR, fiil ULAŞIR: E. A, C ve D \"Sahra en büyük çöldür\" diye özneyi değiştiriyor. B \"en sıcak ve en büyük\" diyor; metin en büyük sıcak çöl der.",
+  38: "Özne \"Michelangelo's famous painting on the ceiling\", yüklem \"is the perfect embodiment\": tablo ... mükemmel bir ÖRNEĞİDİR: A. B tablo tavandadır diye yüklemi değiştiriyor. E tablo Michelangelo'ya aittir diyor.",
+  39: "Yüklem \"are one example of healthy food\": sebzeler ... yiyeceklerin bir ÖRNEĞİDİR; lezzet ve vitamin o yiyeceği niteler: B. A ve C \"dolup taşar\" yüklemi yapıyor. E \"çünkü\" ekliyor. D lezzeti ayırıyor.",
+  40: "\"Büyük bir yanılgı, ... OLDUĞUDUR\" = A major misconception is that ...: B. A yanılgıyı tersine çeviriyor (değildir). D mutluluğu yanılgı yapıyor. E \"ulaşılınca\" der, \"common\" büyük değil.",
+  41: "Özne \"... ülkelerde YAŞAYAN insanlar\", yüklem \"kabul etmek zorunda kalıyorlar\" = are forced to: E. A yaşayan'ı atıyor. C tek bir ülke diyor. B ve D özneyi uygulama ya da ülke yapıyor.",
+  42: "Özne \"tipi DOĞRU şekilde belirlemek\", yüklem \"önemlidir\", sebep \"yardımcı olduğu için\" = because it helps: E. C correctly ve \"önemli\" yerine \"helpful\". B must. A ve D önemli olanı tedavi seçimi yapıyor.",
+
+  // Paragraf
+  43: "\"still RISING. Experts have NO EXPLANATION as to why it is so much more prevalent\": D. inexplicably = açıklanamaz biçimde. E metin önlenebilir demiyor; \"unexplained\" diyor. A ve D'deki cure: tedavi bile yok.",
+  44: "\"the recent rise has also been ATTRIBUTED to increased awareness and effective DIAGNOSTIC methods\": B. to some extent = also. A çevre koşullarını kesin bağ yapıyor; metin \"some believe\" diyor. D erkek nüfusu, yok.",
+  45: "\"likely present at the time of BIRTH, although it is very DIFFICULT to form an EARLY diagnosis\": bebekte tanı zor: C. A yetişkinlikte gelişir diyor, ters. B topluma uyamaz, abartı. E aşılar, metinde yok.",
+  46: "Kimde görülür, ne zaman, belirtiler, tedavi yok, artış: otizm hakkında TEMEL bilgiler: D. C tanı zorluğu yalnızca bir cümle. B kimde görüldüğü de yalnızca giriş. E tedavi edilecek diyor; metin tersini söylüyor.",
+  47: "\"with the rapid spread of INDUSTRIALIZATION and the concomitant increase in human POPULATIONS ..., pollution has become a UNIVERSAL problem\": D. A çaresiz diyor, yok. C metin üç başlık der, en yaygın demez.",
+  48: "\"industrialization and the CONCOMITANT increase in populations\": sanayiyle BİRLİKTE gelen artış: accompanying. Paragrafın ilk kelimesi \"accompanied\" aynı kökten ipucu. rampant: kontrolsüz yayılan, oppressive: baskıcı.",
+  49: "Yerleşik hayat → kirlilik; şehirler → salgın; sanayi ve nüfus → evrensel kirlilik: toplum büyüdükçe kirlilik büyür: A. B teknoloji çözer, C göçebeydiler; yok. E eskiden daha etkili diyor, ters.",
+  50: "İlk yerleşimden sanayiye, toplum geliştikçe kirlilik de adım adım arttı: PARALEL ilişki: B. D yalnızca ilk kısım. A ve C uyarı ya da talep içeriyor; metin bilgi veriyor. E yalnızca teknoloji diyor.",
+  51: "Baharat çok aranıyor ama taşıması pahalı; kara yolu tehlikeli; deniz yolu servet getirebilir: kârlı ama YENİ YOL gerekiyor: E. D kalabalık değil tehlikeli. C servet azaldı demiyor. B tersine birçok kullanım var.",
+  52: "Zincirin ilk halkası: \"As the Mongol Empire COLLAPSED, it became too dangerous to travel overland\": B. A pahalılık bunun sonucu. the first cause sorusunda zincirin başına git. E ve C metinde sebep değil.",
+  53: "Kullanım listesi: flavour (B), preserve meats (E), medicines (A), perfumes (C). Bitki büyütmek yok: D. NOT sorusunda metindeki listeyi şıklarla tek tek eşle; kalanı seç.",
+  54: "\"in HIGH DEMAND\" ama \"very EXPENSIVE\"; yine de alınıyor: insanlar baharata çok para vermeye razıydı: A. D Moğol döneminde tehlikeli diyor; metin tersine koruma sağlandı der. C deniz yolu başarısız, yok.",
+  55: "\"A vaccine is a dead or VERY WEAK form of such a virus\": B. feeble = weak. A yalnızca grip aşısı her yıl. D \"can only be injected\" diyor; ağızdan ve solunarak da alınır. C ve E metinde yok.",
+  56: "\"Most people already have a certain amount of immunity. It is passed to them from their MOTHER\": D. E bağışıklık hiç çalışmıyor diyor; metin biraz var der. C hazır doğar, abartı; antikorlar uzun korumuyor.",
+  57: "\"the body gets USED TO these weaker viruses and can PRODUCE ANTIBODIES\": B. C birçok biçimde alınabilir doğru ama nasıl işlediğini anlatmıyor. D \"sonsuza dek\" diyor; bazıları süreli. A virüs karışımı, yok.",
+  58: "Aşı nedir, nasıl işler, nasıl alınır, ne kadar korur: aşılar ve bağışıklığı güçlendirmesi: D. A farklı türler değil, alınış biçimleri. C virüslere odaklanıyor. B yan etki yok.",
+  59: "Son cümle: \"disease, loss of land, and loss of identity SHAPED the aborigines' history\": B. D tamamen silindi diyor, abartı. C sözlü aktarım, metin yalnızca halk anlatısı der. A en zengin, yok.",
+  60: "\"This is the FIRST evidence of SEA TRAVEL by prehistoric humans\": E. A tarım yapmadılar ama sebebi göç değil. C 300.000, 1788'deki nüfus. D teknolojik üstünlük, yok.",
+  61: "\"NO ONE KNOWS how long it took aboriginal people to reach Australia\": C. A kalıntı bulunamadı diyor; metin fossilized remains der. D çok bilgi derlemişler, abartı; hâlâ arıyorlar.",
+  62: "Nereden, ne zaman, nasıl geldiler; göçebe yaşam, av, törenler: Aborjin göçü ve yaşamı: B. A yok olmadılar. D Batı yalnızca son cümle. E fazla geniş. C öyküler yalnızca bir sözcük.",
+
+  // Diyalog
+  63: "Dilara \"İYİ FİKİR, gözün sen fark etmeden değişebilir\" diyor: Paul sorun yok ama reçeteyi kontrol ettirmek istiyor: B. E görme sorunu var der; o zaman \"fark etmeden\" uymaz. D göz doktorunun sözü.",
+  64: "Sally \"İNEĞİN içinde insan BÖBREĞİ yetiştirmek\" diye örnek hatırlıyor: hayvanda organ yetiştirildi: D. two go hand in hand = hayvan ve insan klonlama iç içe. A insan klonu olmuş diyor; örnek ona değil.",
+  65: "Neil \"FRANSIZLAR yaptı, HEDİYE etti\" diyor: Özgürlük Heykeli NEREDEN geldi? E. D zamanı soruyor; cevap yer ve kişi. A onarım, B neden kadın; cevapla eşleşmiyor.",
+  66: "John \"ÖNERMEM, takasla değiştir\" diyor: Arthur yeni model almayı düşündüğünü söylemiş: E. A onarım, B uyarı; öneri istemiyor. D borç yüzünden zorunlu diyor; o zaman takas çözüm olmaz.",
+  67: "Jennie \"BELKİ YAPABİLECEĞİMİZ bir yere taşınmalıyız\" diyor: burada evde eğitim YASAK: B. can = evde eğitim verebileceğimiz. E online eğitim olur diyor; o zaman taşınmaya gerek yok.",
+
+  // Anlamca en yakın cümle
+  68: "Even though: oyunlar GELİŞİYOR ama Monopoly gibi eskiler hâlâ SEVİLİYOR: D. A \"always\" ve E \"all the time\" geleceğe kesinlik ekliyor. C rekabet edecek diyor. B tek yarıyı veriyor.",
+  69: "Paradan ÖNCE yiyecek zenginlik, onu denetlemek güçtü: D. A yiyeceği para birimi yapıyor; metin bunu demiyor. C para yoktu diye sebep kuruyor. E \"tek güç\" ve \"bütün insanlık\" diyor. B \"bol miktar\" ekliyor.",
+  70: "Kaynak bir doktor kurulu, sebep kötü el yazısı, sonuç yanlış ilaç: A, üçünü de koruyor. B hastaların yanlış okuduğunu ekliyor. D hasta okuyamıyor diyor. E çoğu reçete kötü ve kaçınılmaz diyor; abartı.",
+  71: "Cisim hareket etsin diye DIŞ bir kuvvet gerekir: D. C \"Contrary to\" diyerek yasayı tersine çeviriyor. A kuvvet önemsiz, B önce hareket eder diyor. E yalnızca hareket edenler etkilenir diyor.",
+
+  // Paragraf tamamlama
+  72: "Önce \"yük miktarı aynı, İŞARETİ ZIT\": sonra hangisi eksi, hangisi artı: B. opposite in sign doğrudan bunu çağırıyor. Sonraki cümle atomlara geçiyor. A ve E elektriğin kullanımı, konuyu kaydırıyor.",
+  73: "Önce \"sıcaklıklar arttı\", sonra \"THESE ABNORMAL CHANGES\": arada değişiklikler sayılmalı: canlılar öldü, buzullar eridi: C. This rise önceki cümleye bağlanıyor. A ve B ölçüm, D ve E başka konu.",
+  74: "Sonra \"THESE PROGRAMS beyne zarar veriyor\": önce program sözü geçmeli: eğitici programlar akıllı yapmıyor: D. E ve A olumlu örnek; sonraki olumsuz cümleyle çelişir. C şikâyet, programdan söz etmiyor.",
+  75: "Önce \"bir yerde mutlu renk başka yerde hüzünlü\": sonra bir ÖRNEK: beyaz Batı'da saflık, Japonya'da yas: A. Sonraki however herkeste aynı renklere geçiyor. C ve E mor ve krallık; tek anlam, ters.",
+
+  // Anlatım bütünlüğü
+  76: "Kıbrıs'ın tarihi: I eski ülke, II ilk halklar, III fethedildi, IV hangi güçler yönetti. V İskender'in kim olduğunu anlatıyor; IV'te geçen bir ada takılıp Kıbrıs'tan kopuyor.",
+  77: "Ozon tabakası: I tanım, III incelme, IV sebep, V sonuç. II troposferi anlatıyor; \"In addition\" ile katılmış ama ozonla ilgisi yok. III'teki this protective layer I'e bağlı.",
+  78: "Roma'nın çöküşü ve Praetorian Muhafızları: II sebep, III güç, IV örnek, V tahtı açık artırma. I halkın umutsuz yaşamı ve erken ölüm; çöküş sebebi değil, giriş gibi duruyor ama konuya bağlanmıyor.",
+  79: "Kalp ve Alzheimer bağı: II kan akışı azalır, III bu bulgu, IV araştırmacılar, V hafıza bölgeleri. I yalnızca Alzheimer'ın korkutucu olduğunu söylüyor. III'teki This finding II'ye bağlanıyor; I kalpten söz etmiyor.",
+  80: "Dinozorlar: I ne zaman yaşadılar, II sürüngen, IV 135 milyon yıl, V fosiller. III paleontoloğun tanımı. IV'teki They dinozorlara gider; III araya girince They paleontologlara bağlanıyor gibi olur.",
+};
+
+const DENEME_21: Record<number, string> = {
+  // Kelime
+  1: "Ürün ilaca DAYANIKLI olunca daha çok ilaç kullanılır: resistant to herbicides. resistant to kalıbı. reluctant: isteksiz, reliable: güvenilir, convenient: elverişli, inevitable: kaçınılmaz.",
+  2: "Büyüme kalkınmayı, kalkınma büyümeyi besliyor: BİRBİRİNE bağlılar: dependent on each other. İki şey karşılıklıysa each other. the others ötekiler; another tekil ve başka; any other üstünlük kalıbında gelir.",
+  3: "İnsanlar hayvanları evcilleştirerek yiyeceğe ERİŞİMLERİNİ denetledi: access to food. access to kalıbı. exposure: maruz kalma, susceptibility: yatkınlık, indifference: ilgisizlik, attention: dikkat.",
+  4: "function IN doing = bir işte görevi. balance BETWEEN A and B = iki şey arasındaki denge. and görünce between'i düşün: gelen ışınım ve giden ışınım. by / against ve of / from bu yapıyı kurmaz.",
+  5: "Hükümet DEFALARCA değişti ↔ HEP laik cumhuriyete döndü: Although. many times ile consistently karşı karşıya. As ve Since sebep kurar; Now that: madem. Just as benzerlik, oysa iki yarı zıt.",
+  6: "20. yüzyıl, diğer bütün yüzyılların TOPLAMINDAN fazla ilerleme görmüş OLABİLİR: may have seen, geçmişe tahmin. all the other centuries combined = hepsi bir araya gelse. C'deki having combined ve D'deki combining bu kalıbı kurmaz.",
+
+  // Dil bilgisi
+  7: "Şirket işini yabancı pazarlara GENİŞLETMEK istiyor, satış 500 milyona çıkacak: expand into. raise its annual sales yönü veriyor. contract ve reduce küçültmek, ters. extract: çıkarmak, settle: yerleşmek.",
+  8: "Mısırlılar Nil taşkınındaki dalgalanmalarla BAŞA ÇIKMAK için sistem geliştirdi: deal with. fluctuations bir sorun. look after: bakmak, keep up: sürdürmek, get off: inmek, put aside: bir kenara koymak.",
+  9: "Ticarete odaklanıyorlar, eski kavgalara DEĞİL: rather than. closer ile ancient disputes karşı karşıya. besides ve as well as ikisini birlikte yapar; by means of: aracılığıyla; so that arkasından cümle ister.",
+  10: "Despite efforts: çabalara RAĞMEN kirlilik sağlığı hâlâ ÇOK etkiliyor: dramatic impacts. Despite olumsuz bir sonuç bekletir. beneficial: yararlı, ters. redundant: gereksiz, empirical: deneysel, previous: önceki.",
+  11: "Doğal bir gerçek: hasar volkanla OLUŞUR: occurs. İnsanlar da bir süredir buna KATKIDA BULUNUYOR: have been contributing, süren etki. A ve D'de had occurred geçmişin geçmişi; burada genel bir gerçek var.",
+  12: "concerned ABOUT = -den kaygılı. measures AGAINST = -e karşı önlem. İki kalıp da sabit. concerned with \"ile ilgili\" demektir, kaygı değil. take measures against kalıbını birlikte öğren.",
+  13: "Su HEM içecek olarak, HEM DE yiyeceklerin parçası olarak alınır: not only ... but also. İlk yarıda zaten \"as ... and as\" var, iki büyük grubu bağlayan kalıp gerekli. both / as kalıp değil; either / or seçim bildirir.",
+  14: "Gökbilimciler ŞU SIRALAR fark etmeye başlıyor: are beginning, keşifle süren süreç. Yutma, yıldızın gelişimini etkiliyor OLABİLİR: might have, olasılık. C'deki should have had olmadı demek; E'deki had had zamanı geriye atar.",
+  15: "Taşımacılığın enerji kullanımı DÜZENLİ olarak azaldı, ama uzun dönem yine kötü: declined steadily. Eğilim fiiline uyan zarf. daringly: cesurca, respectfully: saygıyla, incautiously: dikkatsizce, incidentally: bu arada.",
+  16: "Travma anıları zihinde SABİT kalır ↔ sıradan anılar zamanla SİLİNİR: whereas. fixed, unaltered ile disintegrate karşı karşıya. as if: sanki; likewise: aynı biçimde, benzerlik kurar.",
+
+  // Cloze
+  17: "Kara Ölüm Ekim 1347'de, 12 gemi limana yanaştığında geldi: when. Bir zamanı açıklayan yan cümle. which ve what cümleyi isim yapar; in case önlem, so sonuç bildirir.",
+  18: "Gemilerdeki denizcilerin çoğu ölmüştü: the sailors aboard the ships = gemide. Araçta bulunmak aboard. abroad yurt dışı demek; sık karıştırılır. among: arasında, along: boyunca.",
+  19: "Denizcilerin çoğu ölü, hâlâ yaşayanlar ise ağır hasta: those who = the people who. Çoğul kişiler için those who. were alive çoğul fiil: one tekil kalır. none ise kimse demek, devamıyla çelişir.",
+  20: "Yetkililer ölüm gemilerinin limanın DIŞINA çıkmasını emretti: order sth out of the harbour. away kendi başına of almaz (away from). around: çevresinde, during zaman bildirir.",
+  21: "Geçmişte anlatılan bir olayın ARDINDAN gelecek: önümüzdeki beş yılda öldürecekti: would kill, geçmişin geleceği. Over the next five years ipucu. had killed sırayı tersine çevirir; has killed bugüne bağlar.",
+  22: "Radyasyonun, çocuklara geçen genetik mirası DEĞİŞTİRDİĞİ haberi hoş karşılanmaz: altered. Sonra \"measurable mutations\" diyor. pursued: peşine düşmek, delivered: teslim etmek, countered: karşı koymak.",
+  23: "\"İşte TAM DA ekibin vardığı SONUÇ bu\": that is precisely WHAT they concluded. what = the thing that. concluded'in nesnesi yok, onu what karşılıyor. that bu boşluğu dolduramaz, çünkü cümle eksik kalır.",
+  24: "Rapor, Nature'da YAYIMLANMADAN önce bile eleştiri almaya başladı: before it appeared. began geçmiş, before'dan sonra da yalın geçmiş. had appeared mantığı bozar: yayımlanmadan önce yayımlanmış olur.",
+  25: "ON the eve of = -in arifesinde. Belli bir güne ve onun arifesine on gelir: on Monday, on the eve of the anniversary. by: -e kadar, from: -den, to: -e.",
+  26: "Radyasyona maruz kalan ebeveynler, üreme hücrelerinde ölçülebilir mutasyon EDİNDİ: acquired. Bir şeyi sonradan kazanmak. conducted: yürütmek, disposed: elden çıkarmak, enforced: uygulatmak.",
+
+  // Cümle tamamlama
+  27: "İlaçlar vitamin engelleyicisidir, günlük stres DE ÖYLE: as are + özne = ve ... de öyle. Devrik yapı aynı yüklemi yineler. C despite ile zıtlık kuruyor ama zıt bir şey yok. A ve E bağlamdan kopuk.",
+  28: "\"Malzemeler asıl işine yaramayınca\" yeniden kullanılır: geri dönüşümün TANIMI: A. once = -ince, bir zaman sınırı. B tür listesi, C ev, D ham madde; once ile bağlanmıyor.",
+  29: "\"..., they are becoming MORE dramatic TODAY\": önce geçmişte de değiştiler denmeli: Although buzullar 12.000 yılda büyük değişti: B. they = changes. E While ile değişim var ama \"devastating\" geçmiş-bugün zıtlığı kurmuyor.",
+  30: "\"Belirtileri KABUL ETMEK ZOR\" ↔ ama erken tedavi işe yarar: B. While zıtlık istiyor; ikinci yarı olumlu olmalı. A, D ve E yine zorluk anlatıyor; aynı yön. C brought geçmiş zaman.",
+  31: "Mikrop tedaviye karşı savunma geliştirir, BU YÜZDEN başka tedavi gerekir: therefore requiring. Virgül + -ing sonuç bildirir. C \"savunma geliştirmesine rağmen\" der; aynı şeyi zıt gibi sunar.",
+  32: "\"Denizler ısındığı HER SEFERDE\" kitlesel yok oluş yaşandı: B. Whenever tekrarlanan bir olayın sonucunu ister. A ve E'de they kim belli değil. C \"yeniden\" der; neyin olduğu hiç söylenmemiş.",
+  33: "Göller küçüldü, ÇÜNKÜ besleyen nehirler kurudu: because, sebep. shrunk ile dried up aynı yönde. C nevertheless zıtlık kuruyor ama sonuçtan söz ediyor. E since ile sonucu sebep yapıyor.",
+  34: "\"Daha sert önlem ALINMADIKÇA\" yolsuzluğun zararı SÜRECEK: Unless + will. E gelecekle bitiyor. A çağ bitti diyor; ters. B ve C geçmiş zaman, koşulun sonucu olamaz. D yolsuzlukla ilgisiz.",
+  35: "Sanayi toplumları ekolojik körlük çekiyor; BU körlük doğayla bağ duygusunu azaltır: that reduces. that = blindness. B ve C zıtlık kuruyor ama zıt bir şey yok. E rüzgâr ve güneşe geçiyor.",
+  36: "\"Stalin ACIMASIZ bir liderdi\" ↔ \"ama Ruslara YARARLI şeyler de yaptı\": D. Although zıt yönü ister. C ve E yine olumsuz; aynı yön. A çocukluğu, B kıtlık; zıtlık yok.",
+
+  // Çeviri
+  37: "Özne \"the Altamira Cave\", sıfat \"Discovered in the late 19th century\", yüklem \"was the first cave\": keşfedilen ... mağara, İLK MAĞARAYDI: C. A keşfi özne yapıyor. B ve D yüklemi değiştiriyor. E \"Altamira'dır\" şimdiki zaman.",
+  38: "\"not only to ... but survival\" = yalnızca ... için DEĞİL, aynı zamanda ... için; vital = çok önemli: C. A \"gerek gerekse\" diyor, vurgu kayıyor. B \"yaşatmak\" ekliyor. D \"ya da\". E yapıyı bozuyor.",
+  39: "\"In addition to\" = -e ek olarak; özne \"automated devices\", yüklem \"have become available to farmers\" = çiftçiler için kullanılabilir hâle geldi: C. A ve B makineleri de cihazla birleştiriyor. D yüklemi değiştiriyor.",
+  40: "Üç neden sayılıp \"aşırı nüfusa yol açan NEDENLERDEN BİRKAÇIDIR\": D, listeyi koruyor ve \"few of the causes\" diyor. C \"one of the reasons\" tek neden. A, B ve E nedenleri kesin ya da tek sebep yapıyor.",
+  41: "\"ZATEN çok fikir var, ANCAK keşfedilmeyi BEKLEYEN çok daha fazla gen\": already, but, waiting to be discovered: A. D \"önemli\"yi ikinci yarıya taşıyor. C \"in the future\" ekliyor. B already'yi atıyor.",
+  42: "Zaman, özne, yüklem ve amaç: \"1980'lerin sonunda Zambiya ... geliştirdi ... başa çıkmak İÇİN\": D. A \"effective\" ve treat ekliyor. B ve C vurgu yapısı. E amacı sebebe çeviriyor.",
+
+  // Paragraf
+  43: "\"There are some kinds of cells whose main job is to MAKE hormones. When many of these cells are together in one place, it is called a GLAND\": D. C hormon alan hücre, o hedef hücre. E bezi hormon yapıyor.",
+  44: "\"Endocrine means secreting DIRECTLY INTO THE BLOOD\": D. C kanal yoluyla salgı ekzokrin; tam tersi. B dışarı salgılamak da ekzokrin. Paragrafta iki zıt terim varsa hangisinin sorulduğuna dikkat et.",
+  45: "\"The cell or tissue that GETS THE MESSAGE is called the 'target'\": C. receives = gets. A ekzokrin bezin işi. B hormonların işi. D ve E hedef hücre hormon üretmez, savaşmaz.",
+  46: "\"MANY glands make hormones\": önemli sayıda bez hormon üretir: A. C tek hücre diyor; metin \"many of these cells together\" der. D ve B metinde yok. E çoğu salgı kana gider.",
+  47: "\"Such disorders are often COPING MECHANISMS for other personal or psychological problems\": E. dealing with = coping. A ve D ters: çoğu kadın, otuzda bir. B ilişki yiyecekle, insanlarla değil. C \"serious\" diyor.",
+  48: "\"many cases go UNREPORTED, so the actual figure for men is probably HIGHER\": A. B \"hiçbir zaman kanıtlanmayacak\" diyor; abartı. D tersine erkekler için kabul görmüyor. C yalnızca Kanada örneği.",
+  49: "40 milyar dolarlık diyet sektörü var ama \"90% REGAIN the lost weight within 5 years\": diyetler işe yaramıyor: C. E zor geri alınır diyor, ters. D yüzde 90 bedeninden mutsuz, hasta değil.",
+  50: "Yeme bozukluğu nedir, türleri, kadın ve erkekte ne kadar görülür: ne olduğu ve KİMİ etkilediği: C. A çözüm, B tedavi yok. D tersine yaygın. E düşünceye bağlıdır der.",
+  51: "Uygarlık yükselince yeni teknoloji ve sanat, çökünce kayıp; Karanlık Çağ ve Rönesans örnek: A. D korumanın önemi, yargı yok. C Orta Çağ'da gelişme değil gerileme var. E Rönesans acı getirmedi.",
+  52: "\"constant turmoil, war, poverty and hunger ... terrible conditions\": geri kalmış, gerileyen bir dönem: B. A aydınlanma tersi. E rahat yaşam Roma ve Yunan dönemi. D şık bir dönem değil, olgu.",
+  53: "\"advancements ... had been FORGOTTEN due to the decline of living conditions ... constant turmoil, war\": E. B güneş, D lider, A süre; metinde yok. C iş bulmak yalnızca bir ayrıntı.",
+  54: "\"People began AGAIN to discover the arts and technologies of the Romans and Greeks\": D. readopted = again discover. B tersine yeni değil eski bilgiler. A Rönesans 250 yıl, Karanlık Çağ yüzlerce yıl.",
+  55: "\"human sources of emissions have UPSET the natural BALANCE by adding extra CO2 without removing any\": D. disturbed = upset. C \"will eventually\" diyor; metin zaten tehlikeli düzeye ulaştı der.",
+  56: "\"Human sources ... are much SMALLER than natural emissions\": doğal kaynaklar daha çok: D. E petrol ve gaz çoğunluk, yok. B büyük kısmı demek fazla; metin yalnızca artış der. A tamamen yok olacak, abartı.",
+  57: "Doğal kaynak ve yutak dengedeydi; insan salımı bu DENGEYİ BOZDU: C. D kaynakları sayıyor ama bu yalnızca giriş. A insan doğası, E evrim; metinde yok.",
+  58: "\"concentration has been RISING extensively SINCE the Industrial Revolution\": bugün o zamankinden yüksek: B. A atmosfer temizliyor demez; yutaklar doğal salımı dengeler. C ve D metinde yok.",
+  59: "\"the body isn't decaying as long as it is kept in DRY and COOL conditions\": D. B tersine kimyasal da korur. A ve E organ çıkarma, yok. C çürüme korumanın tersi.",
+  60: "İlk cümle: \"preserved either ACCIDENTALLY or INTENTIONALLY\": B. Mısır kasıtlı, Asya kazara örneği. A yer adları tür değil. E embalmed bir yöntem, decayed korunmamış demek.",
+  61: "\"buried in just the right place so that the ENVIRONMENT acted as an AGENT OF PRESERVATION\": E. A çöl bir örnek ama sebep ortam. B ve C Mısır'a ait. D mezardan çıkınca çürümeleri, sebebi değil.",
+  62: "\"Mummies have been discovered on ALL CONTINENTS\": C. A ve B \"only\" diyor; ters. D kasıtlı mumyalama 3.400'de BAŞLADI. E nemli iklim yalnızca bazı Asya mumyaları.",
+
+  // Diyalog
+  63: "Jane \"HAKLISIN, çekmecede gizli çikolata buldum\" diyor: Charles biz bakmazken şeker yiyorlar demiş: E. A ve C öneri; haklısın ve gizli çikolata onlara bağlanmaz. D kendi annesi.",
+  64: "Kandis \"günde EN AZ BEŞ SAAT, ÖYLE DE DİYEBİLİRSİN\" diyor: bu çok zamanını alıyor mu? D. A bir tanesi ne kadar sürer diye sorar; \"öyle diyebilirsin\" evet-hayır sorusuna cevap.",
+  65: "Araştırmacı \"demir yolu, buhar ve elektrikle KESİN zaman kavramı geliştirdiler\" diyor: insanlar zamanı bu kadar KESİN ölçmeye NE ZAMAN ihtiyaç duydu? E. precise iki yanda da. A atom saati, D neden; cevap zaman veriyor.",
+  66: "Seda \"KAÇ KAT kaldırabilir?\" diye soruyor, sonra \"insanlar o kadar güçlü olsa\" diyor: bir sayı verilmeli: 5.000 kat: B. E bilinmiyor diyor; o zaman şaşkınlık uymaz. A grup hâlinde, sayı yok.",
+  67: "Marie \"EVET, katılıyorum; kâğıt kullanımını AZALTMANIN yolunu bulduk\" diyor: Tim önlemeyi önermiş: C. preventative = reduce waste. D geri dönüşüm soruyor; azaltmak önleme yöntemi. Don't you think evet bekletir.",
+
+  // Anlamca en yakın cümle
+  68: "Küba'da şeker BİRİNCİ ürün, ardından tütün; tütünden dünyanın en iyi purosu yapılıyor: E. second only to = ondan sonra ikinci. D sırayı ters çeviriyor. A en iyi purolar tütün yüzünden diye sebep kuruyor. C üne geçiyor.",
+  69: "Zorluklara RAĞMEN artan sayıda insan, modern yaşamın OLANAKLARINDAN yararlanmak İÇİN büyük şehri seçiyor: B. A ve C olanaklar zorluğa çare diyor. D ve E zorluğu sebep yapıyor; metinde zorluk engel.",
+  70: "Üretim arttı; yine de yetersiz beslenme sürüyor ve hastalıkların yüzde 15'i: D. E \"ölümcül\" hastalık diyor. B \"drastically\" ekliyor. C yetersiz beslenmeyi hastalık yapıyor. A azalmalı diye yargı katıyor.",
+  71: "Hasarın derecesi iki şeye bağlı: yer hareketinin gücü ve zeminin davranışı: B. bear on = ilgili olmak. E sebep-sonucu ters çeviriyor. A zemin verimli mi diyor. C deprem türü, D \"is\" ile eşitliyor.",
+
+  // Paragraf tamamlama
+  72: "Boşluk başta; sonraki cümleler BUĞDAY, PİRİNÇ, MISIR verimi ve gıda güvenliği: giriş ürün üretiminin etkilenmesi olmalı: B. A deniz seviyesi, C yangın, D ekoloji; metin tarıma odaklı.",
+  73: "Önce \"tutulmalar ÇOK SIK\" iddiası, sonra \"Lunar eclipses, BY CONTRAST\" sıklık: arada güneş tutulmasının sıklığına bir ÖRNEK: her beş altı ayda: C. For example iddiayı destekliyor. A ve B ay tutulması; by contrast'ı boşa çıkarır.",
+  74: "Sonra \"SOMETIMES annenin sağlığından kaynaklanır\": önce \"OFTEN sebep bilinmiyor\" gelmeli: E. Often ve Sometimes sırası. A \"Other times\" ile başlıyor; önünde sebep yok. C ve D bakım, sebep değil.",
+  75: "Destek çözüme katkı SAĞLAR, AYRICA iklim değişikliğinin bu kötü ikizini kontrol eder: In addition: A. evil twin = asitlenme. B ve E zıtlık kuruyor ama zıt bilgi yok. C ormansızlık, yeni konu.",
+
+  // Anlatım bütünlüğü
+  76: "İnsan ve kuş: I ilişki, II kuş gözlemi, IV kuşları kutlama günleri, V tanınan günler. III \"THE celebration day\" diyor; kutlama günü henüz anlatılmadı. IV'ten sonra gelse uyardı; yerinde değil.",
+  77: "Afrika sanatının Batı'ya etkisi: I ahşap heykel, II türleri, III Matisse ve Picasso etkilendi, V böylece Batı sanatını etkiledi. IV üslup çeşitliliği; III ile V arasındaki \"In this way\" bağını koparıyor.",
+  78: "İkinci dil ÖĞRENMENİN yararları: I değerli birey, III iş, IV kültüre uyum, V kariyer. II dilin uygarlığın parçası olduğunu söylüyor; genel tanım, yararlardan değil.",
+  79: "Kaygı bozuklukları: I türleri, II yaygınlığı, III tanı, V çocukluktan beri. IV depresyon ilaçları; başka bir hastalığa geçiyor. Benzer konu kanmasın: kaygı ile depresyon ayrı başlık.",
+  80: "Yaşam alanlarının DEĞİŞİMİ: I değişir, II sebepler, IV \"THESE CHANGES\" sonuçlar, V mikro alanlar. III canlıların uyum gücü; IV'teki These changes II'ye bağlanmalıyken araya giriyor.",
+};
+
+const DENEME_22: Record<number, string> = {
+  // Kelime
+  1: "Zarf o üniversitenin; demek ki başvuruma verilen CEVAP: reply to my application. reply to kalıbı. principal: müdür, object: nesne, mention: anma, guess: tahmin.",
+  2: "Sözlüğü fırlattı ama onu incitmek İSTEMEDİ: didn't mean to = kasıtlı yapmadı. but bir yumuşatma getiriyor. launch: başlatmak, insist: ısrar etmek, enable: olanak vermek, upset: üzmek.",
+  3: "Dünya ısındıkça kutuptaki buz alanı KÜÇÜLÜYOR: shrinking. as = -dıkça; artış ile azalış eşleşiyor. convicting: mahkûm etmek, rejecting: reddetmek, discounting: indirim yapmak.",
+  4: "Hayatlarını iyileştirdiği için çiftçiler ona MİNNETTARDI: grateful to sb for sth. Kalıptaki to ve for ipucu. pleasurable: keyifli, precious: değerli, selfish: bencil.",
+  5: "\"Artık hoşlanmıyorum\" diyor, ama Linda başka erkekle konuşunca onlara KISKANÇLIKLA bakıyor: jealously. but sözünün yalan olduğunu gösteriyor. skillfully: ustaca, blindly: körü körüne.",
+  6: "Alex, Tristan'ın sözünü KESTİ: cut sb off = sözünü kesmek. \"In the middle of the lecture\" ve \"to shout\" ipucu. put away: kaldırmak, turn on: açmak, hold out: uzatmak, give up: vazgeçmek.",
+  7: "Biyografi yazarı çok sayıda mektup ve günlüğü İNCELEMEK zorunda: go through = gözden geçirmek. pass out: bayılmak, see off: uğurlamak, look down: aşağı bakmak, work for: için çalışmak.",
+
+  // Dil bilgisi
+  8: "Planlı bir gelecek: pasaporta BAŞVURACAK: is going to apply. Önce fotoğrafçıya GİTMESİ GEREKİYOR: has to visit, zorunluluk. first sıralamayı veriyor. A ve B geçmişe kayıyor; D'deki must have visited çıkarım olur.",
+  9: "usually = geniş zaman: pick up. yet + olumsuz = present perfect: haven't turned up, bugüne kadar gelmediler. today ve yet birlikte bugünün sonuna kadarki süreyi gösterir. C'deki didn't turn yet ile uyuşmaz.",
+  10: "Bir yetenek: herkesten uzağa ATLAYABİLİR: can jump. Gelecek ay şampiyonaya KATILMAYACAK: won't be taking part. next month gelecek ister. A ve B'de taken edilgen; take part etken bir kalıp.",
+  11: "Sunucu haberleri OKURKEN bir minibüs duvara ÇARPTI: While + past continuous, kısa olay past simple. Süren iş ve onu kesen olay. B'deki had crashed sırayı bozar; E present perfect, geçmişte bitmiş bir anla uyuşmaz.",
+  12: "Ever since + past simple (moved), ana cümle present perfect (has performed): o günden bu yana. B'deki had moved geçmişin geçmişi; present perfect ile birlikte kullanılmaz. A has moved ever since'ten sonra gelmez.",
+  13: "IN ADDITION TO = -e ek olarak. Sabit kalıp: in + addition + to. Arkasında isim gelir (Latin and Greek). in addition tek başına cümle başında, to ile birlikte isimden önce kullanılır.",
+  14: "Bugün küçük bir ülke ↔ bir zamanlar dev krallık: Although + cümle. In spite of zıtlık verir ama arkasından cümle değil isim ister. Whether: -ip -mediği, So long as: -dıkça, Seeing that: madem.",
+  15: "on her own = kendi başına; Brigit tek kişi, kadın: her own. Yardım istemiyor; konuşanların yardımı: our assistance. on itself ve on oneself kalıp değil. your own'dan sonra isim gelmez; burada isimli yapı our assistance.",
+  16: "be named AS = olarak adlandırılmak. Bir sıfatla seçilmek: named as one of the best. like benzerlik bildirir: gibi, ama olarak değil. the same as olurdu; the same tek başına eksik kalır.",
+  17: "stories sayılabilir ve çoğul; fiil have been çoğul: Many of. Much sayılamayana gelir. Each ve Every tekil ister (Each of ... has). Whole of olmaz. of'tan sonraki ismi ve fiili kontrol et.",
+  18: "Gökyüzü teleskop kullanılamayacak kadar PARLAK, bu yüzden taşındı: too + sıfat + for sb to do. so bright that olurdu; so ... for to kalıbı yok. bright enough tersini söyler: yetecek kadar parlak.",
+
+  // Cloze
+  19: "Öğrenci bir robot GELİŞTİRİYOR: is developing a robot. Sonra \"his invention\" diyor. concerning: ilgili, existing: var olan, retreating: geri çekilen, causing: neden olan; robota uymaz.",
+  20: "a robot THAT is able to ...: robotu niteleyen ilgi zamiri, özne yerinde. whose arkasından isim ister. whichever ve whatever: hangisi olursa. how ilgi zamiri değil.",
+  21: "BAŞKA basit işler: other + çoğul isim (tasks). another tekil ister. every tekil. much sayılamayan. anything arkasından isim almaz. other ve another farkını isim çoğul mu, ona bakarak bul.",
+  22: "Ucuz, ÇÜNKÜ hurdalardan yaptı: because + cümle. Ucuzluğun sebebi. despite arkasından isim ister ve zıtlık bildirir. whereas ve while karşılaştırma, however cümle başında zıtlık.",
+  23: "once = -ince, bir zaman bağlacı; ana cümle gelecek (will go on sale). Zaman bağlacından sonra will gelmez; bitmiş bir iş için has produced. D'deki will have produced zaman bağlacından sonra kullanılmaz.",
+
+  // Cümle tamamlama
+  24: "\"..., as = çünkü dün ödünç almaya kütüphaneye gitti\": demek ki kitabı VAR OLMALI: must have, güçlü çıkarım: B. A bulamadı der; kütüphaneye gitmesi bulamamayı kanıtlamaz. one = a copy.",
+  25: "\"for people WHO ...\": kişiyi niteleyen yan cümle: bulaşık yıkamaktan nefret edenler: A. Ekmekten kâse, kâse de yenince bulaşık çıkmıyor. C which kâseyi niteler ama people'dan sonra gelmiş olur. B where yer ister.",
+  26: "When + past simple (collapsed) ana cümle de geçmiş ister: suyun seviyesi çok yüksekti: B. A ve D present perfect; geçmişte bitmiş bir anla uyuşmaz. C şimdiki zaman. E \"both end parts\" yapı ve zaman tutmuyor.",
+  27: "Oyun yazmayı bıraktı, büyük güldürü ustalarını İNCELEYEBİLMEK İÇİN: so that + could, amaç. gave up geçmiş, could uyumlu. D has used şimdiye bağlanıyor. C karısı destekleyebildiği HALDE der; mantık ters.",
+  28: "had looked = önce birçok yere baktı; SONRA birini seçti: before she finally chose: D. Geçmişin geçmişi ile geçmiş sırası. finally de bunu destekliyor. A ve E şimdiki zaman, had looked ile uyuşmaz.",
+  29: "\"nobody inside IT is likely to be hurt\": genel bir gerçek, birinci tip koşul: If + geniş zaman; it = a car: D. A ve C geçmiş zaman; is likely ile uyuşmaz. B'de inside it'in gönderdiği tekil araç yok.",
+  30: "wish + geçmiş zaman = şimdiki bir dilek: were given better clothing: C. wish'ten sonra geniş zaman (A, D) ya da can (E) gelmez; could olmalıydı. B haven't committed; geçmiş pişmanlık hadn't committed ister.",
+  31: "\"Onur espressonun o kadar küçük olduğunu BİLMİYORDU\", ta ki garson getirene KADAR: Until: A. didn't know + until = getirince öğrendi. C as soon as \"bakar bakmaz\" bilmiyordu der; mantık ters. D ve E zaman uyumsuz.",
+  32: "succeed IN + -ing: succeeded in beating: E. Kalıbı bilmek yeter. A'da in eksik. B ve C'de to ya da yalın fiil var; succeed to doğru değil. D his dream bir isim; succeeded in his dream olurdu.",
+
+  // Soru bulma
+  33: "Cevap \"Bazen, ama asla BİLEREK değil\": sıklık ve kasıt soruluyor: telefonun sinemada açık kalıyor mu? C. D sıklık soruyor ama \"intentionally\" kuzeni ziyarete uymaz. A neden sorusu; bazen ile cevaplanmaz.",
+  34: "Cevap \"Emin değilim, ama Serkan biraz önce ONU kullanıyordu\": tekil bir eşyanın YERİ soruluyor: kalemim nerede? A. B gözlük çoğul; them gerekirdi. D izin sorusu; \"emin değilim\" uymaz.",
+  35: "Cevap \"Onun YANLIŞ YÜZÜNE bakıyorsun\": iki yüzü olan bir nesne: kartvizitte neden e-posta yok? B. Adres arka yüzde. A otobüsün tarafı; bakmakla ilgisi yok. D ayna, yüzü yok.",
+  36: "Cevap \"Yalnızca BİR KEZ, çocukken\": hiç ... oldu mu, kaç kez: kutup ayısı gördün mü? D. Have you ever deneyim sorar. B ne zaman başladın; bir kez cevabı uymaz. A ilk anı, C özlem.",
+
+  // Çeviri
+  37: "\"According to world tourism experts\" = uzmanlarına GÖRE; \"one of the most rapidly developing\" = en hızlı gelişen ülkelerden BİRİ: C. B \"ileri sürmektedir\" ve \"en\" yok. E \"kesin gözüyle\" ekliyor. D en gelişmiş diyor.",
+  38: "\"Because he regretted\" = pişman olduğu İÇİN; \"swore never to\" = asla yazmamaya YEMİN ETTİ: A. B yemini \"hiç imzalamamıştır\" diye olguya çeviriyor. C sırayı ters çeviriyor. D ve E yemini atıyor.",
+  39: "Ara söz \"a language spoken mostly in only one village\" Palenquero'yu niteler; yüklem \"faces the threat\": B. A ve E yüklemi \"konuşulan bir dildir\" yapıyor. D sebep kuruyor. C dili çoğullaştırıyor.",
+  40: "Özne \"turistin ziyaret ettiği ... Şatosu\" = Castle, which tourists visit; yüklem \"esin kaynağı olmuştur\" = inspired: A. B özneyi turistler yapıyor. E esin yönünü ters çeviriyor. C ve D esini atıyor.",
+  41: "\"Deprem SONRASINDA ... enkaz ORTAYA ÇIKMIŞTIR\" = After an earthquake, a shipwreck emerged: E. A \"spotted\" görüldü der. B özneyi deprem yapıyor. C resifi buluyor. D \"deprem olmasaydı\" koşulu ekliyor.",
+  42: "\"BAZI eserlerinde ... etkisi VARDIR\" = In some works, there is the influence: B. A ve D \"all\" diyor. C \"later paintings\". E genel olarak tabloları diyor. Niceleyiciler (some, all) çeviride atlanmaz.",
+
+  // Paragraf
+  43: "\"Rubingh READ an Enki Bilal STORY and brought the concept to life\": Bilal öykü yazarı: D. fiction = kurgu. A ona yap dedi, B hayranı, C 2003'te yenildi; metin yalnızca öyküsünün okunduğunu söylüyor.",
+  44: "\"the sport PROVES that a boxer CAN ALSO be smart\": genelde boksörler zeki sanılmaz: B. Bir şeyi kanıtlamak, ters bir inanç olduğunu ima eder. A satranç daha zor, C yalnızca Almanya; yok.",
+  45: "\"if the opponent's 12 minutes of TOTAL chess time runs out\": E. A eşit antrenman ve B zihin daha önemli; metin ikisi de önemli der. C nakavt daha olası, yok. D okumayı Rubingh yapmış.",
+  46: "Kışın oteller \"further SEASONAL advantages such as FREE breakfasts\" sunuyor: yazın kahvaltı ücretli: A. seasonal = yalnızca o mevsime. C rezervasyon, E park; metinde yaz bilgisi yok.",
+  47: "\"it seems NOBODY visits Chicago WITHOUT taking a picture of Cloud Gate\": çok ziyaretçi gelir: D. A tersine herkes fotoğraf çekiyor. B tekneler kışın çalışmıyor. C ve E metinde yok.",
+  48: "\"may sound pretty dull, but is QUITE THE OPPOSITE\": müze görülmeye değer: C. Yazarın kişisel yargısı \"but\" sonrasında. A soğuktan kaçın, D park abartılı; tersine parka övgü var. B en iyi şehir, abartı.",
+  49: "\"once students had learned how to FIND their own INFORMATION correctly, there was much LESS copying\": bilgiyi bulamadıkları için kopyalıyorlar: E. D yalnızca bir öğretmenin örneği. C hiç düşünmediler, ters.",
+  50: "\"ALREADY OVERWORKED teachers\": işlerine çok zaman harcıyorlar: E. A en çok iyi öğrenci kopyalar demiyor. B kolayca bulur der; iyi öğrencide araştırma gerekir. C ve D metinde yok.",
+  51: "Zayıf öğrencide yazım biçimi değişir, kolay fark edilir; iyi öğrencide öğretmen araştırmak ZORUNDA: kopyayı daha iyi gizliyorlar: B. A öğretmene yardım, D kopya verme; metinde yok.",
+  52: "\"hundreds are NOMINATED by the GENERAL PUBLIC each year\": sıradan Amerikalılar film öneriyor: A. average Americans = general public. B yalnızca 475 iyi film, abartı. D kaybolan filmler kurulun değil.",
+  53: "\"more are being LOST with each passing year\": yakında daha az eski film kalacak: C. A kayıt 20. yüzyıl filmi az içerecek demek yok. E seçimi durdurmak, yok. Süren bir kaybı geleceğe taşı.",
+  54: "\"this film had a TREMENDOUS INFLUENCE on later filmmaking\": sinema tarihinde önemli bir film yaptı: C. A tek filmi var, kesin değil. E ilk filmi, yok. D \"legendary\" yönetmeni niteler, efsane çekmesini değil.",
+  55: "\"After the book's publication, Gaboriau gained a HUGE FOLLOWING\": bir dönem çok popülerdi: E. C üç romanda Lecoq var, toplam üç değil. A yazmayı bıraktı, yok; ilgi azaldı. B ve D tanışıklık, yok.",
+  56: "\"the success of the Holmes stories led to a DECLINE of interest in Monsieur Lecoq\": Doyle daha popüler oldu: B. A Lecoq'u kullanmadı, karakterden esinlendi (drawn on). C beğenmedi, ters. E ünlü yapmadı.",
+  57: "\"He has been described as the Edgar Allan Poe of France\": Poe'ya bir yönden BENZİYORDU: E. D aynı ülkeden diyor; \"of France\" demek Poe'nun Fransız OLMADIĞINI gösterir. A, B ve C ilişki kuruyor, yok.",
+  58: "\"brain imaging studies show that NO AREA of the brain is completely INACTIVE\": beynin her yerini kullanırız: A. D efsanenin kendisi. B daha az su iç, yalnızca çok fazlası tehlikeli. C meyve suyu yeterli, daha çok değil.",
+  59: "\"Some are completely untrue and HAVE BEEN PROVEN so, while others simply have NO EVIDENCE\": hepsi yanlışlığı kanıtlanmış değil: C. not all ile some ... others eşleşiyor. D zarar, E halk; ayrım bu değil.",
+  60: "\"drinking HUGE amounts of water CAN BE DANGEROUS\": D. may put at risk = can be dangerous. A beyin hasarı, yok; beyin başka efsane. E etkisiz der, ters. C kafeinden iyi, yok.",
+
+  // Anlamca en yakın cümle
+  61: "Altı ay sonra İLK KEZ aradım ama numarayı HÂLÂ hatırlıyordum = yarım yıldır aramamıştım, numarayı unutmamıştım: D. E \"ilk kez altı ay önce aradım\" diyor; anlam değişir. B şimdiki zaman. A ve C sebep kuruyor.",
+  62: "Son maçı KAYBETTİ ama ligi YİNE DE kazandı: A, came top = won the league. B \"had lost\" ile hayalî koşul yapıyor. C ve D son maçı kazandı diyor, ters. E son rakip hariç hepsini yendi diyor; fazla bilgi.",
+  63: "İkinci tip koşul gerçeğin TERSİDİR: broşürler okunaklı DEĞİL, bu yüzden YENİDEN basıyoruz: B. E \"okunmazsa basılırdı\" diye yine hayalî yapıyor. A, C ve D okumayı konu ediyor; okunaklı değil okunmak.",
+  64: "Etiket soru \"..., is it?\": bozuk olan fare senin değil, değil mi = bozuk fare senin mi? D. Konuşan sahibini soruyor. A hangisi bozuk, B kimde, C kimin; hepsi bilinmeyeni değiştiriyor. E iki ayrı fare diyor.",
+
+  // Paragraf tamamlama
+  65: "Sonra \"INSTEAD, it is caused by the very PROCESS of shopping\": önce zevkin artık ÜRÜNDEN gelmediği söylenmeli: C. no longer ile instead eşleşiyor. B ve E reklam ve kredi; instead ile çelişir. D gereksiz alım.",
+  66: "Sonra \"THEY felt it insulted THEIR NATION'S history\": they kim? Bir ulus: İngiliz eleştirmenler: B. Kral Arthur İngiliz efsanesi. C ve D olumlu; insult ile çelişir. A ve E kitabın içeriği; they için kişi yok.",
+  67: "Sonra \"The family brought Karsch to HIM to PROVE she was the poet\": him kim, neyi kanıtlıyorlar? İnanmayan bir akraba: D. A ve B kanıtlama gerektirmez. C ve E konuyu kaydırıyor, him için erkek yok.",
+  68: "Soru \"pişman mısın?\", sonra \"WHY? Because işim büyüleyici ve doyurucu\": cevap HAYIR, doğru seçim: B. C pişmanım diyor; sonraki övgüyle çelişir. D emin değilim, A ve E soruya cevap değil.",
+
+  // Durum
+  69: "Teklife TEŞEKKÜR ediyorsun ama kitabın neden UYGUN OLMADIĞINI nazikçe anlatıyorsun: cevaplar işaretli, kendim çalışamam: A. D ve E kırıcı. B arkadaşın yanlışları, C eski kitap sevmem; asıl sebep cevaplar.",
+  70: "Margarin yok, yağmurda dükkâna giden yok ama keki de bırakmak istemiyorsun: bir ÇÖZÜM: komşuya soralım: C. A kekten vazgeçiyor. B ve D dükkâna gitmek. E suçlama, çözüm değil.",
+  71: "10 lira var, kapıya kadar gitmek istiyorsun, şoföre adresi ve paranı söyledin: YETER Mİ diye soruyorsun: E. B şoför kabul etmiş gibi teşekkür ediyor; daha sormadın. A para üstü, C ve D konudan sapıyor.",
+  72: "Arkadaşı SAKİNLEŞTİR ama ÇALIŞMAYA devam et: kibarca, yarın konuşalım mı: A. C ve E kızdırır. D çalışmayı bırakıyor. B pazarlık; sakinleştirmez. Durum sorusunda iki koşulu birden sağlayanı seç.",
+
+  // Diyalog
+  73: "Cleo \"ÇOĞU, onun zamanından bugüne KAYBOLDU\" diyor: Thalia bu kadar çok oyunsa neden yalnızca yedi tane buluyorum demiş: E. lost sayının azlığını açıklar. B ve C sayıyla ilgisiz.",
+  74: "Timothy \"EVET, ama İŞE YARAMIYOR GİBİLER\" diyor: they = ilaçlar: ilaç aldın mı? B. Yes, but ve they çoğul bir şey ister. C müzik tekil. A ve E iyileşmeyi soruyor; they ile bağlanmaz.",
+  75: "Arnold \"O HALDE iki dakikalığına alabilirsin\" diyor: Dawn kısa bir iş söylemiş: yalnızca maç sonuçlarına bakacağım: C. In that case koşulu ister. D ne kadar okuyacaksın diye sorar; cevap ona uymaz.",
+  76: "Justin \"Muhtemelen SYLVIA'NINKİ, en mantıklısı o\" diyor: iki öğütten HANGİSİNE uyacaksın: A. whose = kimin öğüdü; Sylvia's buna cevap. B ne önerdiler, C Sylvia'dan aldın mı; cevap uymaz.",
+
+  // Anlatım bütünlüğü
+  77: "Bir olay: I köpekbalığını görüp panik, II vurmaya başladılar, IV cankurtaran gördü, V kurtardı. III köpekbalıklarının 400 milyon yıldır var olduğu; olayın akışını kesiyor. IV'teki what was going on II'ye bağlı.",
+  78: "Manet'in tablosu: I kalabalık, II arkadaşları, III Baudelaire'i görebilirsin, V boş zaman konulu ilk tablo. IV şairin ölümüne üzülmesi; therefore ile bağlanmış ama tablodan değil kişiden söz ediyor.",
+  79: "Oprah'ın Kitap Kulübü: I ne olduğu, II ilk kitapla başladı, IV o yıldan beri sürdü, V popülerliği. III ilk kitabın çok satanlara girmesi; kulüpten kitaba geçiyor, IV'teki it ise kulübe gönderme yapar.",
+  80: "Chichewa dilinin tarihi: I kökeni, III sömürge döneminde yaşadı, IV resmî dil, V kültürün parçası. II Malavi adının kökeni; dilden söz etmiyor. III'teki it ancak I'deki dile bağlanabilir.",
+};
+
 const of = (test: string, why: Record<number, string>) => Object.entries(why).map(([n, w]) => [`${test}-${n}`, w] as const);
-export const WHY = new Map<string, string>([...of("d1", DENEME_1), ...of("d2", DENEME_2), ...of("d3", DENEME_3), ...of("d4", DENEME_4), ...of("d5", DENEME_5), ...of("d6", DENEME_6), ...of("d7", DENEME_7), ...of("d8", DENEME_8), ...of("d9", DENEME_9), ...of("d10", DENEME_10), ...of("d11", DENEME_11), ...of("d12", DENEME_12), ...of("d13", DENEME_13), ...of("d14", DENEME_14), ...of("d15", DENEME_15), ...of("d16", DENEME_16), ...of("d17", DENEME_17), ...of("d18", DENEME_18), ...of("d19", DENEME_19)]);
+export const WHY = new Map<string, string>([...of("d1", DENEME_1), ...of("d2", DENEME_2), ...of("d3", DENEME_3), ...of("d4", DENEME_4), ...of("d5", DENEME_5), ...of("d6", DENEME_6), ...of("d7", DENEME_7), ...of("d8", DENEME_8), ...of("d9", DENEME_9), ...of("d10", DENEME_10), ...of("d11", DENEME_11), ...of("d12", DENEME_12), ...of("d13", DENEME_13), ...of("d14", DENEME_14), ...of("d15", DENEME_15), ...of("d16", DENEME_16), ...of("d17", DENEME_17), ...of("d18", DENEME_18), ...of("d19", DENEME_19), ...of("d20", DENEME_20), ...of("d21", DENEME_21), ...of("d22", DENEME_22), ...Object.entries(KONU)]);

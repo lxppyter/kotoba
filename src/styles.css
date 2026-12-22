@@ -281,6 +281,14 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
 .lesson th, .lesson td { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .lesson .q-box { width: 100%; margin: 24px 0 0; }
 .lesson-end { margin: 36px 0; padding-top: 16px; border-top: 1px solid var(--edge); width: 100%; }
+/* Okuma: metin, kapalı kelime kutuları, sorular */
+.reading-text { font-size: 18px; line-height: 1.85; }
+.reading-text p { margin: 0 0 1em; }
+.lesson .vocab { width: 100%; margin: 0; padding: 0; }
+.vocab summary { padding: 14px 0; cursor: pointer; font-weight: 700; }
+.vocab summary small { margin-left: 8px; color: var(--muted); font-weight: 500; }
+.vocab td small { color: var(--muted); }
+.lesson .vocab + h2 { border-top: 1px solid var(--edge); }
 
 @media (max-width: 1080px) {
   .top { flex-wrap: wrap; gap: 12px 28px; position: static; }
@@ -316,10 +324,11 @@ a.topic:hover { background: var(--accent); color: var(--on-accent); }
   .ph .kanji, .totals .kanji, .wod .kanji { display: flex; align-items: baseline; gap: 12px; }
   .kanji .jp, .ph .kanji .jp { font-size: 34px; margin: 0; }
   .empty .btn, .exam-note { margin-left: 0; }
-  /* Menü 3x2 ızgara */
+  /* Menü 4 + 3 ızgara; kanji adın üstünde */
   .top { padding-bottom: 0; }
-  .top nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--edge); }
-  .top nav a { padding: 9px 0 6px; }
+  .top nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--edge); }
+  .top nav a { padding: 8px 0 6px; text-align: center; }
+  .top nav .jp { display: block; margin: 0 0 1px; font-size: 11px; }
   .jobs a { grid-template-columns: 22px auto minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
   .jobs b { font-size: 16px; white-space: nowrap; }
   .jobs a > span:nth-of-type(2) { font-size: 12px; }

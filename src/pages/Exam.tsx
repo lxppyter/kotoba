@@ -1,5 +1,5 @@
 import { Goal, PageHead } from "../components";
-import { daysLeft, dueMisses, PAST, score, testOf, TESTS } from "../lib/exam";
+import { daysLeft, dueMisses, KONU_TESTS, PAST, score, testOf, TESTS, type Test } from "../lib/exam";
 import { kanji } from "../lib/daily";
 import { TYPES } from "../lib/lesson";
 import { go, Link } from "../lib/nav";
@@ -26,6 +26,21 @@ export default function Exam() {
   };
 
   const best = (id: string) => Math.max(...runs.filter((r) => r.test === id).map((r) => score(testOf(id)!.qs, r.ans).points));
+  const list = (tests: Test[]) => (
+    <ul className="lessons past">
+      {tests.map((t) => {
+        const now = run?.test === t.id, top = best(t.id);
+        return (
+          <li key={t.id}>
+            <button className="box" onClick={() => (now ? go("/exam/run") : confirm(`${t.title}: ${t.minutes} dakikalık süre başlasın mı?`) && start(t.id))}>
+              <span>{t.title}</span><span className="muted">{t.qs.length} soru · {t.minutes} dk</span>
+              <small className={now ? "now" : top >= 0 ? "done" : ""}>{now ? "devam et" : top >= 0 ? `${fmtPoints(top)} puan` : "başla →"}</small>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   return (
     <>
@@ -43,7 +58,7 @@ export default function Exam() {
         </p>
       )}
 
-      {TESTS.filter((t) => !PAST.includes(t)).map((t) => (
+      {TESTS.filter((t) => !PAST.includes(t) && !KONU_TESTS.includes(t)).map((t) => (
         <section key={t.id} className="box exam-test">
           <div>
             <h2>{t.title}</h2>
@@ -63,19 +78,13 @@ export default function Exam() {
       <section className="exam-types">
         <h2>Denemeler</h2>
         <p className="muted">{PAST.length} test, {PAST.reduce((n, t) => n + t.qs.length, 0).toLocaleString("tr-TR")} soru. Sınavdaki gibi süreli çöz.</p>
-        <ul className="lessons past">
-          {PAST.map((t) => {
-            const now = run?.test === t.id, top = best(t.id);
-            return (
-              <li key={t.id}>
-                <button className="box" onClick={() => (now ? go("/exam/run") : confirm(`${t.title}: ${t.minutes} dakikalık süre başlasın mı?`) && start(t.id))}>
-                  <span>{t.title}</span><span className="muted">{t.qs.length} soru · {t.minutes} dk</span>
-                  <small className={now ? "now" : top >= 0 ? "done" : ""}>{now ? "devam et" : top >= 0 ? `${fmtPoints(top)} puan` : "başla →"}</small>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {list(PAST)}
+      </section>
+
+      <section className="exam-types">
+        <h2>Konu testleri</h2>
+        <p className="muted">{KONU_TESTS.length} test, {KONU_TESTS.reduce((n, t) => n + t.qs.length, 0).toLocaleString("tr-TR")} soru. Her test tek bir konu ya da soru tipi; soru başına denemedeki kadar süre.</p>
+        {list(KONU_TESTS)}
       </section>
 
       <section className="exam-types">

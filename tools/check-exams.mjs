@@ -1,6 +1,6 @@
 // Soru bankasını denetler: npm run check
 import { WHY } from "../src/data/exams/aciklama.ts";
-import { PARTS, PAST, TESTS, correctOf, optionOrder, score, finish, dueMisses, emptyExam } from "../src/lib/exam.ts";
+import { KONU_TESTS, PARTS, PAST, TESTS, correctOf, optionOrder, score, finish, dueMisses, emptyExam } from "../src/lib/exam.ts";
 
 const errors = [];
 const ok = (cond, msg) => cond || errors.push(msg);
@@ -23,7 +23,7 @@ for (const t of TESTS) {
     spots[optionOrder(q).indexOf(correctOf(q))]++;
   }
   for (const [p, [name, n]] of Object.entries(PARTS))
-    ok(t.id === "d1" || t.qs.filter((q) => q.p === p).length === (t.id === "d18" && p === "gramer" ? n - 1 : n), // bu denemenin 8. sorusunun cevabı anahtarda yok
+    ok(t.id === "d1" || t.id === "d22" || KONU_TESTS.includes(t) || t.qs.filter((q) => q.p === p).length === (t.id === "d18" && p === "gramer" ? n - 1 : n), // d18: 8. sorunun cevabı anahtarda yok; d22: eski sınav düzeni (soru bulma ve durum soruları var); konu testleri tek bölüm
       `${t.id}: ${name} ${n} soru olmalı`);
 
   // Puan ve yanlış defteri
@@ -38,7 +38,7 @@ for (const t of TESTS) {
 
 for (const [id, why] of WHY) ok(seen.has(id) && why.length > 60, `${id}: açıklamanın sorusu yok ya da çok kısa`);
 
-console.log(`${WHY.size} deneme sorusunun açıklaması var.`);
+console.log(`${WHY.size} test sorusunun açıklaması var.`);
 console.log(`${seen.size} soru. Doğru cevabın A-E dağılımı: ${spots.join(" / ")}`);
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("Sorun yok.");
