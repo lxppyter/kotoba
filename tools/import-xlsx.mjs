@@ -46,7 +46,7 @@ for (const row of f["xl/worksheets/sheet1.xml"].matchAll(/<row [^>]*>([\s\S]*?)<
   }
   const w = (cells.B || "").trim();
   if (!w) continue;
-  words.push({ w, tr: (cells.C || "").trim(), d: (cells.D || "").trim(), src: [tag] });
+  words.push({ w, tr: (cells.C || "").trim(), src: [tag] });
 }
 
 // Aynı kelime iki kez geçerse anlamları birleştir

@@ -2,7 +2,6 @@ export type Word = {
   id: string;
   w: string;
   tr: string;
-  d: string;
   src: string[];
   pos?: string; // söz türleri, ör. "n,v"
   lvl?: string; // CEFR seviyesi
@@ -24,7 +23,6 @@ for (const list of Object.values(lists)) {
     if (!cur) { map.set(w.id, { ...w, src: [...w.src] }); continue; }
     for (const s of w.src) if (!cur.src.includes(s)) cur.src.push(s);
     if (!cur.tr && w.tr) cur.tr = w.tr;
-    if (!cur.d && w.d) cur.d = w.d;
     if (!cur.pos && w.pos) cur.pos = w.pos;
     if (!cur.lvl && w.lvl) cur.lvl = w.lvl;
   }

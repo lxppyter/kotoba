@@ -6,7 +6,7 @@ Kotoba is the site I built to study for English exams. It teaches the thinking t
 
 - **Today:** The day's tasks and the word of the day on one screen.
 - **Grammar:** 18 lessons, each with the rule, the trap and the steps to follow in the exam.
-- **Words:** 8,058 words, scheduled for review by FSRS.
+- **Words:** 9,046 words, scheduled for review by FSRS.
 - **Patterns:** Decks for conjunctions, phrasal verbs, adverbs, prepositions and irregular verbs.
 - **Exam:** Lessons for 10 question types, timed practice tests and a notebook of mistakes.
 

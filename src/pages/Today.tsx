@@ -71,7 +71,6 @@ export default function Today() {
         </div>
         <div>
           <p className="tr">{wod.tr}</p>
-          {wod.d && <p className="muted">{wod.d}</p>}
           <Extra w={wod} />
         </div>
       </section>

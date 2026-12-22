@@ -65,7 +65,6 @@ export default function Study() {
         {shown && (
           <div className="ans">
             <div className="tr">{w.tr}</div>
-            {w.d && <div className="d">{w.d}</div>}
             <Extra w={w} />
           </div>
         )}

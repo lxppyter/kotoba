@@ -6,7 +6,7 @@ Kotoba, İngilizce sınavlarına çalışmak için yaptığım site. Amacı ceva
 
 - **Bugün:** Günün işleri ve günün kelimesi tek ekranda.
 - **Gramer:** 18 ders; her derste kural, tuzak ve sınavda izlenecek adımlar.
-- **Kelimeler:** 8.058 kelime; tekrar zamanını FSRS belirler.
+- **Kelimeler:** 9.046 kelime; tekrar zamanını FSRS belirler.
 - **Kalıplar:** Bağlaç, phrasal verb, zarf, preposition ve irregular verb desteleri.
 - **Sınav:** 10 soru tipi dersi, süreli denemeler ve yanlış defteri.
 

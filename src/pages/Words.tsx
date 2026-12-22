@@ -17,7 +17,7 @@ export default function Words() {
   const res = useMemo(() => {
     const fq = fold(dq.trim());
     if (!fq) return WORDS;
-    const r = WORDS.filter((w) => fold(w.w).includes(fq) || fold(w.tr).includes(fq) || fold(w.d).includes(fq));
+    const r = WORDS.filter((w) => fold(w.w).includes(fq) || fold(w.tr).includes(fq));
     // İngilizce kelimesi aramayla başlayanlar öne
     return r.sort((a, b) => Number(fold(b.w).startsWith(fq)) - Number(fold(a.w).startsWith(fq)));
   }, [dq]);
@@ -26,7 +26,7 @@ export default function Words() {
     <>
       <PageHead jp="単語" title="Kelimeler" sub={left ? `Bugün ${left} kelime seni bekliyor.` : "Bugünün kelimeleri bitti."} />
       {left > 0 && <p className="exam-note"><Link className="btn" to="/study">Çalış · {left} <span>→</span></Link></p>}
-      <input className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="abate, azaltmak, hukuk…" aria-label="Kelime ara" />
+      <input className="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="abate, azaltmak…" aria-label="Kelime ara" />
       <p className="count label">{res.length} sonuç{res.length > LIMIT ? ` · ilk ${LIMIT}` : ""}</p>
       <ul className="list box">
         {res.slice(0, LIMIT).map((w) => {
@@ -37,7 +37,6 @@ export default function Words() {
               <span className="m">
                 {w.lvl && <span className="lvl">{w.lvl} </span>}
                 {w.tr || <span className="muted">Türkçe anlam henüz yok</span>}
-                {w.d && <span className="muted"> · {w.d}</span>}
               </span>
               <span className={`st ${st}`}>{STATUS_TR[st]}</span>
             </li>

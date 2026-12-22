@@ -43,7 +43,6 @@ export function Tags({ w, children }: { w: Word; children?: ReactNode }) {
     <div className="tags">
       {w.lvl && <span className="lvl">{w.lvl}</span>}
       {w.pos && <span>{w.pos}</span>}
-      {w.src.map((s) => <span key={s}>{s}</span>)}
       {children}
     </div>
   );

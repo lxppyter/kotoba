@@ -18,7 +18,7 @@ for (const line of readFileSync("source/genel.txt", "utf8").split(/\r?\n/)) {
   const id = w?.toLowerCase();
   if (!id || seen.has(id) || academic.has(id)) continue;
   seen.add(id);
-  out.push({ tr: "", d: "", ...old.get(id), id, w, src: ["Genel"], pos });
+  out.push({ tr: "", ...old.get(id), id, w, src: ["Genel"], pos });
 }
 writeFileSync(OUT, JSON.stringify(out));
 console.log(`genel.json: ${out.length} kelime`);
